@@ -6,6 +6,18 @@ const nextConfig = {
   async headers() {
     return [{ source: "/issues/preview/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }, { key: "Cache-Control", value: "private, no-store" }] }];
   },
+  // Potato Processing Weekly magazine flipbooks (2 Dec 2026): built and published by digimagz
+  // issues/potato-processing-weekly/tools/flip.py + flip_publish.py to the static Vercel project ppw-flipbook, served here so
+  // readers, links and search credit stay on potatopedia.com. Languages live in sub-folders (/es, /pt, /fr, /zh, /hi, /ru, /ar).
+  async rewrites() {
+    const F = "https://ppw-flipbook.vercel.app";
+    return [
+      { source: "/read/potato-processing-weekly", destination: `${F}/index.html` },
+      { source: "/read/potato-processing-weekly/:slug(issue-[0-9-]+)", destination: `${F}/:slug/index.html` },
+      { source: "/read/potato-processing-weekly/:slug(issue-[0-9-]+)/:lang(hi|es|pt|fr|ru|zh|ar)", destination: `${F}/:slug/:lang/index.html` },
+      { source: "/read/potato-processing-weekly/:path*", destination: `${F}/:path*` },
+    ];
+  },
   async redirects() {
     return [
       // One canonical host (7 Nov 2026): potatopedia.com served a full duplicate of the site and Google indexed both.
