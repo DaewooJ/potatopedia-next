@@ -8,15 +8,15 @@ import { WRAP, H1, H2, P, KICK, CARD, LINK, Crumbs, crumbsLd, JsonLd, Masthead, 
 
 // /newsletters — the three Potatopedia titles + the magazine, one signup box (13 Nov 2026).
 const PATH = "/newsletters";
-const TITLE = "Potato Industry Newsletters: Processing, Seed and Prices";
+const TITLE = "Potato Newsletter: Free Potato Industry Newsletters (Weekly)";
 const DESC = "Three free potato industry newsletters from Potatopedia: Potato Processing Weekly, Seed Potato & Field and Potato Prices & Trade. Primary sources, global coverage.";
 
 export const metadata = {
-  title: TITLE,
+  title: { absolute: TITLE },
   description: DESC,
   alternates: { canonical: SITE + PATH },
-  openGraph: { title: `${TITLE} — Potatopedia`, description: DESC, type: "website", url: SITE + PATH, images: ["/og-image.png"] },
-  twitter: { card: "summary_large_image", title: `${TITLE} — Potatopedia`, description: DESC },
+  openGraph: { title: TITLE, description: DESC, type: "website", url: SITE + PATH, images: ["/og-image.png"] },
+  twitter: { card: "summary_large_image", title: TITLE, description: DESC },
 };
 
 const crumbs = [{ name: "Home", href: "/" }, { name: "Newsletters", href: PATH }];
@@ -66,7 +66,7 @@ export default function NewslettersPage() {
           <p style={KICK}>Newsletters</p>
           <h1 style={H1}>Potato industry newsletters: processing, seed and prices, by Potatopedia</h1>
           <p data-summary="true" style={{ ...P, fontSize: 18 }}>
-            Three free newsletters for the people who run the potato business worldwide. Potato Processing Weekly covers plants, capacity and technology in fries, chips, flakes and starch. Seed Potato &amp; Field covers varieties, certification, disease and storage. Potato Prices &amp; Trade covers prices, export flows and crop estimates. Every story links its primary source.
+            The free potato newsletter for the people who run the potato business worldwide, in three titles (<Link href="/magazines" style={LINK}>read each issue as a magazine</Link>). Potato Processing Weekly covers plants, capacity and technology in fries, chips, flakes and starch. Seed Potato &amp; Field covers varieties, certification, disease and storage. Potato Prices &amp; Trade covers prices, export flows and crop estimates. Every story links its primary source.
           </p>
           <TrustLine />
         </div>

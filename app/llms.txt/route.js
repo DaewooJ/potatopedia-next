@@ -1,6 +1,19 @@
 import { getSiteStats, fmt } from "../../lib/site-stats";
 import { INDIA_POTATO } from "../../lib/facts";
 import { getAllReports } from "../../lib/report-pages";
+import { NEWSLETTERS } from "../../lib/newsletters";
+
+// Magazines entry (4 Dec 2026): what each title covers, free, cadence from lib/newsletters.js (never typed by hand).
+const MAG_DESC = {
+  "potato-processing-weekly": "A free food processing magazine for the potato industry: fries, chips, flakes, starch and dehydrated potato, processing plants, technology, machinery, packaging and the frozen trade",
+  "seed-potato-field": "A free potato grower magazine: seed, varieties, certification, disease, storage and farm machinery",
+  "potato-prices-trade": "A free potato trade magazine: mandi and world prices, exports and imports, frozen-fry and flake trade, cold-store stocks and crop estimates",
+};
+const MAGAZINES_MD = [
+  "## Magazines (free flipbook + PDF editions)",
+  "- [Potato magazines](https://www.potatopedia.com/magazines) — Free potato industry magazines by Potatopedia: every newsletter issue as a designed magazine edition, read online as a flipbook or downloaded as a PDF (emailed link, 7 days), for India and the world",
+  ...NEWSLETTERS.map((n) => `- [${n.name} Magazine](https://www.potatopedia.com/magazines/${n.slug}) — ${MAG_DESC[n.slug]}. Free. ${n.cadenceLabel}.`),
+].join("\n");
 
 export async function GET() {
   const st = await getSiteStats();
@@ -60,6 +73,8 @@ Potatopedia is the most comprehensive potato intelligence platform on the web. W
 - [Potato news](https://www.potatopedia.com/news) — Every story from the three newsletters as its own page (/news/yyyy/mm/slug), with a 40-60 word summary, "Why it matters" and primary-source links
 - Issues — the web version of each newsletter issue at /issues/<newsletter>/<yyyy-mm-dd>
 - [Google News sitemap](https://www.potatopedia.com/news-sitemap.xml) — stories from the last 48 hours
+
+${MAGAZINES_MD}
 - [Editorial standards](https://www.potatopedia.com/editorial-standards) — How news is chosen and checked: primary sources only, no aggregators, dated corrections, sponsors labelled and kept apart
 - [Authors](https://www.potatopedia.com/authors) — Who writes: the Potatopedia Editorial desk and named expert contributors
 - [Write for Potatopedia](https://www.potatopedia.com/contribute) — Expert programme for breeders, scientists, extension specialists and consultants (800-1,500 words, bylined)

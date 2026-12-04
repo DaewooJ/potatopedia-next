@@ -4,21 +4,94 @@ import { magazineIssues, magHref, magTitleHref, magazineOf } from "@/lib/magazin
 import { POTATOPEDIA_PUBLISHER } from "@/lib/authors";
 import NewsletterSignup from "@/components/NewsletterSignup";
 import { Crumbs, crumbsLd, JsonLd, TrustLine, LINK } from "@/components/NewsUI";
-import { SERIF, MWRAP, MKICK, mbtn, SectionLabel, MagCard, TitleCover, magPeriodicalId, magIssueLd, magName } from "@/components/MagazineUI";
+import { SERIF, MWRAP, MKICK, mbtn, SectionLabel, MagCard, TitleCover, magPeriodicalId, magIssueLd, magName, MagFaq, faqLd, ADS_MAILTO } from "@/components/MagazineUI";
+import MagazineShare from "@/components/MagazineShare";
 
 // /magazines — every magazine title and every edition, newest first (14 Nov 2026). Data: issues with a magazine.
 export const revalidate = 86400;
 
-const TITLE = "Potato Industry Magazines";
-const DESC = "Free digital magazines from Potatopedia: Potato Processing Weekly, Seed Potato & Field and Potato Prices & Trade. Flip through each edition or get the PDF.";
+// Titles/H1 from the 4 Dec 2026 keyword brief (Pers/commands/prompts/2026-12-04-potatopedia-magazines): "potato magazine"
+// on the hub, "agri magazines in India" in the India block, FAQ for "potato journal" / frozen-processing AI queries.
+const TITLE = "Free potato industry magazines";
+const SEO_TITLE = "Potato Magazine: Free Potato Industry Magazines, PDF + Flipbook";
+const DESC = "Free potato and food processing magazines on processing, seed and trade, global and India. Flip online or download the PDF; share it with your team.";
 
 export const metadata = {
-  title: `${TITLE}: Free Digital Editions`,
+  title: { absolute: SEO_TITLE },
   description: DESC.slice(0, 158),
   alternates: { canonical: `${SITE}/magazines` },
-  openGraph: { title: `${TITLE} · Potatopedia`, description: DESC, type: "website", url: `${SITE}/magazines`, images: ["/og-image.png"] },
-  twitter: { card: "summary_large_image", title: `${TITLE} · Potatopedia`, description: DESC },
+  openGraph: { title: SEO_TITLE, description: DESC, type: "website", url: `${SITE}/magazines`, images: ["/og-image.png"] },
+  twitter: { card: "summary_large_image", title: SEO_TITLE, description: DESC },
 };
+
+// The words each title page owns, used as anchor text on the hub.
+const ANCHOR = {
+  "potato-processing-weekly": "potato processing and fries",
+  "seed-potato-field": "seed and growing",
+  "potato-prices-trade": "prices and potato trade",
+};
+
+const READERS = [
+  ["Processors and QA", "Fry, chip, flake and starch plants: capacity, lines, raw material and quality."],
+  ["Seed growers and FPOs", "Varieties, certified seed, disease pressure and storage, season by season."],
+  ["Traders and cold stores", "Prices by market, export and import flows, stocks and freight."],
+  ["Machinery and input companies", "Who is building, expanding and buying, and where the next orders come from."],
+];
+
+// "What each edition covers" tiles (value-chain words: food technology, food machinery/equipment, packaging, cold chain,
+// farm machinery). Copy only, no figures.
+const COVERS = [
+  ["Food processing and technology", "Fries, chips, flakes, starch and dehydrated potato, and the food technology behind them.", "potato-processing-weekly"],
+  ["Food machinery and equipment", "Peelers, fryers, optical sorters, slicers and whole plant lines: the food equipment that runs a potato plant.", "potato-processing-weekly"],
+  ["Packaging", "Frozen-fry packs, chip packs and the lines that fill and seal them.", "potato-processing-weekly"],
+  ["Cold storage and cold chain", "Cold stores, storage losses and the reefer trade that moves potatoes across borders.", "potato-prices-trade"],
+  ["Farm machinery and seed", "Planters, harvesters, graders and certified seed, from the field to the store.", "seed-potato-field"],
+  ["Prices and trade", "Mandi rates, exports and imports, and the world markets that set them.", "potato-prices-trade"],
+];
+
+const lc = (t) => t.charAt(0).toLowerCase() + t.slice(1);
+
+function hubFaq() {
+  const [ppw, spf, ppt] = NEWSLETTERS;
+  return [
+    {
+      q: "Is there a free potato magazine?",
+      a: `Yes. Potatopedia publishes three free potato industry magazines: ${ppw.name}, ${spf.name} and ${ppt.name}. Every edition can be read online as a flipbook, page by page, or downloaded as a PDF to read offline and pass around your team. There is no subscription fee and no paywall.`,
+    },
+    {
+      q: "Which trade publications cover the frozen potato processing industry?",
+      a: `${ppw.name} covers the frozen potato processing industry: French fries, flakes and chips, plant openings and expansions, processing technology and the frozen-fry trade. It is free from Potatopedia and comes out ${lc(ppw.cadenceLabel)} as a newsletter and a magazine edition, while ${ppt.name} adds frozen-fry export prices and volumes.`,
+      node: <><Link href={magTitleHref(ppw.slug)} style={LINK}>{ppw.name}</Link> covers the frozen potato processing industry: French fries, flakes and chips, plant openings and expansions, processing technology and the frozen-fry trade. It is free from Potatopedia and comes out {lc(ppw.cadenceLabel)} as a newsletter and a magazine edition, while <Link href={magTitleHref(ppt.slug)} style={LINK}>{ppt.name}</Link> adds frozen-fry export prices and volumes.</>,
+    },
+    {
+      q: "How do I download the PDF of a potato magazine?",
+      a: "Open any edition, enter your name and email in the PDF box, and we email you a download link. The link works for 7 days and you can forward it to colleagues. Company and role are optional, and the newsletter is a separate tick box: you only receive it if you confirm.",
+    },
+    {
+      q: "Are there free agriculture magazines in India for the potato trade?",
+      a: "Yes. All three Potatopedia magazines are free and written for India's potato trade as much as the world's: processors, seed growers, cold stores, traders and FPOs. Each edition carries Indian news, seed rules and prices next to world markets, in English, as a flipbook online or a PDF you can download and share.",
+    },
+    {
+      q: "How often does each potato magazine come out?",
+      a: `${ppw.name} comes out ${lc(ppw.cadenceLabel)}, ${spf.name} ${lc(spf.cadenceLabel)} and ${ppt.name} on the ${lc(ppt.cadenceLabel)}. Each newsletter issue also comes as a magazine edition with a flipbook and a PDF. Subscribe free and every new edition reaches your inbox.`,
+    },
+    {
+      q: "How can my company advertise or be featured in a potato magazine?",
+      a: "Write to hi@potatopedia.com with your company, the title or titles you want and the edition or month. Ads and sponsored pages in the next edition reach processors, seed growers and traders in India and abroad, always clearly labelled. Rates are on request, and the ad options are set out on our advertise page.",
+      node: <>Write to <a href={ADS_MAILTO("Advertising in Potatopedia magazines")} style={LINK}>hi@potatopedia.com</a> with your company, the title or titles you want and the edition or month. Ads and sponsored pages in the next edition reach processors, seed growers and traders in India and abroad, always clearly labelled. Rates are on request, and the ad options are set out on our <Link href="/advertise" style={LINK}>advertise page</Link>.</>,
+    },
+    {
+      q: "Is there a free food processing magazine for potato products?",
+      a: `Yes. ${ppw.name} is a free food processing magazine for potato-based foods: French fries, chips and snacks, flakes, starch and dehydrated potato, with the plant machinery that makes them and the frozen trade that ships them. It comes out ${lc(ppw.cadenceLabel)}, as a flipbook online and a PDF you can download.`,
+      node: <>Yes. <Link href={magTitleHref(ppw.slug)} style={LINK}>{ppw.name}</Link> is a free food processing magazine for potato-based foods: French fries, chips and snacks, flakes, starch and dehydrated potato, with the plant machinery that makes them and the frozen trade that ships them. It comes out {lc(ppw.cadenceLabel)}, as a flipbook online and a PDF you can download.</>,
+    },
+    {
+      q: "Which food industry trade publications cover potatoes?",
+      a: `Potatopedia's three free titles cover potatoes across the food industry. ${ppw.name} covers processing, food technology, machinery and packaging. ${spf.name} covers seed, varieties and farm machinery. ${ppt.name} covers prices, exports, imports and cold-store stocks. Each comes as a newsletter and a magazine edition.`,
+      node: <>Potatopedia&apos;s three free titles cover potatoes across the food industry. <Link href={magTitleHref(ppw.slug)} style={LINK}>{ppw.name}</Link> covers processing, food technology, machinery and packaging. <Link href={magTitleHref(spf.slug)} style={LINK}>{spf.name}</Link> covers seed, varieties and farm machinery. <Link href={magTitleHref(ppt.slug)} style={LINK}>{ppt.name}</Link> covers prices, exports, imports and cold-store stocks. Each comes as a newsletter and a magazine edition.</>,
+    },
+  ];
+}
 
 export default async function MagazinesHub() {
   const all = await magazineIssues();
@@ -26,6 +99,7 @@ export default async function MagazinesHub() {
   const lm = latest ? magazineOf(latest) : null;
   const ln = latest ? bySlug(latest.newsletter) : null;
   const crumbs = [{ name: "Home", href: "/" }, { name: "Magazines", href: "/magazines" }];
+  const faq = hubFaq();
   const ld = {
     "@context": "https://schema.org",
     "@graph": [
@@ -38,7 +112,8 @@ export default async function MagazinesHub() {
         publisher: { "@id": SITE + "/#publisher" },
         hasPart: NEWSLETTERS.map((n) => ({ "@id": magPeriodicalId(n.slug) })),
       },
-      ...NEWSLETTERS.map((n) => ({ "@type": "Periodical", "@id": magPeriodicalId(n.slug), name: magName(n), url: SITE + magTitleHref(n.slug), publisher: { "@id": SITE + "/#publisher" } })),
+      ...NEWSLETTERS.map((n) => ({ "@type": "Periodical", "@id": magPeriodicalId(n.slug), name: magName(n), url: SITE + magTitleHref(n.slug), inLanguage: "en", isAccessibleForFree: true, publisher: { "@id": SITE + "/#publisher" } })),
+      faqLd(faq, `${SITE}/magazines#faq`),
       ...all.slice(0, 30).map(magIssueLd),
       crumbsLd(crumbs),
       POTATOPEDIA_PUBLISHER,
@@ -54,13 +129,14 @@ export default async function MagazinesHub() {
           <div style={{ display: "flex", flexWrap: "wrap", gap: "30px 56px", alignItems: "center", marginTop: 8 }}>
             <div style={{ flex: "1 1 480px", minWidth: 0 }}>
               <p style={{ ...MKICK, color: "var(--gold)", margin: "0 0 14px" }}>Potatopedia magazines</p>
-              <h1 style={{ fontSize: "clamp(34px, 5.4vw, 60px)", lineHeight: 1.04, letterSpacing: "-.02em", fontFamily: SERIF, fontWeight: 400, color: "var(--ink)", margin: "0 0 18px" }}>The potato industry, laid out as a magazine</h1>
+              <h1 style={{ fontSize: "clamp(34px, 5.4vw, 60px)", lineHeight: 1.04, letterSpacing: "-.02em", fontFamily: SERIF, fontWeight: 400, color: "var(--ink)", margin: "0 0 18px" }}>Free potato industry magazines</h1>
               <p style={{ margin: 0, fontSize: "clamp(17px, 1.7vw, 19px)", lineHeight: 1.6, color: "var(--ink2)", maxWidth: 620 }}>
-                Each newsletter issue also comes as a designed magazine edition. Turn the pages on screen, or get the PDF by email to read offline and pass to your team. Free, with every figure traced to its primary source.
+                Each newsletter issue also comes as a designed potato magazine edition. Turn the pages on screen, or get the PDF by email to read offline and pass to your team. Free, with every figure traced to its primary source.
               </p>
               {latest && (
                 <div style={{ display: "flex", flexWrap: "wrap", gap: 10, marginTop: 24 }}>
                   <Link href={magHref(latest)} style={mbtn("#C62828", "#fff")}>Read the latest edition <span aria-hidden="true">→</span></Link>
+                  {lm?.pdf?.file && <Link href={`${magHref(latest)}#pdf`} style={mbtn("var(--ink)", "var(--bg)")}>Download the PDF</Link>}
                   <a href="#titles" style={mbtn("transparent", "var(--ink)", "1.5px solid var(--ink)")}>Browse the titles</a>
                 </div>
               )}
@@ -89,13 +165,31 @@ export default async function MagazinesHub() {
                     {tm ? <img src={tm.pages[0].src} alt="" width={tm.pages[0].w} height={tm.pages[0].h} loading="lazy" style={{ width: "100%", height: "auto", display: "block", borderRadius: 3, boxShadow: "0 14px 26px -16px rgba(22,20,15,.6)" }} /> : <TitleCover n={n} compact />}
                   </Link>
                   <div style={{ minWidth: 0, display: "flex", flexDirection: "column", gap: 6 }}>
-                    <h3 style={{ margin: 0, fontFamily: SERIF, fontWeight: 400, fontSize: 22, lineHeight: 1.2 }}><Link href={magTitleHref(n.slug)} style={{ color: "var(--ink)", textDecoration: "none" }}>{n.name}</Link></h3>
+                    <h3 style={{ margin: 0, fontFamily: SERIF, fontWeight: 400, fontSize: 22, lineHeight: 1.2 }}><Link href={magTitleHref(n.slug)} style={{ color: "var(--ink)", textDecoration: "none" }}>{n.name} <span style={{ color: "var(--mute)", fontSize: 17 }}>— {ANCHOR[n.slug]}</span></Link></h3>
                     <p style={{ margin: 0, fontSize: 13, color: n.accent, fontWeight: 600 }}>{n.cadenceLabel}</p>
                     <p style={{ margin: 0, fontSize: 14, lineHeight: 1.5, color: "var(--mute)" }}>{n.covers.slice(0, 3).join(" · ")}</p>
-                    <p style={{ margin: "auto 0 0", paddingTop: 6, fontSize: 13.5 }}>
+                    <p style={{ margin: "auto 0 0", paddingTop: 6, fontSize: 13.5, display: "flex", flexWrap: "wrap", gap: 8, alignItems: "center" }}>
                       <Link href={magTitleHref(n.slug)} style={LINK}>{mine.length ? `${mine.length} ${mine.length === 1 ? "edition" : "editions"} →` : "First edition coming soon →"}</Link>
+                      {tm?.pdf?.file && <Link href={`${magHref(top)}#pdf`} aria-label={`${n.name}: download the latest PDF`} style={{ fontSize: 11.5, fontWeight: 700, letterSpacing: ".08em", color: "#fff", background: n.accent, borderRadius: 999, padding: "4px 10px", textDecoration: "none" }}>PDF</Link>}
                     </p>
+                    <MagazineShare url={SITE + magTitleHref(n.slug)} title={magName(n)} label="" compact />
                   </div>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+
+        <section aria-labelledby="covers-h" style={{ marginTop: 56 }}>
+          <SectionLabel id="covers-h">What each edition covers</SectionLabel>
+          <ul style={{ listStyle: "none", margin: 0, padding: 0, display: "grid", gap: 12, gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 300px), 1fr))" }}>
+            {COVERS.map(([head, line, slug]) => {
+              const t = bySlug(slug);
+              return (
+                <li key={head} style={{ background: "var(--card)", border: "1px solid var(--line)", borderLeft: `4px solid ${t.accent}`, borderRadius: 12, padding: "14px 16px", display: "flex", flexDirection: "column", gap: 4 }}>
+                  <span style={{ fontSize: 16, fontWeight: 600, color: "var(--ink)" }}>{head}</span>
+                  <span style={{ fontSize: 14.5, lineHeight: 1.5, color: "var(--ink2)" }}>{line}</span>
+                  <Link href={magTitleHref(slug)} style={{ ...LINK, fontSize: 13.5, marginTop: "auto", paddingTop: 4 }}>In {t.name} →</Link>
                 </li>
               );
             })}
@@ -113,13 +207,45 @@ export default async function MagazinesHub() {
           )}
         </section>
 
+        <section aria-labelledby="india-h" style={{ marginTop: 64, display: "flex", flexWrap: "wrap", gap: "24px 48px" }}>
+          <div style={{ flex: "1 1 420px", minWidth: 0 }}>
+            <p style={{ ...MKICK, color: "#C62828", margin: "0 0 10px" }}>India and the world</p>
+            <h2 id="india-h" style={{ margin: "0 0 14px", fontFamily: SERIF, fontWeight: 400, fontSize: "clamp(26px, 3.4vw, 36px)", lineHeight: 1.15, color: "var(--ink)" }}>For India&apos;s potato and agri trade</h2>
+            <p style={{ margin: 0, fontSize: 16.5, lineHeight: 1.7, color: "var(--ink2)", maxWidth: 640 }}>
+              Indian processors, seed growers, cold-store owners and traders get the same editions as the rest of the world, free. Each issue sets Indian plant news, seed rules and mandi prices beside the global fry, flake and export markets, so the local season and the world price sit on one page. Among agri magazines in India, these are the ones given wholly to the potato, and among the few food processing magazines in India written for the potato trade.
+            </p>
+          </div>
+          <div style={{ flex: "1 1 360px", minWidth: 0 }}>
+            <h2 style={{ ...MKICK, color: "var(--mute2)", margin: "0 0 14px" }}>Who reads these magazines</h2>
+            <ul style={{ listStyle: "none", margin: 0, padding: 0, display: "grid", gap: 10 }}>
+              {READERS.map(([who, what]) => (
+                <li key={who} style={{ background: "var(--card)", border: "1px solid var(--line)", borderRadius: 12, padding: "12px 16px" }}>
+                  <span style={{ display: "block", fontSize: 15.5, fontWeight: 600, color: "var(--ink)" }}>{who}</span>
+                  <span style={{ display: "block", marginTop: 2, fontSize: 14, lineHeight: 1.5, color: "var(--mute)" }}>{what}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        <MagFaq id="faq-h" items={faq} />
+
+        <section aria-labelledby="ads-h" style={{ marginTop: 64, background: "var(--paper)", border: "1px solid var(--line)", borderRadius: 18, padding: "26px 24px" }}>
+          <h2 id="ads-h" style={{ margin: "0 0 10px", fontFamily: SERIF, fontWeight: 400, fontSize: "clamp(24px, 3vw, 32px)", lineHeight: 1.2, color: "var(--ink)" }}>Advertise in a potato magazine</h2>
+          <p style={{ margin: 0, fontSize: 16, lineHeight: 1.6, color: "var(--ink2)", maxWidth: 720 }}>Ads and sponsored pages in the next edition reach processors, seed growers and traders in India and abroad. Made for food machinery and food equipment makers, packaging, cold-chain and farm machinery companies, and seed and input firms. Rates on request.</p>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: 10, marginTop: 18 }}>
+            <a href={ADS_MAILTO("Advertising in Potatopedia magazines")} style={mbtn("#C62828", "#fff")}>Email hi@potatopedia.com</a>
+            <Link href="/advertise" style={mbtn("transparent", "var(--ink)", "1.5px solid var(--ink)")}>See ad options</Link>
+          </div>
+        </section>
+
         <section id="subscribe" aria-label="Subscribe" style={{ margin: "64px auto 0", maxWidth: 760, scrollMarginTop: 90 }}>
           <NewsletterSignup compact defaults={[NEWSLETTERS[0].slug]} title="Get every new edition by email" intro="Free. Tick the titles you want; one email to confirm, one-click unsubscribe." source="magazines" />
         </section>
         <footer style={{ marginTop: 40, borderTop: "1px solid var(--line)", paddingTop: 18, display: "grid", gap: 8 }}>
           <TrustLine />
           <p style={{ margin: 0, fontSize: 13.5, color: "var(--mute)" }}>
-            <Link href="/newsletters" style={{ color: "var(--gold)" }}>The newsletters</Link> · <Link href="/news" style={{ color: "var(--gold)" }}>Potato news</Link> · <Link href="/advertise" style={{ color: "var(--gold)" }}>Advertise in a magazine</Link>
+            <Link href="/newsletters" style={{ color: "var(--gold)" }}>Potato newsletter</Link> · <Link href="/news" style={{ color: "var(--gold)" }}>Potato news</Link> · <Link href="/advertise" style={{ color: "var(--gold)" }}>Advertise in a magazine</Link>
           </p>
         </footer>
       </div>
