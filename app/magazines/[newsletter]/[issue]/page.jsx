@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SITE, bySlug, issueLabel, fmtDate, dayStr, issueHref, newsHref } from "@/lib/newsletters";
-import { magazineIssue, magazineIssues, magHref, magTitleHref, magazineOf, magRef, magazineTitle } from "@/lib/magazine";
+import { magazineIssue, magazineIssues, magHref, magTitleHref, magazineOf, magRef, magazineTitle, readerHref } from "@/lib/magazine";
 import { itemsByIds } from "@/lib/news-db";
 import { POTATOPEDIA_PUBLISHER } from "@/lib/authors";
 import NewsletterSignup from "@/components/NewsletterSignup";
@@ -48,7 +48,7 @@ export default async function MagazineIssuePage({ params }) {
   const n = bySlug(issue.newsletter);
   const m = magazineOf(issue);
   const ids = [issue.lead_item_id, ...(Array.isArray(issue.item_ids) ? issue.item_ids : [])].filter((x) => x !== null && x !== undefined);
-  const [items, all] = await Promise.all([itemsByIds(ids), magazineIssues(n.slug)]);
+  const [items, all, reader] = await Promise.all([itemsByIds(ids), magazineIssues(n.slug), readerHref(issue)]);
   const more = all.filter((i) => String(i.id) !== String(issue.id)).slice(0, 4);
   const url = SITE + magHref(issue);
   const crumbs = [{ name: "Home", href: "/" }, { name: "Magazines", href: "/magazines" }, { name: n.name, href: magTitleHref(n.slug) }, { name: issueLabel(issue.issue_no), href: magHref(issue) }];
@@ -81,7 +81,10 @@ export default async function MagazineIssuePage({ params }) {
             <h1 id="mag-h" style={{ margin: 0, fontSize: "clamp(24px, 3.2vw, 34px)", lineHeight: 1.15, fontFamily: SERIF, fontWeight: 400, color: "var(--ink)" }}>
               {magName(n)} <span style={{ color: "var(--mute)" }}>· {issueLabel(issue.issue_no)}</span>
             </h1>
-            <p style={{ margin: 0, fontSize: 14, color: "var(--mute)" }}>{fmtDate(dayStr(issue.issue_date))} · {m.pages.length} pages · tap, swipe or use the arrow keys</p>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: "8px 14px", alignItems: "center" }}>
+              <p style={{ margin: 0, fontSize: 14, color: "var(--mute)" }}>{fmtDate(dayStr(issue.issue_date))} · {m.pages.length} pages · tap, swipe or use the arrow keys</p>
+              {reader && <a href={reader} style={mbtn("#C62828", "#fff")}><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true" style={{ flex: "none" }}><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>Read full screen</a>}
+            </div>
           </div>
         </div>
         <div style={{ maxWidth: 1240, margin: "0 auto", padding: "0 8px" }}>
@@ -96,6 +99,7 @@ export default async function MagazineIssuePage({ params }) {
             <h2 style={{ margin: "0 0 14px", fontSize: "clamp(26px, 3.6vw, 40px)", lineHeight: 1.12, color: "var(--ink)" }}>{issue.subject}</h2>
             {issue.intro && <p style={{ margin: 0, fontSize: 17, lineHeight: 1.65, color: "var(--ink2)" }}>{issue.intro}</p>}
             <div style={{ display: "flex", flexWrap: "wrap", gap: 10, marginTop: 22 }}>
+              {reader && <a href={reader} style={mbtn("#C62828", "#fff")}><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true" style={{ flex: "none" }}><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>Read full screen</a>}
               <Link href={issueHref(issue)} style={mbtn("var(--ink)", "var(--bg)")}>Read this issue as news, with sources <span aria-hidden="true">→</span></Link>
             </div>
 

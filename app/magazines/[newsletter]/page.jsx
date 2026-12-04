@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { NEWSLETTERS, SITE, bySlug, issueLabel, fmtDate, dayStr, issueHref } from "@/lib/newsletters";
-import { magazineIssues, magHref, magTitleHref, magazineOf, magRef, magazineTitle } from "@/lib/magazine";
+import { magazineIssues, magHref, magTitleHref, magazineOf, magRef, magazineTitle, readerTitleHref } from "@/lib/magazine";
 import { periodicalId } from "@/lib/newsletter-pages";
 import { POTATOPEDIA_PUBLISHER } from "@/lib/authors";
 import NewsletterSignup from "@/components/NewsletterSignup";
@@ -46,6 +46,7 @@ export default async function MagazineTitlePage({ params }) {
   const url = SITE + magTitleHref(n.slug);
   const crumbs = [{ name: "Home", href: "/" }, { name: "Magazines", href: "/magazines" }, { name: n.name, href: magTitleHref(n.slug) }];
   const others = NEWSLETTERS.filter((x) => x.slug !== n.slug);
+  const reader = readerTitleHref(n.slug);
   const live = process.env.REPORT_GATE_LIVE === "true" && !!process.env.REPORT_LINK_SECRET;
   const ld = {
     "@context": "https://schema.org",
@@ -88,6 +89,7 @@ export default async function MagazineTitlePage({ params }) {
                 {latest ? (
                   <>
                     <Link href={magHref(latest)} style={mbtn("#C62828", "#fff")}>Read the latest edition <span aria-hidden="true">→</span></Link>
+                    {reader && <a href={reader} style={mbtn("var(--ink)", "var(--bg)")}><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true" style={{ flex: "none" }}><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>Read full screen</a>}
                     <a href="#subscribe" style={mbtn("transparent", "var(--ink)", "1.5px solid var(--ink)")}>Subscribe free</a>
                   </>
                 ) : <a href="#subscribe" style={mbtn("#C62828", "#fff")}>Subscribe free to get the first edition</a>}
@@ -122,6 +124,7 @@ export default async function MagazineTitlePage({ params }) {
                 {latest.intro && <p style={{ margin: 0, fontSize: 16.5, lineHeight: 1.65, color: "var(--ink2)" }}>{latest.intro}</p>}
                 <div style={{ display: "flex", flexWrap: "wrap", gap: 10, marginTop: 20 }}>
                   <Link href={magHref(latest)} style={mbtn("var(--ink)", "var(--bg)")}>Flip through the magazine <span aria-hidden="true">→</span></Link>
+                  {reader && <a href={reader} style={mbtn("#C62828", "#fff")}><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true" style={{ flex: "none" }}><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>Read full screen</a>}
                   <Link href={issueHref(latest)} style={mbtn("transparent", "var(--ink)", "1.5px solid var(--line2)")}>Read it as news</Link>
                 </div>
               </div>
