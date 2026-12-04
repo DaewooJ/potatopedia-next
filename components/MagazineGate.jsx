@@ -2,6 +2,7 @@
 
 import { useId, useState } from "react";
 import { REPORT_ROLES } from "@/lib/leads";
+import MagazineShare from "@/components/MagazineShare";
 
 // Email-gated PDF of an issue's magazine edition (14 Nov 2026). Reuses the country-report gate: POST /api/lead type
 // report_download with report "issue/<title>/<date>" → lead saved in Neon (→ Pers via estate-sync) → a signed 7-day link
@@ -11,7 +12,8 @@ const RED = "#C62828";
 const fld = { width: "100%", boxSizing: "border-box", padding: "11px 12px", fontSize: 15, fontFamily: "inherit", border: "1px solid var(--line2)", borderRadius: 10, background: "var(--card)", color: "var(--ink)", minWidth: 0 };
 const lbl = { display: "block", fontSize: 13, fontWeight: 500, color: "var(--ink2)", marginBottom: 5 };
 
-export default function MagazineGate({ magRef, title, pages, mb, newsletter, newsletterName, live }) {
+// shareUrl = the public edition page (never the private /api/report token link), shown in the success panel.
+export default function MagazineGate({ magRef, title, pages, mb, newsletter, newsletterName, live, shareUrl, shareTitle, issueText }) {
   const uid = useId().replace(/:/g, "");
   const [state, setState] = useState("idle"); // idle | sending | done
   const [error, setError] = useState("");
@@ -43,7 +45,7 @@ export default function MagazineGate({ magRef, title, pages, mb, newsletter, new
           body: JSON.stringify({ ...common, titles: [newsletter], source: `${magRef}/pdf` }),
         }).catch(() => {});
       }
-      try { window.gtag?.("event", "magazine_pdf_request", { magazine: title, newsletter_optin: sub ? "yes" : "no" }); } catch {}
+      try { window.gtag?.("event", "magazine_pdf_request", { title: shareTitle || title, issue: issueText || "", magazine: title, newsletter_optin: sub ? "yes" : "no" }); } catch {}
       if (sub) try { window.gtag?.("event", "newsletter_signup", { newsletters: newsletter, signup_source: `${magRef}/pdf`, page_type: "issue" }); } catch {}
       setSent({ to: common.email, ok: out.sent !== false, sub });
       setState("done");
@@ -72,6 +74,12 @@ export default function MagazineGate({ magRef, title, pages, mb, newsletter, new
             ? <>We sent the download link for the PDF to <b>{sent.to}</b>. It works for 7 days.{sent.sub ? ` A second email asks you to confirm ${newsletterName}; nothing is sent until you do.` : ""}</>
             : <>Please write to <a href="mailto:hi@potatopedia.com" style={{ color: "var(--gold)" }}>hi@potatopedia.com</a> and we will send the PDF.</>}
         </p>
+        {shareUrl && (
+          <div style={{ marginTop: 16, paddingTop: 14, borderTop: "1px solid var(--line)" }}>
+            <p style={{ margin: "0 0 10px", fontSize: 15, fontWeight: 600, color: "var(--ink)" }}>Share this edition with your team</p>
+            <MagazineShare url={shareUrl} title={shareTitle || title} issue={issueText || ""} label="" />
+          </div>
+        )}
       </div>
     );
   }

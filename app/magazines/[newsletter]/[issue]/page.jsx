@@ -8,7 +8,8 @@ import NewsletterSignup from "@/components/NewsletterSignup";
 import MagazineFlipbook from "@/components/MagazineFlipbook";
 import MagazineGate from "@/components/MagazineGate";
 import { Crumbs, crumbsLd, JsonLd, TrustLine, LINK } from "@/components/NewsUI";
-import { SERIF, MWRAP, MKICK, mbtn, SectionLabel, MagCard, magPeriodicalId, magIssueLd, magName } from "@/components/MagazineUI";
+import { SERIF, MWRAP, MKICK, mbtn, SectionLabel, MagCard, magPeriodicalId, magIssueLd, magName, ADS_MAILTO, FULLSCREEN_ICON } from "@/components/MagazineUI";
+import MagazineShare, { ReaderLink } from "@/components/MagazineShare";
 import { regionLabel } from "@/components/IssueView";
 
 // /magazines/<newsletter>/issue-NN — the magazine edition's own home (14 Nov 2026): flipbook first, then title, contents,
@@ -32,7 +33,8 @@ export async function generateMetadata({ params }) {
   const url = SITE + magHref(issue);
   const title = `${magName(n)} ${issueLabel(issue.issue_no)}: ${issue.subject}`;
   const description = `${magName(n)}, ${issueLabel(issue.issue_no)} (${fmtDate(dayStr(issue.issue_date))}): ${m.pages.length}-page digital edition. ${issue.preheader || ""}`.trim().slice(0, 158);
-  const img = { url: SITE + m.pages[0].src, width: m.pages[0].w, height: m.pages[0].h, alt: `${magName(n)}, ${issueLabel(issue.issue_no)}, front cover` };
+  // 1200×630 share card with the edition's front cover (opengraph-image.jsx); the cover JPG alone is 1132 px wide.
+  const img = { url: `${url}/opengraph-image`, width: 1200, height: 630, alt: `${magName(n)}, ${issueLabel(issue.issue_no)}, front cover` };
   return {
     title: title.length > 64 ? title.slice(0, 61).trimEnd() + "…" : title,
     description,
@@ -83,12 +85,16 @@ export default async function MagazineIssuePage({ params }) {
             </h1>
             <div style={{ display: "flex", flexWrap: "wrap", gap: "8px 14px", alignItems: "center" }}>
               <p style={{ margin: 0, fontSize: 14, color: "var(--mute)" }}>{fmtDate(dayStr(issue.issue_date))} · {m.pages.length} pages · tap, swipe or use the arrow keys</p>
-              {reader && <a href={reader} style={mbtn("#C62828", "#fff")}><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true" style={{ flex: "none" }}><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>Read full screen</a>}
+              {reader && <ReaderLink href={reader} title={magName(n)} issue={issueLabel(issue.issue_no)} style={mbtn("#C62828", "#fff")}>{FULLSCREEN_ICON}Read full screen</ReaderLink>}
             </div>
           </div>
         </div>
         <div style={{ maxWidth: 1240, margin: "0 auto", padding: "0 8px" }}>
           <MagazineFlipbook pages={m.pages} title={title} />
+        </div>
+        <div style={{ ...MWRAP, marginTop: 20, display: "flex", flexWrap: "wrap", gap: "14px 20px", alignItems: "center", justifyContent: "center" }}>
+          {m.pdf?.file && <a href="#pdf" style={mbtn("#C62828", "#fff")}>Download the PDF (free)</a>}
+          <MagazineShare url={url} title={magName(n)} issue={issueLabel(issue.issue_no)} />
         </div>
       </section>
 
@@ -99,7 +105,7 @@ export default async function MagazineIssuePage({ params }) {
             <h2 style={{ margin: "0 0 14px", fontSize: "clamp(26px, 3.6vw, 40px)", lineHeight: 1.12, color: "var(--ink)" }}>{issue.subject}</h2>
             {issue.intro && <p style={{ margin: 0, fontSize: 17, lineHeight: 1.65, color: "var(--ink2)" }}>{issue.intro}</p>}
             <div style={{ display: "flex", flexWrap: "wrap", gap: 10, marginTop: 22 }}>
-              {reader && <a href={reader} style={mbtn("#C62828", "#fff")}><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true" style={{ flex: "none" }}><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>Read full screen</a>}
+              {reader && <ReaderLink href={reader} title={magName(n)} issue={issueLabel(issue.issue_no)} style={mbtn("#C62828", "#fff")}>{FULLSCREEN_ICON}Read full screen</ReaderLink>}
               <Link href={issueHref(issue)} style={mbtn("var(--ink)", "var(--bg)")}>Read this issue as news, with sources <span aria-hidden="true">→</span></Link>
             </div>
 
@@ -133,9 +139,12 @@ export default async function MagazineIssuePage({ params }) {
           <div style={{ flex: "1 1 360px", minWidth: 0, display: "grid", gap: 20 }}>
             {m.pdf?.file && (
               <div id="pdf" style={{ scrollMarginTop: 90 }}>
-                <MagazineGate magRef={magRef(issue)} title={title} pages={m.pdf.pages || m.pages.length} mb={m.pdf.bytes ? (m.pdf.bytes / 1048576).toFixed(1) : null} newsletter={n.slug} newsletterName={n.name} live={live} />
+                <MagazineGate magRef={magRef(issue)} title={title} pages={m.pdf.pages || m.pages.length} mb={m.pdf.bytes ? (m.pdf.bytes / 1048576).toFixed(1) : null} newsletter={n.slug} newsletterName={n.name} live={live} shareUrl={url} shareTitle={magName(n)} issueText={issueLabel(issue.issue_no)} />
               </div>
             )}
+            <p style={{ margin: 0, fontSize: 14.5, lineHeight: 1.55, color: "var(--ink2)" }}>
+              Want your brand in the next {n.name}? Write to <a href={ADS_MAILTO(`Advertising in ${n.name}`)} style={LINK}>hi@potatopedia.com</a>
+            </p>
             <div id="subscribe" style={{ scrollMarginTop: 90 }}>
               <NewsletterSignup single defaults={[n.slug]} title={`Get ${n.name} by email`} intro="Each new issue and its magazine edition. Free." source={`magazines/${n.slug}/issue-${String(issue.issue_no).padStart(2, "0")}`} />
             </div>

@@ -79,4 +79,32 @@ export function TitleCover({ n, compact = false }) {
   );
 }
 
+// FAQ (4 Dec 2026): visible <details> list + FAQPage JSON-LD from the same items. item = {q, a (plain text, the schema
+// answer), node (optional JSX shown instead of a, with links)}. Answers open with the direct answer.
+export const faqLd = (items, id) => ({
+  "@type": "FAQPage",
+  "@id": id,
+  mainEntity: items.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+});
+
+export function MagFaq({ id, items, accent, title = "Questions" }) {
+  return (
+    <section aria-labelledby={id} style={{ marginTop: 64 }}>
+      <SectionLabel id={id} accent={accent}>{title}</SectionLabel>
+      <div style={{ display: "grid", gap: 10, maxWidth: 860 }}>
+        {items.map((f) => (
+          <details key={f.q} style={{ background: "var(--card)", border: "1px solid var(--line)", borderRadius: 12, padding: "0 18px" }}>
+            <summary style={{ cursor: "pointer", padding: "15px 0", fontSize: 16.5, fontWeight: 600, color: "var(--ink)", lineHeight: 1.4, minHeight: 44, boxSizing: "border-box" }}>{f.q}</summary>
+            <p style={{ margin: "0 0 16px", fontSize: 15.5, lineHeight: 1.65, color: "var(--ink2)" }}>{f.node || f.a}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+export const FULLSCREEN_ICON = <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true" style={{ flex: "none" }}><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>;
+
+export const ADS_MAILTO = (subject) => `mailto:hi@potatopedia.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent("Company:\nTitle(s):\nEdition/month:\nPhone:\n")}`;
+
 export const titleHref = magTitleHref;

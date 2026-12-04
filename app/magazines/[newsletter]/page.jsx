@@ -7,7 +7,8 @@ import { POTATOPEDIA_PUBLISHER } from "@/lib/authors";
 import NewsletterSignup from "@/components/NewsletterSignup";
 import MagazineGate from "@/components/MagazineGate";
 import { Crumbs, crumbsLd, JsonLd, TrustLine, LINK } from "@/components/NewsUI";
-import { SERIF, MWRAP, MKICK, mbtn, SectionLabel, MagCard, TitleCover, magPeriodicalId, magIssueLd, magName } from "@/components/MagazineUI";
+import { SERIF, MWRAP, MKICK, mbtn, SectionLabel, MagCard, TitleCover, magPeriodicalId, magIssueLd, magName, MagFaq, faqLd, ADS_MAILTO, FULLSCREEN_ICON } from "@/components/MagazineUI";
+import MagazineShare, { ReaderLink } from "@/components/MagazineShare";
 
 // /magazines/<newsletter> — one page per magazine title (14 Nov 2026): what it covers, how often, latest edition big
 // (cover, flipbook link, gated PDF), archive of back issues newest first, subscribe box, advertise link.
@@ -18,17 +19,62 @@ export function generateStaticParams() {
   return NEWSLETTERS.map((n) => ({ newsletter: n.slug }));
 }
 
+// Per-title search words (4 Dec 2026 keyword brief): "potato weekly", "potato trade", "seed potato" / "potato grower magazine".
+const SEO = {
+  "potato-processing-weekly": {
+    title: "Potato Weekly: Food & Potato Processing Magazine (Free)",
+    h1: "Potato Processing Weekly: the potato and food processing magazine",
+    kicker: "The free potato weekly · by Potatopedia",
+    intro: "Fries, chips, flakes, processing plants and the frozen trade, every week. A free food processing magazine for the potato industry: food production capacity, food technology on the line, food machinery and equipment from peelers to optical sorters, food packaging and the raw material behind it all, written for food manufacturing teams, snack and chips makers and their suppliers.",
+  },
+  "potato-prices-trade": {
+    title: "Potato Trade Magazine: Potato Prices & Trade (Free PDF)",
+    kicker: "The free potato trade magazine · by Potatopedia",
+    intro: "Mandi and global potato prices, exports and imports, and cold-store stocks, gathered into one free potato trade magazine.",
+  },
+  "seed-potato-field": {
+    title: "Seed Potato Magazine for Growers: Seed Potato & Field",
+    kicker: "The free seed potato magazine · by Potatopedia",
+    intro: "Seed, varieties, field practice and storage: a free potato grower magazine that follows the crop from certified seed to the store, with the farm machinery (planters, harvesters, graders) that moves it.",
+  },
+};
+
+const lc = (t) => t.charAt(0).toLowerCase() + t.slice(1);
+const when = (n) => (/^first/i.test(n.cadenceLabel) ? `on the ${lc(n.cadenceLabel)}` : lc(n.cadenceLabel));
+
+function titleFaq(n) {
+  const extra = n.slug === "potato-processing-weekly" ? [{
+    q: `Is ${n.name} a food processing magazine?`,
+    a: `Yes, for potato-based foods. ${n.name} covers the processing of French fries, chips, flakes, starch and dehydrated potato: plants, lines, technology, raw material and the frozen trade. It is free, and each edition comes as a flipbook online and a PDF.`,
+  }] : [];
+  return [
+    ...extra,
+    {
+      q: `What does ${magName(n)} cover?`,
+      a: `${magName(n)} is a free Potatopedia magazine for ${lc(n.reader).replace(/\.$/, "")}. It covers ${n.covers.map(lc).join("; ")}, with every figure traced to its primary source and each edition readable online or as a PDF.`,
+    },
+    {
+      q: `How often does ${n.name} come out?`,
+      a: `${n.name} comes out ${when(n)}. Each newsletter issue also comes as a magazine edition you can flip through online or download as a PDF. Subscribe free on this page and each new edition reaches your inbox, with one-click unsubscribe in every issue.`,
+    },
+    {
+      q: `How do I get the ${n.name} PDF?`,
+      a: `Open the latest edition and enter your name and email in the PDF box. We email you a download link that works for 7 days and can be forwarded to your team. Company and role are optional, and the PDF is free.`,
+    },
+  ];
+}
+
 export async function generateMetadata({ params }) {
   const n = bySlug((await params).newsletter);
   if (!n) return {};
   const [latest] = await magazineIssues(n.slug);
   const m = latest ? magazineOf(latest) : null;
   const url = SITE + magTitleHref(n.slug);
-  const title = `${magName(n)}: Free Digital Edition`;
-  const description = `${magName(n)} by Potatopedia: ${n.covers.slice(0, 3).join(", ")}. Flip through each edition online or get the PDF. Free.`.slice(0, 158);
+  const title = SEO[n.slug]?.title || `${magName(n)}: Free Digital Edition`;
+  const description = `${SEO[n.slug]?.intro || `${magName(n)} by Potatopedia.`} Flip each edition online or get the PDF.`.slice(0, 158);
   const img = m ? { url: SITE + m.pages[0].src, width: m.pages[0].w, height: m.pages[0].h, alt: `${magName(n)}, ${issueLabel(latest.issue_no)}, front cover` } : { url: SITE + "/og-image.png" };
   return {
-    title,
+    title: { absolute: title },
     description,
     alternates: { canonical: url },
     openGraph: { title, description, type: "website", url, images: [img] },
@@ -48,6 +94,8 @@ export default async function MagazineTitlePage({ params }) {
   const others = NEWSLETTERS.filter((x) => x.slug !== n.slug);
   const reader = readerTitleHref(n.slug);
   const live = process.env.REPORT_GATE_LIVE === "true" && !!process.env.REPORT_LINK_SECRET;
+  const seo = SEO[n.slug] || {};
+  const faq = titleFaq(n);
   const ld = {
     "@context": "https://schema.org",
     "@graph": [
@@ -65,6 +113,7 @@ export default async function MagazineTitlePage({ params }) {
         ...(issues.length ? { hasPart: issues.slice(0, 50).map((i) => ({ "@id": `${SITE}${magHref(i)}#magazine` })) } : {}),
       },
       ...issues.slice(0, 50).map(magIssueLd),
+      faqLd(faq, `${url}#faq`),
       crumbsLd(crumbs),
       POTATOPEDIA_PUBLISHER,
     ],
@@ -78,9 +127,9 @@ export default async function MagazineTitlePage({ params }) {
           <Crumbs items={crumbs} />
           <div style={{ display: "flex", flexWrap: "wrap", gap: "30px 56px", alignItems: "center", marginTop: 8 }}>
             <div style={{ flex: "1 1 500px", minWidth: 0 }}>
-              <p style={{ ...MKICK, color: n.accent, margin: "0 0 14px" }}>Magazine · by Potatopedia</p>
-              <h1 style={{ fontSize: "clamp(36px, 5.6vw, 62px)", lineHeight: 1.03, letterSpacing: "-.02em", fontFamily: SERIF, fontWeight: 400, color: "var(--ink)", margin: "0 0 16px" }}>{n.name}</h1>
-              <p style={{ margin: 0, fontSize: "clamp(17px, 1.7vw, 19px)", lineHeight: 1.6, color: "var(--ink2)", maxWidth: 620 }}>For {n.reader.charAt(0).toLowerCase() + n.reader.slice(1)}</p>
+              <p style={{ ...MKICK, color: n.accent, margin: "0 0 14px" }}>{seo.kicker || "Magazine · by Potatopedia"}</p>
+              <h1 style={{ fontSize: "clamp(36px, 5.6vw, 62px)", lineHeight: 1.03, letterSpacing: "-.02em", fontFamily: SERIF, fontWeight: 400, color: "var(--ink)", margin: "0 0 16px" }}>{n.name}{seo.h1?.includes(": ") && <span style={{ position: "absolute", width: 1, height: 1, overflow: "hidden", clip: "rect(0 0 0 0)", whiteSpace: "nowrap" }}>: </span>}{seo.h1?.includes(": ") && <span style={{ display: "block", marginTop: 8, fontSize: "clamp(20px, 2.4vw, 28px)", lineHeight: 1.2, letterSpacing: 0, color: "var(--ink2)" }}>{seo.h1.split(": ").slice(1).join(": ")}</span>}</h1>
+              <p style={{ margin: 0, fontSize: "clamp(17px, 1.7vw, 19px)", lineHeight: 1.6, color: "var(--ink2)", maxWidth: 620 }}>{seo.intro ? `${seo.intro} ` : ""}For {n.reader.charAt(0).toLowerCase() + n.reader.slice(1)}</p>
               <dl style={{ margin: "22px 0 0", display: "grid", gap: "10px 24px", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 220px), 1fr))", maxWidth: 640 }}>
                 <div><dt style={{ ...MKICK, fontSize: 11, color: "var(--mute2)" }}>How often</dt><dd style={{ margin: "4px 0 0", fontSize: 15, color: "var(--ink)" }}>{n.cadenceLabel}, with each newsletter issue</dd></div>
                 <div><dt style={{ ...MKICK, fontSize: 11, color: "var(--mute2)" }}>Editions so far</dt><dd style={{ margin: "4px 0 0", fontSize: 15, color: "var(--ink)" }}>{issues.length ? issues.length : "First edition coming soon"}</dd></div>
@@ -89,11 +138,13 @@ export default async function MagazineTitlePage({ params }) {
                 {latest ? (
                   <>
                     <Link href={magHref(latest)} style={mbtn("#C62828", "#fff")}>Read the latest edition <span aria-hidden="true">→</span></Link>
-                    {reader && <a href={reader} style={mbtn("var(--ink)", "var(--bg)")}><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true" style={{ flex: "none" }}><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>Read full screen</a>}
-                    <a href="#subscribe" style={mbtn("transparent", "var(--ink)", "1.5px solid var(--ink)")}>Subscribe free</a>
+                    {lm?.pdf?.file && <a href="#pdf" style={mbtn("var(--ink)", "var(--bg)")}>Download latest PDF</a>}
+                    {reader && <ReaderLink href={reader} title={magName(n)} style={mbtn("transparent", "var(--ink)", "1.5px solid var(--ink)")}>{FULLSCREEN_ICON}Read full screen</ReaderLink>}
+                    <a href="#subscribe" style={mbtn("transparent", "var(--ink)", "1.5px solid var(--line2)")}>Subscribe free</a>
                   </>
                 ) : <a href="#subscribe" style={mbtn("#C62828", "#fff")}>Subscribe free to get the first edition</a>}
               </div>
+              <div style={{ marginTop: 18 }}><MagazineShare url={url} title={magName(n)} /></div>
             </div>
             <div style={{ flex: "0 1 320px", minWidth: 0 }}>
               {latest ? (
@@ -124,13 +175,13 @@ export default async function MagazineTitlePage({ params }) {
                 {latest.intro && <p style={{ margin: 0, fontSize: 16.5, lineHeight: 1.65, color: "var(--ink2)" }}>{latest.intro}</p>}
                 <div style={{ display: "flex", flexWrap: "wrap", gap: 10, marginTop: 20 }}>
                   <Link href={magHref(latest)} style={mbtn("var(--ink)", "var(--bg)")}>Flip through the magazine <span aria-hidden="true">→</span></Link>
-                  {reader && <a href={reader} style={mbtn("#C62828", "#fff")}><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true" style={{ flex: "none" }}><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>Read full screen</a>}
+                  {reader && <ReaderLink href={reader} title={magName(n)} issue={issueLabel(latest.issue_no)} style={mbtn("#C62828", "#fff")}>{FULLSCREEN_ICON}Read full screen</ReaderLink>}
                   <Link href={issueHref(latest)} style={mbtn("transparent", "var(--ink)", "1.5px solid var(--line2)")}>Read it as news</Link>
                 </div>
               </div>
               {lm.pdf?.file && (
                 <div id="pdf" style={{ flex: "1 1 380px", minWidth: 0, scrollMarginTop: 90 }}>
-                  <MagazineGate magRef={magRef(latest)} title={magazineTitle(latest)} pages={lm.pdf.pages || lm.pages.length} mb={lm.pdf.bytes ? (lm.pdf.bytes / 1048576).toFixed(1) : null} newsletter={n.slug} newsletterName={n.name} live={live} />
+                  <MagazineGate magRef={magRef(latest)} title={magazineTitle(latest)} pages={lm.pdf.pages || lm.pages.length} mb={lm.pdf.bytes ? (lm.pdf.bytes / 1048576).toFixed(1) : null} newsletter={n.slug} newsletterName={n.name} live={live} shareUrl={SITE + magHref(latest)} shareTitle={magName(n)} issueText={issueLabel(latest.issue_no)} />
                 </div>
               )}
             </div>
@@ -166,6 +217,8 @@ export default async function MagazineTitlePage({ params }) {
           </section>
         )}
 
+        <MagFaq id="faq-h" items={faq} accent={n.accent} />
+
         <div style={{ display: "flex", flexWrap: "wrap", gap: 28, marginTop: 64, alignItems: "stretch" }}>
           <section id="subscribe" aria-label={`Subscribe to ${n.name}`} style={{ flex: "1.6 1 420px", minWidth: 0, scrollMarginTop: 90 }}>
             <NewsletterSignup single defaults={[n.slug]} title={`Get ${n.name} and its magazine by email`} intro="Free. One email to confirm; one-click unsubscribe in every issue." source={`magazines/${n.slug}`} />
@@ -173,14 +226,16 @@ export default async function MagazineTitlePage({ params }) {
           <aside aria-label="Advertise" style={{ flex: "1 1 280px", minWidth: 0, background: "var(--paper)", border: "1px solid var(--line)", borderRadius: 16, padding: "20px 20px" }}>
             <p style={{ ...MKICK, fontSize: 11, color: "var(--mute2)", margin: "0 0 8px" }}>Advertise in this title</p>
             <p style={{ margin: "0 0 12px", fontSize: 15, lineHeight: 1.55, color: "var(--ink2)" }}>Reach {n.reader.charAt(0).toLowerCase() + n.reader.slice(1).replace(/\.$/, "")}. Clearly labelled; never paid rankings or paid facts.</p>
-            <Link href="/advertise" style={LINK}>Rates and formats →</Link>
+            <p style={{ margin: 0, fontSize: 15, lineHeight: 1.7 }}>
+              <a href={ADS_MAILTO(`Advertising in ${n.name}`)} style={LINK}>Email hi@potatopedia.com</a>{" · "}<Link href="/advertise" style={LINK}>Ad options →</Link>
+            </p>
           </aside>
         </div>
 
         <footer style={{ marginTop: 40, borderTop: "1px solid var(--line)", paddingTop: 18, display: "grid", gap: 8 }}>
           <TrustLine />
           <p style={{ margin: 0, fontSize: 13.5, color: "var(--mute)" }}>
-            <Link href="/magazines" style={{ color: "var(--gold)" }}>All magazines</Link>
+            <Link href="/magazines" style={{ color: "var(--gold)" }}>See all potato magazines</Link>
             {others.map((o) => <span key={o.slug}> · <Link href={magTitleHref(o.slug)} style={{ color: "var(--gold)" }}>{o.name}</Link></span>)}
             {" · "}<Link href={`/newsletters/${n.slug}`} style={{ color: "var(--gold)" }}>About the {n.name} newsletter</Link>
           </p>
