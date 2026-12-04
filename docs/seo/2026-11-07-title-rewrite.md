@@ -282,3 +282,18 @@ Title counts include the " — Potatopedia" suffix (15 chars); limit 60. Descrip
 | NEW title | Russet Burbank Potato: History and Traits — Potatopedia (56) |
 | OLD description | Luther Burbank selected the Russet Burbank in 1876 and it has dominated US potato farming for 140+ years. Origin, characteristics, disease resistance, g… (153) |
 | NEW description | Luther Burbank selected the Russet Burbank in 1876. It still covers 25-40% of US potato acreage. Origin, traits, disease resistance, growing tips, and why. (155) |
+
+## Re-check, 4 Dec 2026 (GSC, 25 days before vs after: 13 Oct–6 Nov vs 8 Nov–2 Dec)
+
+The 21 overridden pages: clicks 569 → 858 (+51%), impressions 54,306 → 100,163 (+84%), CTR 1.05% → 0.86%. The site's top 300 pages moved 0.97% → 0.90% over the same days, so much of the CTR dip is new, lower-placed impressions (long AI-style queries), not the titles.
+
+Gains: how-potatoes-are-processed 9 → 42 clicks, us-potato-production-by-state 33 → 142, top-potato-producing-countries 27 → 57, potato-yield-calculator 14 → 42 (CTR 0.66 → 0.93%), potato-varieties-guide 13 → 41, why-potatoes-were-illegal-in-france CTR 1.16 → 1.40%.
+Fell back: how-much-sugar-in-a-potato CTR 0.82 → 0.51% (same position), uttar-pradesh 1.82 → 0.68%, global-potato-trade 1.37 → 0.50% (position 6.8 → 10.2: ranking, not title), andean-potato-origin-story 1.28 → 0.83%.
+
+Changes made 4 Dec (titles now match the question people type; queries from GSC 8 Nov–2 Dec):
+| Page | Was | Now |
+|---|---|---|
+| /blog/us-potato-production-by-state | US Potato Production by State, 2025 Data | Which State Grows the Most Potatoes? Top 10 ("which state produces the most potatoes" 386 impr, "top 5 states that produce potatoes" 251) |
+| /knowledge/top-potato-producing-countries | Potato Production by Country: Top 20, 2024 | Which Country Grows the Most Potatoes? Top 20 ("which/what country produces the most potatoes" 170 impr) |
+| /blog/how-much-sugar-in-a-potato | Sugar in a Potato: 0.82 g per 100 g (USDA) | How Much Sugar Is in a Potato? 0.8 g/100 g ("sugar in potatoes" 1,900/mo, "how much sugar in potatoes" 1,300/mo) |
+Left alone: global-potato-trade (position fell; needs content/links), uttar-pradesh (India page; brand-neutral rule). Next re-check ~5 Jan 2027.
