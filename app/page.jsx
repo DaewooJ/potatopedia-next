@@ -321,8 +321,8 @@ const CSS = `
 .hp-links { display: flex; gap: 26px; font-size: 14px; margin-left: 16px; }
 .hp-links a { color: var(--mute); text-decoration: none; transition: color .2s; } .hp-links a:hover { color: var(--ink); }
 /* Magazines = solid red pill with a book icon on the homepage menu (4 Dec 2026: "red colour", "more visible"); a copy shows beside the menu button on phones. */
-.hp-links a.hp-mag, .hp-mag { display: inline-flex; align-items: center; gap: 6px; margin: -7px 0; padding: 7px 14px; border-radius: 999px; background: #C62828; color: #fff; font-weight: 600; text-decoration: none; }
-.hp-links a.hp-mag:hover { background: #A61F1F; color: #fff; }
+.hp a.hp-mag, .hp-links a.hp-mag, .hp-mag { display: inline-flex; align-items: center; gap: 6px; margin: -7px 0; padding: 7px 14px; border-radius: 999px; background: #C62828; color: #fff; font-weight: 600; text-decoration: none; }
+.hp a.hp-mag:hover, .hp a.hp-mag:visited { color: #fff; } .hp a.hp-mag:hover { background: #A61F1F; }
 .hp-mag-m { display: none; }
 .hp-adv { margin-left: auto; background: var(--ink); color: var(--bg) !important; text-decoration: none; font-weight: 500; font-size: 14px; padding: 10px 18px; border-radius: 999px; }
 .hp-menu { display: none; position: relative; }
