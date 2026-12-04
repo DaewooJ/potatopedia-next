@@ -63,6 +63,7 @@ export default function Navigation() {
         </nav>
         <div className="pn-right">
           <Link href="/ask" className="pn-ask">Ask Potatopedia…</Link>
+          <Link href="/magazines" className="pn-mag-m">{BOOK}Magazines</Link>
           <Link href="/for-companies" className="pn-adv">For companies</Link>
           <button
             type="button"

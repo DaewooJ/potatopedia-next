@@ -119,8 +119,10 @@ export default async function HomePage() {
               <Link href="/machines">Machines</Link>
               <Link href="/companies">Companies</Link>
               <Link href="/blog">Blog</Link>
+              <Link href="/magazines" className="hp-mag"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true" style={{ flex: "none" }}><path d="M8 3.5C6.6 2.6 4.6 2.2 2 2.3v10c2.6-.1 4.6.3 6 1.2 1.4-.9 3.4-1.3 6-1.2v-10c-2.6-.1-4.6.3-6 1.2zm0 0v10" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round" /></svg>Magazines</Link>
             </nav>
             <a href="/for-companies" className="hp-adv">For companies</a>
+            <Link href="/magazines" className="hp-mag hp-mag-m"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true" style={{ flex: "none" }}><path d="M8 3.5C6.6 2.6 4.6 2.2 2 2.3v10c2.6-.1 4.6.3 6 1.2 1.4-.9 3.4-1.3 6-1.2v-10c-2.6-.1-4.6.3-6 1.2zm0 0v10" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round" /></svg>Magazines</Link>
             <details className="hp-menu">
               <summary aria-label="Menu">
                 <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 6h12M3 12h12" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" /></svg>
@@ -134,6 +136,7 @@ export default async function HomePage() {
                 <Link href="/machines">Machines</Link>
                 <Link href="/companies">Companies</Link>
                 <Link href="/blog">Blog</Link>
+                <Link href="/magazines" style={{ color: "#C62828", fontWeight: 600 }}>Magazines</Link>
                 <a href="/for-companies">For companies</a>
               </div>
             </details>
@@ -317,6 +320,10 @@ const CSS = `
 .hp-logo { font-family: var(--hp-serif), Georgia, serif; font-size: 27px; text-decoration: none; letter-spacing: -.01em; }
 .hp-links { display: flex; gap: 26px; font-size: 14px; margin-left: 16px; }
 .hp-links a { color: var(--mute); text-decoration: none; transition: color .2s; } .hp-links a:hover { color: var(--ink); }
+/* Magazines = solid red pill with a book icon on the homepage menu (4 Dec 2026: "red colour", "more visible"); a copy shows beside the menu button on phones. */
+.hp-links a.hp-mag, .hp-mag { display: inline-flex; align-items: center; gap: 6px; margin: -7px 0; padding: 7px 14px; border-radius: 999px; background: #C62828; color: #fff; font-weight: 600; text-decoration: none; }
+.hp-links a.hp-mag:hover { background: #A61F1F; color: #fff; }
+.hp-mag-m { display: none; }
 .hp-adv { margin-left: auto; background: var(--ink); color: var(--bg) !important; text-decoration: none; font-weight: 500; font-size: 14px; padding: 10px 18px; border-radius: 999px; }
 .hp-menu { display: none; position: relative; }
 .hp-menu summary { list-style: none; width: 44px; height: 44px; border-radius: 999px; border: 1px solid var(--chip-line); display: flex; align-items: center; justify-content: center; cursor: pointer; }
@@ -447,7 +454,8 @@ const CSS = `
 @media (prefers-reduced-motion: reduce) { .hp-rise, .hp-glow, .ar-card, .ar-root, .ar-pop, .ch-tuber, .tf-ring { animation: none !important } .hp * { transition: none !important } }
 @media (max-width: 900px) {
   .hp-links, .hp-adv { display: none; }
-  .hp-menu { display: block; margin-left: auto; }
+  .hp-mag-m { display: inline-flex; margin: 0 0 0 auto; font-size: 14px; min-height: 44px; box-sizing: border-box; }
+  .hp-menu { display: block; margin-left: 10px; }
   .hp-split, .hp-co-in, .hp-foot-top, .ch-cols { flex-direction: column; align-items: stretch; }
   .hp-list { grid-template-columns: 1fr; }
   .ch-stages { grid-template-columns: repeat(3, minmax(0, 1fr)); }
