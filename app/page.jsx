@@ -323,7 +323,7 @@ const CSS = `
 /* Magazines = solid red pill with a book icon on the homepage menu (4 Dec 2026: "red colour", "more visible"); a copy shows beside the menu button on phones. */
 .hp a.hp-mag, .hp-links a.hp-mag, .hp-mag { display: inline-flex; align-items: center; gap: 6px; margin: -7px 0; padding: 7px 14px; border-radius: 999px; background: #C62828; color: #fff; font-weight: 600; text-decoration: none; }
 .hp a.hp-mag:hover, .hp a.hp-mag:visited { color: #fff; } .hp a.hp-mag:hover { background: #A61F1F; }
-.hp-mag-m { display: none; }
+.hp-mag-m, .hp a.hp-mag-m { display: none; }   /* 4 Dec: '.hp a.hp-mag' (white text fix) also showed the phone button on desktop */
 .hp-adv { margin-left: auto; background: var(--ink); color: var(--bg) !important; text-decoration: none; font-weight: 500; font-size: 14px; padding: 10px 18px; border-radius: 999px; }
 .hp-menu { display: none; position: relative; }
 .hp-menu summary { list-style: none; width: 44px; height: 44px; border-radius: 999px; border: 1px solid var(--chip-line); display: flex; align-items: center; justify-content: center; cursor: pointer; }
@@ -454,7 +454,7 @@ const CSS = `
 @media (prefers-reduced-motion: reduce) { .hp-rise, .hp-glow, .ar-card, .ar-root, .ar-pop, .ch-tuber, .tf-ring { animation: none !important } .hp * { transition: none !important } }
 @media (max-width: 900px) {
   .hp-links, .hp-adv { display: none; }
-  .hp-mag-m { display: inline-flex; margin: 0 0 0 auto; font-size: 14px; min-height: 44px; box-sizing: border-box; }
+  .hp-mag-m, .hp a.hp-mag-m { display: inline-flex; margin: 0 0 0 auto; font-size: 14px; min-height: 44px; box-sizing: border-box; }
   .hp-menu { display: block; margin-left: 10px; }
   .hp-split, .hp-co-in, .hp-foot-top, .ch-cols { flex-direction: column; align-items: stretch; }
   .hp-list { grid-template-columns: 1fr; }
