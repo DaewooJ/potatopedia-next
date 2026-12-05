@@ -214,6 +214,14 @@ export default async function MagazinesHub() {
             <p style={{ margin: 0, fontSize: 16.5, lineHeight: 1.7, color: "var(--ink2)", maxWidth: 640 }}>
               Indian processors, seed growers, cold-store owners and traders get the same editions as the rest of the world, free. Each issue sets Indian plant news, seed rules and mandi prices beside the global fry, flake and export markets, so the local season and the world price sit on one page. Among agri magazines in India, these are the ones given wholly to the potato, and among the few food processing magazines in India written for the potato trade.
             </p>
+            {/* sister title on indianpotato.com (Devendra, 5 Dec 2026) */}
+            <a href="https://indianpotato.com/bulletin/" style={{ marginTop: 18, display: "flex", gap: 14, alignItems: "center", background: "var(--card)", border: "1px solid var(--line)", borderRadius: 14, padding: "14px 16px", textDecoration: "none", maxWidth: 640 }}>
+              <img src="https://weekly-potato-bulletin.vercel.app/2026-12-05/og.jpg" alt="Weekly Potato Bulletin cover" width={120} height={63} loading="lazy" style={{ flex: "0 0 120px", width: 120, height: "auto", borderRadius: 8 }} />
+              <span style={{ minWidth: 0 }}>
+                <span style={{ display: "block", fontSize: 16, fontWeight: 600, color: "var(--ink)" }}>Weekly Potato Bulletin <span style={{ color: "var(--mute)", fontWeight: 400 }}>— by IndianPotato</span></span>
+                <span style={{ display: "block", marginTop: 3, fontSize: 14, lineHeight: 1.5, color: "var(--mute)" }}>India&apos;s mandi prices state by state, every Saturday, free in English, Hindi, Bengali and Gujarati →</span>
+              </span>
+            </a>
           </div>
           <div style={{ flex: "1 1 360px", minWidth: 0 }}>
             <h2 style={{ ...MKICK, color: "var(--mute2)", margin: "0 0 14px" }}>Who reads these magazines</h2>
