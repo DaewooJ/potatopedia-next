@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { PROBLEMS } from "../lib/market";
 import { MAKERS } from "../lib/makers";
+import IndiaRepNote from "./IndiaRepNote";
 
 // Index for /market (by problem) and /machines (by machine type). No quote buttons (parked 7 Nov 2026).
 export default function MarketIndex({ mode }) {
@@ -36,6 +37,7 @@ export default function MarketIndex({ mode }) {
       <section className="mi-wrap mi-foot">
         <p>Are you a maker? Listings are free and factual. Labelled featured slots are on the <Link href="/advertise">advertise page</Link>.</p>
       </section>
+      {!isM && <IndiaRepNote />}
     </div>
   );
 }
