@@ -29,7 +29,7 @@ const ROOT = resolve(HERE, "..");
 const CACHE = join(ROOT, "data/directory/cache"); // gitignored copy of the backend data files
 const DRAFTS = join(ROOT, "data/directory/drafts");
 const BACKEND_DATA = resolve(ROOT, "../potatopedia-backend/data");
-const REMOTE = process.env.PP_DATA_REMOTE || "dk@159.195.114.16:~/Projects/potatopedia-backend/data/";
+const REMOTE = process.env.PP_DATA_REMOTE || "dk@37.27.60.40:~/Projects/potatopedia-backend/data/";
 
 const args = process.argv.slice(2);
 const flag = (f) => args.includes(f);
