@@ -3,6 +3,7 @@ import { NEWSLETTERS, newsHref, issueHref } from "../../lib/newsletters";
 import { allPublishedNews, allPublishedIssues } from "../../lib/news-db";
 import { magazineIssues, magHref } from "../../lib/magazine";
 import { AUTHORS } from "../../lib/authors-registry";
+import { getSheets, sheetHref } from "../../lib/sheets";
 
 const BASE = "https://www.potatopedia.com";
 // Hourly ISR (13 Nov 2026): published /news items and issues appear without a redeploy (also revalidated on publish).
@@ -270,7 +271,13 @@ export async function GET() {
     ...magRows.map((i) => ({ loc: magHref(i), priority: "0.6", changefreq: "yearly", lastmod: day(i.magazine?.made_at || i.published_at) })),
   ];
 
-  const allPages = [...staticPages, ...dynamicPages, ...companyPages, ...newsPages];
+  // Sheets of the Potatopedia app (31 Dec 2026): only released ones, so none before the launch.
+  const sheets = await getSheets().catch(() => []);
+  const sheetPages = sheets.length
+    ? [{ loc: "/sheets", priority: "0.8", changefreq: "weekly" }, ...sheets.map(({ edition: e }) => ({ loc: sheetHref(e), priority: "0.75", changefreq: "weekly", lastmod: e.issue_date }))]
+    : [];
+
+  const allPages = [...staticPages, ...dynamicPages, ...companyPages, ...newsPages, ...sheetPages];
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
