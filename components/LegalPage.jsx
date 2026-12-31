@@ -176,13 +176,13 @@ export function CompanyDetails({ withGrievance = false }) {
   );
 }
 
-export default function LegalPage({ eyebrow, title, intro, children }) {
+export default function LegalPage({ eyebrow, title, intro, updated = LAST_UPDATED, children }) {
   return (
     <main style={S.page}>
       <div style={S.container}>
         <div style={S.eyebrow}>{eyebrow || "Legal"}</div>
         <h1 style={S.h1}>{title}</h1>
-        <p style={S.meta}>Last updated: {LAST_UPDATED}</p>
+        <p style={S.meta}>Last updated: {updated}</p>
         {intro ? <p style={S.intro}>{intro}</p> : null}
         <hr style={S.rule} />
         {children}
