@@ -2,19 +2,22 @@ import Link from "next/link";
 import { getSiteStats } from "../lib/site-stats";
 import { POTATOPEDIA_PUBLISHER, POTATOPEDIA_WEBSITE } from "../lib/authors";
 import { VARIETIES } from "../lib/varieties-data";
-import { COUNTRIES } from "../lib/data";
+import { COUNTRIES, KNOWLEDGE_TITLES } from "../lib/data";
 import ANSWERS from "../lib/answers-baked.json";
 import AskRoots from "../components/AskRoots";
+import WebStage from "../components/WebStage";
+import { LP_CSS, PriceTile, RackCover, SecHead } from "../components/PriceParts";
+import { byPrice, dayOf, getStage, getStories, photo, slidesOf } from "../lib/live-prices";
+import { getSheets } from "../lib/sheets";
 import ChainSection from "../components/ChainSection";
 import LeadForm from "../components/LeadForm";
 import NewsletterSignup from "../components/NewsletterSignup";
 import { NEWSLETTERS } from "../lib/newsletters";
 import { sans } from "../lib/fonts";
 
-// Homepage (Devendra, 7 Nov 2026): Option 1 "Answer Engine, sources as roots" + Option 4's potato chain,
-// premium look (ink + champagne gold + ivory, Instrument Serif + Inter), dark by default with a light theme
-// behind the floating switch. Everything shown is real: today's answer is a published, high-confidence answer
-// whose opening names an approved source; sources, counts and questions come from the site's own data.
+// Front page in the look of the app (Devendra, 31 Dec 2026): the Ask box beside the moving pictures, prices, sheets, news,
+// then the answers, the potato chain and the offers to companies. Everything shown is real: live prices, released sheets,
+// published stories and a published answer whose opening names its source.
 
 export const revalidate = 21600;
 
@@ -51,18 +54,8 @@ function excerpt(md, max = 70) {
   return out.trim();
 }
 
-// Source cards from the sources the answer itself names, with the nearest year after each mention.
-function namedSources(text, fallbackYear) {
-  const seen = new Map();
-  for (const m of text.matchAll(new RegExp(`\\b(${SOURCE_NAMES})\\b`, "g"))) {
-    const name = m[1] === "FAO" ? "FAOSTAT" : m[1];
-    const after = text.slice(m.index, m.index + 60).match(/\b(19|20)\d{2}\b/);
-    const year = after ? after[0] : fallbackYear;
-    const key = `${name}${year || ""}`;
-    if (!seen.has(key)) seen.set(key, { name, meta: year ? `Cited for ${year}` : "Cited in this answer" });
-  }
-  return [...seen.values()].slice(0, 2);
-}
+const RACK_FIRST = ["world-potato-price-sheet", "fries-and-flakes-sheet", "country-nld-potato-trade-sheet", "country-deu-potato-trade-sheet"];
+const first = (s) => String(s || "").split(/(?<=[a-z)][.!?])\s+(?=[A-Z])/)[0];
 
 function pickPopular(all) {
   const want = [/best .*frying|french fries/i, /nutrition|protein/i, /largest .*import|import the most/i, /how long .*cold storage/i];
@@ -75,65 +68,97 @@ async function getStats() {
 }
 
 export default async function HomePage() {
-  const stats = await getStats();
+  const [stats, stage, stories, sheets] = await Promise.all([getStats(), getStage(), getStories(), getSheets()]);
   const all = Object.values(ANSWERS);
   const leads = all
     .map((a) => ({ a, e: excerpt(a.answer) }))
     .filter(({ a, e }) => a.confidence === "high" && e.length > 80 && /[.!?)"”]$/.test(e) && hasSource(e));
   const day = Math.floor(Date.now() / DAY);
   const { a: lead, e: leadText } = leads[day % leads.length];
-  const initial = {
-    question: lead.question,
-    text: leadText,
-    href: `/answers/${lead.slug}`,
-    cards: namedSources(leadText, lead.data_freshness?.primary_year),
-    related: (Array.isArray(lead.related_questions) ? lead.related_questions : []).filter((q) => q.length <= 70).slice(0, 2),
-  };
-  if (!initial.cards.length) initial.cards = [{ name: "Potatopedia knowledge base", meta: "Sourced answer" }];
   const popular = pickPopular(all);
 
-  const figures = [
-    stats && [stats.points.toLocaleString("en-US"), "data points"],
-    stats && [String(stats.sources), "sources"],
-    [String(VARIETIES.length), "varieties"],
-    [String(COUNTRIES.length), "country profiles"],
-  ].filter(Boolean);
+  const markets = byPrice(stage.markets.filter((m) => m.market !== "IND")).slice(0, 6), slides = slidesOf(stage, stories);
+  const rack = RACK_FIRST.map((slug) => sheets.find((s) => s.edition.slug === slug)?.edition).filter(Boolean);
+  const [top, ...rest] = stories, more = rest.slice(0, 4);
+  const to = (s) => (s.link ? new URL(s.link).pathname : "/news");
 
   return (
     <div className={`hp ${sans.variable}`}>
-      <style>{CSS}</style>
+      <style>{LP_CSS + CSS}</style>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@graph": [POTATOPEDIA_PUBLISHER, POTATOPEDIA_WEBSITE] }) }} />
 
-      {/* ── Hero ── */}
+      {/* ── Ask, beside the moving pictures ── */}
       <section className="hp-hero">
         <div className="hp-hero-in">
-          <p className="hp-eyebrow hp-rise">The neutral reference on potatoes</p>
-          <h1 className="hp-h1 hp-rise hp-d1">Ask anything about <em>potatoes.</em></h1>
-          <p className="hp-lede hp-rise hp-d2">
-            Every answer grows from its sources: FAOSTAT, USDA, CIP, UN Comtrade, CPRI, Europatat and peer-reviewed research. In any language.
-          </p>
+          <div className="hp-hero-ask">
+            <p className="hp-eyebrow">The neutral reference on potatoes</p>
+            <h1 className="hp-h1">Ask anything about potatoes</h1>
+            <p className="hp-lede">Prices, trade, varieties, storage and the companies behind them. Every answer names its sources.</p>
+            <AskRoots chips={popular.slice(0, 3).map((a) => a.question)} />
+          </div>
+          <WebStage slides={slides} />
         </div>
-        <div className="hp-engine">
-          <AskRoots initial={initial} />
-        </div>
-
-        <ul className="hp-figs" aria-label="Knowledge base">
-          {figures.map(([n, l]) => (
-            <li key={l}>
-              <span className="hp-fig-n">{n}</span>
-              <span className="hp-fig-l">{l}</span>
-            </li>
-          ))}
-        </ul>
       </section>
+
+      {markets.length > 0 && (
+        <section className="lp-sec" aria-labelledby="hp-p"><div className="lp-in">
+          <SecHead id="hp-p" title="Potato prices today" sub="Fresh potatoes, US dollars a tonne, market price, change on the week" href="/prices" more="All prices" />
+          <div className="lp-tiles">{markets.map((m) => <PriceTile key={m.market} m={m} />)}</div>
+        </div></section>
+      )}
+
+      {rack.length > 0 && (
+        <section className="lp-sec" aria-labelledby="hp-r"><div className="lp-in">
+          <SecHead id="hp-r" title="The Rack" sub="Price and trade sheets. The first pages are free to read" href="/sheets" more={`All ${sheets.length} sheets`} />
+          <div className="lp-rack">{rack.map((e) => <RackCover key={e.id} e={e} />)}</div>
+        </div></section>
+      )}
+
+      {top && (
+        <section className="lp-sec" aria-labelledby="hp-n"><div className="lp-in">
+          <SecHead id="hp-n" title="News" href="/news" more="All stories" />
+          <div className="hp-news">
+            <Link href={to(top)} className="hp-top">
+              <img src={photo(top.photo)} alt="" width={900} height={520} loading="lazy" />
+              <span className="lp-k">{dayOf(top.day)}</span>
+              <span className="hp-top-h">{top.headline}</span>
+              <span className="hp-top-s">{first(top.summary)}</span>
+            </Link>
+            <div className="hp-more">
+              {more.map((s) => (
+                <Link key={s.id} href={to(s)}><img src={photo(s.photo)} alt="" width={132} height={88} loading="lazy" /><span><span className="lp-k">{dayOf(s.day)}</span><b>{s.headline}</b></span></Link>
+              ))}
+            </div>
+          </div>
+          <p className="lp-note">Photographs on this page: library, Adobe Stock.</p>
+        </div></section>
+      )}
+
+      {/* ── Today's answer ── */}
+      <section className="hp-today" aria-labelledby="hp-t"><div className="lp-in">
+        <p className="lp-k">Today&apos;s question</p>
+        <h2 id="hp-t">{lead.question}</h2>
+        <p className="hp-today-a">{leadText}</p>
+        <Link href={`/answers/${lead.slug}`} className="lp-b">Read the full answer</Link>
+      </div></section>
+
+      <section className="lp-sec" aria-labelledby="hp-l" style={{ paddingTop: 56 }}><div className="lp-in">
+        <SecHead id="hp-l" title="Look it up" />
+        <div className="hp-ref">
+          {[["/countries", COUNTRIES.length, "countries", "Crop, trade, companies and prices"], ["/varieties", VARIETIES.length, "varieties", "Skin, flesh, use and breeder"], ["/answers", all.length, "answers", "The questions people ask most"], ["/knowledge", Object.keys(KNOWLEDGE_TITLES).length, "guides", "Seed, storage, processing, trade"]].map(([href, n, name, x]) => (
+            <Link key={href} href={href}><span className="hp-ref-n">{n}</span><b>{name}</b><span>{x}</span></Link>
+          ))}
+        </div>
+        {stats && <p className="lp-note">Answers are drawn from {stats.points.toLocaleString("en-US")} data points in {stats.sources.toLocaleString("en-US")} sources, among them FAOSTAT, USDA, CIP, UN Comtrade, CPRI and Europatat.</p>}
+      </div></section>
 
       {/* ── The chain ── */}
       <section className="hp-chain" aria-labelledby="hp-chain-h">
         <div className="hp-wrap">
           <div className="hp-split">
             <div>
-              <p className="hp-eyebrow hp-eyebrow-dk">02 · The potato chain</p>
-              <h2 id="hp-chain-h" className="hp-h2">Where in the chain <em>are you?</em></h2>
+              <p className="hp-eyebrow hp-eyebrow-dk">The potato chain</p>
+              <h2 id="hp-chain-h" className="hp-h2">Where in the chain are you?</h2>
             </div>
             <p className="hp-aside">Pick a stage. Ask about it, find the companies that serve it, or learn how to choose the right machine.</p>
           </div>
@@ -166,8 +191,8 @@ export default async function HomePage() {
       <section id="companies" className="hp-co" aria-labelledby="hp-co-h">
         <div className="hp-wrap hp-co-in">
           <div style={{ flex: 1.1 }}>
-            <p className="hp-eyebrow">03 · For companies</p>
-            <h2 id="hp-co-h" className="hp-h2">Be the name inside <em>the answer.</em></h2>
+            <p className="hp-eyebrow">For companies</p>
+            <h2 id="hp-co-h" className="hp-h2">Be the name inside the answer.</h2>
             <p className="hp-co-lede">Growers, processors and traders come here for neutral, sourced answers. Makers, breeders and suppliers reach them through placements that are always labelled. Paid content never changes a fact.</p>
             <ul className="hp-offers">
               <li>Featured maker at a stage</li>
@@ -214,11 +239,6 @@ export default async function HomePage() {
           </div>
         </div>
       </section>
-
-      <nav className="hp-bar" aria-label="Quick actions">
-        <a href="#ar-q">Ask</a>
-        <a href="/for-companies" className="hp-bar-alt">For companies</a>
-      </nav>
     </div>
   );
 }
@@ -241,23 +261,56 @@ const CSS = `
 .hp-arrow { display: inline-block; transition: transform .2s ease }
 .hp-row:hover .hp-arrow, .ar-link:hover .hp-arrow, .hp-gold-link:hover .hp-arrow, .ch-link:hover .hp-arrow { transform: translateX(4px) }
 
-.hp-hero { position: relative; overflow: hidden; padding-bottom: 8px; }
-.hp-hero-in { position: relative; max-width: 980px; margin: 0 auto; padding: 72px 32px 0; text-align: center; }
-.hp-eyebrow { margin: 0 0 22px; font-size: 12.5px; letter-spacing: .09em; text-transform: uppercase; color: var(--gold); }
-.hp-h1 { margin: 0; font-family: var(--hp-serif), Georgia, serif; font-weight: 400; font-size: clamp(52px, 8vw, 100px); line-height: .98; letter-spacing: -.02em; }
-.hp-lede { margin: 24px auto 0; max-width: 620px; font-size: 18px; line-height: 1.6; color: var(--mute); font-weight: 300; }
-.hp-engine { position: relative; max-width: 980px; margin: 40px auto 0; padding: 0 32px; }
+.hp-hero-in { max-width: 1240px; margin: 0 auto; padding: 0 40px; box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: start; }
+.hp-hero-ask { padding: 56px 0 48px; align-self: center; }
+.hp-eyebrow { margin: 0 0 12px; font-size: 12px; line-height: 18px; font-weight: 600; letter-spacing: 1.1px; text-transform: uppercase; color: var(--gold); }
+.hp-h1 { margin: 0; font-family: var(--hp-serif), Georgia, serif; font-weight: 600; font-size: 58px; line-height: 64px; letter-spacing: -.3px; }
+.hp-lede { margin: 16px 0 28px; max-width: 500px; font-size: 18px; line-height: 28px; color: var(--mute); }
+.ar-start { margin-top: 18px; display: flex; flex-direction: column; align-items: flex-start; }
+.ar-start button { min-height: 44px; padding: 0; border: 0; background: none; font: inherit; font-size: 15px; line-height: 21px; text-align: left; color: #fff; cursor: pointer; text-decoration: underline; text-decoration-color: #C8993E; text-underline-offset: 4px; }
 
-.ar-form { max-width: 760px; margin: 0 auto; display: flex; gap: 8px; padding: 8px; border-radius: 3px; background: var(--input); border: 1px solid var(--chip-line); box-shadow: var(--shadow); }
+.ws { position: relative; height: 580px; overflow: hidden; background: #1B1B16; }
+.ws-s { position: absolute; inset: 0; color: #fff !important; text-decoration: none; opacity: 0; visibility: hidden; transition: opacity .6s ease, visibility 0s .6s; }
+.ws-s.is-on { opacity: 1; visibility: visible; transition: opacity .6s ease; }
+.ws-s img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ws-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(17,17,13,0) 30%, rgba(17,17,13,.94) 76%); }
+.ws-t { position: absolute; left: 28px; right: 28px; bottom: 74px; } .ws-t > span { display: block; }
+.ws-l { font-size: 14px; line-height: 20px; font-weight: 600; color: #E5B95F; }
+.ws-n { font-family: var(--hp-serif), Georgia, serif; font-weight: 600; font-size: 30px; line-height: 36px; }
+.ws-b b { font-family: var(--hp-serif), Georgia, serif; font-weight: 600; font-size: 54px; line-height: 62px; } .ws-b i { font-style: normal; font-size: 17px; margin-left: 10px; }
+.ws-d { font-size: 15px; line-height: 22px; color: #CFD2CB; }
+.ws-c { position: absolute; left: 28px; right: 16px; bottom: 16px; display: flex; align-items: center; gap: 6px; }
+.ws-c button { flex: 1; height: 44px; padding: 0; border: 0; background: none; cursor: pointer; color: #fff; display: flex; align-items: center; }
+.ws-c button > span { display: block; width: 100%; height: 3px; background: #6B6A63; } .ws-c button > span.is-on { background: #C8993E; }
+.ws-c .ws-p { flex: 0 0 44px; justify-content: center; }
+
+.hp-news { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 36px 44px; }
+.hp-top { display: block; color: var(--ink) !important; text-decoration: none; } .hp-top > span { display: block; }
+.hp-top img { display: block; width: 100%; height: 340px; object-fit: cover; margin-bottom: 18px; }
+.hp-top-h { font-family: var(--hp-serif), Georgia, serif; font-weight: 600; font-size: 31px; line-height: 38px; letter-spacing: -.3px; margin-top: 4px; }
+.hp-top-s { font-size: 17px; line-height: 26px; color: var(--mute); margin-top: 10px; }
+.hp-more { border-top: 1px solid var(--line); }
+.hp-more a { display: flex; gap: 18px; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--line); color: var(--ink) !important; text-decoration: none; }
+.hp-more img { width: 132px; height: 88px; object-fit: cover; flex: none; } .hp-more a > span { min-width: 0; } .hp-more .lp-k { display: block; }
+.hp-more b { display: block; font-family: var(--hp-serif), Georgia, serif; font-weight: 600; font-size: 19px; line-height: 25px; margin-top: 2px; }
+.hp-today { background: var(--paper); color: var(--ink); padding: 52px 0; }
+.hp-today h2 { margin: 6px 0 0; font-family: var(--hp-serif), Georgia, serif; font-weight: 600; font-size: 34px; line-height: 41px; letter-spacing: -.3px; }
+.hp-today-a { margin: 12px 0 0; max-width: 820px; font-size: 18px; line-height: 29px; color: var(--ink2); }
+.hp .lp-b { color: var(--bg); } .hp .lp-head a { color: var(--gold); }
+.hp-ref { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; }
+.hp-ref a { display: block; text-decoration: none; border-top: 1px solid var(--ink); padding-top: 12px; } .hp-ref a > * { display: block; }
+.hp-ref-n { font-family: var(--hp-serif), Georgia, serif; font-weight: 600; font-size: 40px; line-height: 46px; } .hp-ref b { font-size: 18px; line-height: 25px; font-weight: 600; } .hp-ref a > span:last-child { font-size: 15px; line-height: 22px; color: var(--mute2); margin-top: 2px; }
+
+.ar-form { margin: 0; display: flex; gap: 8px; padding: 8px; border-radius: 3px; background: var(--input); border: 1px solid var(--chip-line); box-shadow: var(--shadow); }
 .ar-form:focus-within { border-color: var(--gold); }
 .ar-input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font: inherit; font-size: 18px; padding: 14px 16px; color: #11110D; }
 .ar-input::placeholder { color: #66655F; }
 .ar-btn { border: 0; border-radius: 3px; background: #C8993E; color: #11110D; font: inherit; font-weight: 500; font-size: 16px; padding: 0 28px; min-height: 54px; cursor: pointer; }
 .ar-btn:disabled { opacity: .5; cursor: default; }
 .ar-btn:not(:disabled):hover { background: #E5B95F; }
-.ar-card { margin-top: 56px; border-radius: 3px; padding: 32px 36px; background: var(--glass); border: 1px solid var(--glass-line); box-shadow: var(--shadow); animation: arPop 1.4s cubic-bezier(.2,.7,.2,1) both; }
+.ar-card { margin-top: 24px; border-radius: 3px; padding: 24px; background: var(--glass); border: 1px solid var(--glass-line); box-shadow: var(--shadow); animation: arPop 1.4s cubic-bezier(.2,.7,.2,1) both; }
 .ar-kick { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; font-size: 12px; letter-spacing: .09em; text-transform: uppercase; color: var(--mute2); }
-.ar-q { margin: 0 0 14px; font-family: var(--hp-serif), Georgia, serif; font-weight: 400; font-size: 36px; line-height: 1.12; }
+.ar-q { margin: 0 0 14px; font-family: var(--hp-serif), Georgia, serif; font-weight: 600; font-size: 26px; line-height: 32px; }
 .ar-a { font-size: 18.5px; line-height: 1.7; color: var(--ink2); font-weight: 300; }
 .ar-a strong { color: var(--ink); font-weight: 500; }
 .ar-p { margin: 0 0 12px; } .ar-p:last-child { margin-bottom: 0; }
@@ -275,7 +328,7 @@ const CSS = `
 .ar-link { color: var(--gold) !important; font-size: 14px; font-weight: 500; text-decoration: none; margin-right: 6px; }
 .ar-chip { font: inherit; font-size: 13px; color: var(--ink2); background: transparent; border: 1px solid var(--chip-line); border-radius: 3px; padding: 8px 14px; min-height: 38px; cursor: pointer; transition: border-color .2s, background .2s; text-align: left; }
 .ar-chip:hover { border-color: var(--gold); }
-.ar-roots { display: block; width: 100%; height: 130px; }
+.ar-roots { display: block; width: 100%; height: 60px; }
 .ar-root { stroke-dasharray: 520; animation: arGrow 2.2s cubic-bezier(.3,.6,.2,1) .35s both; }
 .ar-sources { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .ar-src { border-radius: 3px; padding: 18px 20px; background: var(--card); border: 1px solid var(--glass-line); text-decoration: none; display: block; }
@@ -286,16 +339,11 @@ const CSS = `
 .ar-src-n { font-family: var(--hp-serif), Georgia, serif; font-size: 24px; }
 .ar-src-m { font-size: 13px; color: var(--mute2); margin-top: 4px !important; }
 
-.hp-figs { position: relative; max-width: 1200px; margin: 72px auto 0; padding: 26px 32px 34px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: center; gap: 14px 56px; list-style: none; }
-.hp-figs li { text-align: center; }
-.hp-fig-n { display: block; font-family: var(--hp-serif), Georgia, serif; font-size: 36px; }
-.hp-fig-l { font-size: 12px; letter-spacing: .09em; text-transform: uppercase; color: var(--mute2); }
-
-.hp-wrap { max-width: 1200px; margin: 0 auto; }
-.hp-chain { background: var(--ivory); color: var(--ivory-ink); padding: 112px 32px; transition: background .6s ease; }
+.hp-wrap { max-width: 1160px; margin: 0 auto; }
+.hp-chain { background: var(--ivory); color: var(--ivory-ink); padding: 64px 40px; transition: background .6s ease; }
 .hp-split { display: flex; gap: 48px; align-items: flex-end; justify-content: space-between; margin-bottom: 48px; }
 .hp-eyebrow-dk { color: var(--ivory-gold); }
-.hp-h2 { margin: 0; font-family: var(--hp-serif), Georgia, serif; font-weight: 400; font-size: clamp(40px, 5vw, 64px); line-height: 1; letter-spacing: -.015em; }
+.hp-h2 { margin: 0; font-family: var(--hp-serif), Georgia, serif; font-weight: 600; font-size: 36px; line-height: 43px; letter-spacing: -.3px; }
 .hp-chain .hp-h2 em { color: var(--ivory-ink); }
 .hp-aside { margin: 0; max-width: 360px; font-size: 16px; line-height: 1.65; color: var(--ivory-mute); font-weight: 300; }
 .ch-stages { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
@@ -323,10 +371,10 @@ const CSS = `
 .ch-sup-t { font-family: var(--hp-serif), Georgia, serif; font-size: 26px; }
 .ch-link { display: inline-block; margin-top: 20px; font-size: 14px; font-weight: 500; color: var(--ivory-gold) !important; text-decoration: none; }
 
-.hp-asked { background: var(--ivory); color: var(--ivory-ink); padding: 0 32px 112px; transition: background .6s ease; }
+.hp-asked { background: var(--ivory); color: var(--ivory-ink); padding: 0 40px 64px; transition: background .6s ease; }
 .hp-asked-in { border-top: 1px solid var(--line2); padding-top: 56px; }
 .hp-asked-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
-.hp-h3 { margin: 0; font-family: var(--hp-serif), Georgia, serif; font-weight: 400; font-size: 44px; }
+.hp-h3 { margin: 0; font-family: var(--hp-serif), Georgia, serif; font-weight: 600; font-size: 30px; line-height: 37px; }
 .hp-gold-link { font-size: 14px; font-weight: 500; color: var(--ivory-gold) !important; text-decoration: none; }
 .hp-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 48px; }
 .hp-list .hp-row { display: flex; gap: 22px; align-items: baseline; padding: 20px 0; border-bottom: 1px solid var(--ivory-line); text-decoration: none; }
@@ -334,7 +382,7 @@ const CSS = `
 .hp-list-q { flex: 1; font-family: var(--hp-serif), Georgia, serif; font-size: 25px; line-height: 1.2; }
 .hp-list .hp-arrow { color: var(--ivory-gold); }
 
-.hp-co { position: relative; overflow: hidden; background: #11110D; color: #FFFFFF; padding: 120px 32px; }
+.hp-co { position: relative; overflow: hidden; background: #11110D; color: #FFFFFF; padding: 72px 40px; }
 .hp-co .hp-eyebrow, .hp-co em { color: #C8993E; }
 .hp-co-in { position: relative; display: flex; gap: 72px; align-items: center; }
 .hp-co-lede { margin: 22px 0 28px; font-size: 17px; line-height: 1.7; color: #CFD2CB; font-weight: 300; max-width: 520px; }
@@ -348,31 +396,33 @@ const CSS = `
 .hp-foot-t { margin: 0; font-family: var(--hp-serif), Georgia, serif; font-size: 30px; }
 .hp-foot-s { margin: 6px 0 0; font-size: 15px; color: #CFD2CB; font-weight: 300; }
 
-.hp-bar { display: none; }
 
 @media (prefers-reduced-motion: reduce) { .hp-rise, .ar-card, .ar-root, .ar-pop, .ch-tuber { animation: none !important } .hp * { transition: none !important } }
+@media (max-width: 1000px) { .hp-h1 { font-size: 44px; line-height: 50px; } .lp-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 760px) {
+  .hp-hero { padding-bottom: 0; } .hp-hero-in { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 0; }
+  .hp-hero-ask { padding: 36px 20px 28px; } .hp-h1 { font-size: 36px; line-height: 41px; } .hp-lede { font-size: 17px; line-height: 26px; margin-bottom: 22px; }
+  .ws { height: 440px; } .ws-t { left: 20px; right: 20px; bottom: 66px; } .ws-c { left: 20px; right: 8px; bottom: 12px; } .ws-n { font-size: 25px; line-height: 31px; } .ws-b b { font-size: 46px; line-height: 54px; }
+  .lp-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hp-news { grid-template-columns: minmax(0, 1fr); gap: 20px; } .hp-top img { height: 230px; margin-bottom: 14px; } .hp-top-h { font-size: 25px; line-height: 31px; } .hp-more img { width: 104px; height: 78px; } .hp-more a { gap: 14px; } .hp-more b { font-size: 17px; line-height: 23px; }
+  .hp-today { padding: 40px 0; } .hp-today h2, .hp-h2 { font-size: 27px; line-height: 33px; } .hp-ref { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 20px; }
+}
 @media (max-width: 900px) {
   .hp-split, .hp-co-in, .hp-foot-top, .ch-cols { flex-direction: column; align-items: stretch; }
   .hp-list { grid-template-columns: 1fr; }
   .ch-stages { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 640px) {
-  .hp-hero-in { padding: 36px 20px 0; }
-  .hp-lede { font-size: 16px; }
-  .hp-engine { padding: 0 20px; margin-top: 28px; }
   .ar-form { flex-direction: column; }
   .ar-input { font-size: 16px; padding: 12px; }
   .ar-btn { min-height: 50px; }
-  .ar-card { margin-top: 32px; padding: 22px; }
-  .ar-q { font-size: 28px; }
+  .ar-card { padding: 18px; }
   .ar-a { font-size: 16.5px; }
   .ar-roots { height: 80px; }
   .ar-sources { grid-template-columns: 1fr 1fr; gap: 10px; }
   .ar-spon { grid-column: 1 / -1; }
   .ar-src { padding: 14px; } .ar-src-n { font-size: 20px; }
   .ar-save { grid-template-columns: 1fr; padding: 16px; }
-  .hp-figs { gap: 18px 40px; margin-top: 40px; }
-  .hp-fig-n { font-size: 30px; }
   .hp-chain, .hp-co { padding: 64px 20px; }
   .hp-asked { padding: 0 20px 64px; }
   .ch-body { padding: 20px; }
@@ -382,9 +432,6 @@ const CSS = `
   .hp-h3 { font-size: 34px; }
   .hp-list-q { font-size: 21px; }
   .hp-glass { padding: 20px; }
-  .hp-foot { padding: 40px 20px 120px; }
-  .hp-bar { display: flex; position: fixed; left: 12px; right: 12px; bottom: 16px; z-index: 60; gap: 8px; padding: 6px; border-radius: 3px; background: #11110D; border: 1px solid #33322D; }
-  .hp-bar a { flex: 1; text-align: center; border-radius: 3px; padding: 13px; font-weight: 500; font-size: 15px; text-decoration: none; background: #FFFFFF; color: #11110D !important; }
-  .hp-bar a.hp-bar-alt { background: #33322D; color: #fff !important; }
+  .hp-foot { padding: 40px 20px; }
 }
 `;

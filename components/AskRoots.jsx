@@ -68,7 +68,8 @@ function sourceCards(sources) {
   return out;
 }
 
-export default function AskRoots({ initial }) {
+// `chips`: questions to begin with. Today's answer stands in its own section of the page, so nothing but the box shows until a question is asked.
+export default function AskRoots({ chips = [] }) {
   const [thread, setThread] = useState([]); // [{q, text, streaming, sources, related}]
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
@@ -121,8 +122,8 @@ export default function AskRoots({ initial }) {
   const latest = thread[thread.length - 1];
   const card = latest
     ? { kicker: latest.streaming ? "Searching the sources…" : "Your answer", q: latest.q, text: latest.text, streaming: latest.streaming, cards: sourceCards(latest.sources), related: latest.related.filter((r) => r.length <= 70).slice(0, 3), href: null }
-    : { kicker: `Today's question · answered from ${initial.cards.length} source${initial.cards.length > 1 ? "s" : ""}`, q: initial.question, text: initial.text, streaming: false, cards: initial.cards, related: initial.related, href: initial.href };
-  const showRoots = !card.streaming && card.cards.length > 0;
+    : null;
+  const showRoots = card && !card.streaming && card.cards.length > 0;
   const answered = thread.filter((t) => !t.streaming && t.text).length;
   const showSave = answered >= 2 && !saveDismissed && !busy;
 
@@ -137,11 +138,15 @@ export default function AskRoots({ initial }) {
         }}
       >
         <label htmlFor="ar-q" className="hp-sr">Ask a question about potatoes</label>
-        <input id="ar-q" className="ar-input" value={input} onChange={(e) => setInput(e.target.value)} placeholder={thread.length ? "Ask a follow-up…" : "Ask a question about potatoes…"} autoComplete="off" disabled={busy} />
+        <input id="ar-q" className="ar-input" value={input} onChange={(e) => setInput(e.target.value)} placeholder={thread.length ? "Ask a follow-up…" : "Ask in any language"} autoComplete="off" disabled={busy} />
         <button type="submit" className="ar-btn" disabled={!input.trim() || busy}>{busy ? "Asking…" : "Ask"}</button>
       </form>
 
-      <div className="ar-card" key={`c${thread.length}`} aria-live="polite">
+      {!card && chips.length > 0 && (
+        <div className="ar-start">{chips.map((q) => <button key={q} type="button" onClick={() => ask(q, "homepage_chip")}>{q}</button>)}</div>
+      )}
+
+      {card && <div className="ar-card" key={`c${thread.length}`} aria-live="polite">
         <div className="ar-kick">
           <svg width="22" height="28" viewBox="0 0 22 28" aria-hidden="true"><path d="M11 28 V11" style={{ stroke: "var(--gold)" }} strokeWidth="1.5" fill="none" /><path d="M11 15 C5 14 2 9 3 3 C8 4 11 8 11 15 Z" fill="none" style={{ stroke: "var(--gold)" }} strokeWidth="1.2" /><path d="M11 12 C16 10 19 6 19 1 C14 2 11 6 11 12 Z" fill="none" style={{ stroke: "var(--gold)" }} strokeWidth="1.2" /></svg>
           <span>{card.kicker}</span>
@@ -169,7 +174,7 @@ export default function AskRoots({ initial }) {
             ))}
           </div>
         )}
-      </div>
+      </div>}
 
       {showRoots && (
         <div key={`r${thread.length}`}>

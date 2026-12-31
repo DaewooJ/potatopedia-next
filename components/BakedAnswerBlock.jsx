@@ -34,8 +34,8 @@ export default function BakedAnswerBlock({ data }) {
     <div className="pp-answer-block" data-baked="true">
       <div data-summary="true">
         {lines.map((line, j) => (
-          <p key={j} className={"ed-p" + (j === 0 ? " ed-drop" : "")}>
-            {line.split(/(\*\*.*?\*\*)/).map((part, k) => {
+          <p key={j} className={"ed-p" + (j === 0 ? " ed-drop" : "")} style={/^- /.test(line) ? { margin: "0 0 6px", paddingLeft: 18, textIndent: -18 } : undefined}>
+            {line.replace(/^- /, "•\u00a0\u00a0").split(/(\*\*.*?\*\*)/).map((part, k) => {
               if (part.startsWith("**") && part.endsWith("**"))
                 return <strong key={k} style={{ fontWeight: 500, color: "var(--ink)" }}>{part.slice(2, -2)}</strong>;
               return part;
