@@ -3,7 +3,7 @@
     "slug": "which-country-produces-most-potatoes",
     "question": "Which country produces the most potatoes in the world?",
     "category": "Production",
-    "answer": "China is the world's largest potato producer, growing 94.87 million tonnes in 2024 according to FAOSTAT, up from 93.5 million tonnes in 2023 and 94.4 million tonnes in 2022.\n\nIndia ranks second with 58.1 million tonnes in 2024-25 (3rd Advance Estimate, Ministry of Agriculture & Farmers Welfare), about 15% of world production. Together, China and India produce approximately 40% of the world's potatoes, demonstrating Asia's dominance in global potato production.\n\nThe gap between China and India is substantial — China produces about 60% more potatoes than India. Ukraine rounds out the top three with 21.4 million metric tons in 2023, despite ongoing challenges that have affected agricultural production. Asia overall produces 175.8 million metric tons annually, making it by far the largest potato-producing continent globally.\n\nChina's massive production scale reflects both its large agricultural area and significant domestic demand for potatoes as both a food crop and industrial input for starch production.",
+    "answer": "China is the world's largest potato producer, growing 94.87 million tonnes in 2024 according to FAOSTAT, up from 93.5 million tonnes in 2023 and 92.4 million tonnes in 2022.\n\nIndia ranks second with 58.1 million tonnes in 2024-25 (3rd Advance Estimate, Ministry of Agriculture & Farmers Welfare), about 15% of world production. Together, China and India produce approximately 40% of the world's potatoes, demonstrating Asia's dominance in global potato production.\n\nThe gap between China and India is substantial — China produces about 60% more potatoes than India. Ukraine rounds out the top three with 21.4 million metric tons in 2023, despite ongoing challenges that have affected agricultural production. Asia overall produces 175.8 million metric tons annually, making it by far the largest potato-producing continent globally.\n\nChina's massive production scale reflects both its large agricultural area and significant domestic demand for potatoes as both a food crop and industrial input for starch production.",
     "sources": [
       {
         "title": "Potato Faq Verified",
@@ -151,38 +151,30 @@
     "slug": "top-potato-exporting-countries",
     "question": "Which countries export the most potatoes?",
     "category": "Trade",
-    "answer": "China is the world's largest potato producer at 94.87 million tonnes (FAOSTAT 2024), but when it comes to exports, the picture is quite different.\n\n**France leads raw potato exports** at $1.21 billion in 2023, making it the largest exporter of fresh potatoes globally. **Belgium dominates frozen potato products** with $4.6 billion in frozen fries exports (26.8% of global frozen fry exports, 2024, UN Comtrade), processing over 2 million tonnes annually for 150+ countries. **The Netherlands controls the seed potato market**, supplying about 60% of internationally traded certified seed potatoes to 80+ countries.\n\nOther major exporters include Germany, which saw 42.3% growth in 2022-2023, and the United States, which is a significant exporter of both frozen products and seed potatoes. China has emerged as a net exporter of frozen fries since 2022, primarily serving the Philippines, Japan, and Thailand. India is rapidly expanding its export presence, with frozen fry exports reaching 268,342 tonnes in 2024.\n\nThe fastest-growing raw potato exporters in 2022-2023 were Italy (+52.7%), Spain (+50.4%), and Germany (+42.3%), while Pakistan (-34.8%) and China (-7.6%) saw declines in raw potato exports according to Tendata trade data.\n\nTotal global potato trade is approximately $22.8 billion, covering fresh potatoes, processed products, seed potatoes, and various potato-based foods across international markets.",
+    "answer": "The Netherlands and France export the most fresh potatoes by value: USD 1.31 billion and USD 1.20 billion in 2025, with Germany third at USD 0.75 billion (UN Comtrade 2025). For frozen fries, Belgium is first at USD 3.32 billion.\n\n**Fresh potatoes, seed included (UN Comtrade 2025):**\n- Netherlands: USD 1.31 billion\n- France: USD 1.20 billion\n- Germany: USD 0.75 billion\n- Egypt: USD 0.52 billion\n- Canada: USD 0.38 billion\n- China: USD 0.38 billion\n\nIn 2024 France was narrowly ahead, at USD 1.41 billion against USD 1.37 billion for the Netherlands.\n\n**Frozen fries (UN Comtrade 2025):**\n- Belgium: USD 3.32 billion, 2.54 million tonnes\n- Netherlands: USD 2.33 billion\n- Canada: USD 1.90 billion\n- United States: USD 1.45 billion\n- France: USD 1.06 billion\n\n**Seed potatoes:** the Netherlands leads by far, with USD 0.80 billion in 2025, ahead of France at USD 0.17 billion.\n\nThe biggest grower is not the biggest exporter. China grew 94.87 million tonnes in 2024 (FAOSTAT) but exported under 1 million tonnes of fresh potatoes in 2025 (UN Comtrade).",
     "sources": [
       {
-        "title": "Global Potato Trade Detailed",
-        "source": "global-potato-trade-detailed.txt",
+        "title": "UN Comtrade, potato exports by country",
+        "source": "UN Comtrade 2025",
         "category": "general",
-        "relevance_score": 0.757,
-        "relevant_excerpt": "Canada: significant exporter 9.",
-        "data_year": 2024
+        "relevance_score": 0.9,
+        "relevant_excerpt": "Exports of HS 0701, 070110 and 200410 by reporting country, 2024 and 2025.",
+        "data_year": 2025
       },
       {
-        "title": "Potato Faq Verified",
-        "source": "potato-faq-verified.txt",
+        "title": "FAOSTAT, potato production",
+        "source": "FAOSTAT 2024",
         "category": "general",
-        "relevance_score": 0.752,
-        "relevant_excerpt": "A: China is the world's largest potato producer at 94.4 million tonnes (2022 FAOSTAT), followed by India at 56.2 million tonnes.",
-        "data_year": 2023
-      },
-      {
-        "title": "Potato Trade Global 2023",
-        "source": "potato-trade-global-2023.txt",
-        "category": "general",
-        "relevance_score": 0.748,
-        "relevant_excerpt": "Global Potato Trade Data 2023-2024 Overview: International trade in potato products includes fresh potatoes, seed potatoes, frozen products...",
+        "relevance_score": 0.8,
+        "relevant_excerpt": "China: 94,868,769 tonnes in 2024.",
         "data_year": 2024
       }
     ],
     "confidence": "high",
     "data_freshness": {
-      "earliest_year": 2022,
-      "latest_year": 2024,
-      "primary_year": 2023
+      "earliest_year": 2024,
+      "latest_year": 2025,
+      "primary_year": 2025
     },
     "related_questions": [
       "What are the main trade routes for potato exports between countries?",
