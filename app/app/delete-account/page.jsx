@@ -39,12 +39,18 @@ export default function DeleteAccountPage() {
         <LI>Your email address, name, firm, phone number and country.</LI>
         <LI>Your price alerts and their notices, your sign-ins and your notification address.</LI>
         <LI>Requests for an introduction that we have not yet taken up.</LI>
+        <LI>Lots and advertisements our desk has not taken on, with their photos, files and links.</LI>
       </UL>
 
       <H2>What stays</H2>
       <UL>
         <LI>The store&apos;s purchase reference and the list of sheets opened, without your name.</LI>
         <LI>The contact details that a firm received when we introduced you to it, and our own record of that introduction.</LI>
+        <LI>
+          Lots and advertisements our desk has already taken on, with your contact and files. Write to{" "}
+          <A href={`mailto:${APP_COMPANY.email}`}>{APP_COMPANY.email}</A> to have them removed. We keep only what the law asks
+          of us, such as invoices.
+        </LI>
         <LI>Copies in our backups, until older backups are replaced.</LI>
       </UL>
       <P>

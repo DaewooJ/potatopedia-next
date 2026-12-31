@@ -32,10 +32,15 @@ export default function AppPrivacyPage() {
         </LI>
         <LI>
           <strong>Your name, firm, phone number and country</strong>, only if you fill them in. We need name, firm and
-          phone when you ask us to introduce you to a buyer or seller.
+          phone when you ask us to introduce you to a buyer or seller, or send us a lot or an advertisement.
         </LI>
         <LI>
           <strong>Requests for an introduction</strong>: the lot, the quantity, when you need it and your contact details.
+        </LI>
+        <LI>
+          <strong>What you send with List a lot or Advertise</strong>: your answers, the photos, files and links you add, and
+          the name, firm, phone number, email address and country on your account. We save each photo as a new copy, without
+          the place and camera details a phone writes into it. PDF, Word and Excel files are kept as you send them.
         </LI>
         <LI>
           <strong>Your price alerts</strong>, and the notices they sent you.
@@ -56,8 +61,12 @@ export default function AppPrivacyPage() {
         </LI>
       </UL>
       <P>
-        Your language, your chosen news look and the sheets you save stay on your phone. The app does not ask for your
-        location, contacts, photographs, camera or microphone. Your internet address reaches our server, as it does with
+        Your language, your chosen news look and the sheets you save stay on your phone. A form you
+        have not sent yet stays on your phone too, but a photo or file is sent to us as soon as you add it.
+      </P>
+      <P>
+        The app opens your camera, photos or files only when you choose to add something to a form, and we receive only what
+        you pick. It does not ask for your location, contacts or microphone. Your internet address reaches our server, as it does with
         every online service, and is used to limit misuse.
       </P>
 
@@ -77,8 +86,12 @@ export default function AppPrivacyPage() {
       <H2>3. Who receives your details</H2>
       <UL>
         <LI>
-          <strong>A buyer or seller</strong>, only when you ask for an introduction. The other side then gets your name,
-          firm, phone number and email address.
+          <strong>A buyer or seller</strong>, only when you ask for an introduction, or when we introduce you to someone for a
+          lot you sent us. The other side then gets your name, firm, phone number and email address.
+        </LI>
+        <LI>
+          <strong>Readers of the app and the Offer Sheet</strong>, when your lot goes on show: they see what is offered,
+          the quantity, place and price, without your name or contact details. An advertisement shows what you agree with us.
         </LI>
         <LI>
           <strong>Companies that help us run the app</strong>: Hetzner (our server, in Finland), Amazon Web Services
@@ -96,6 +109,12 @@ export default function AppPrivacyPage() {
         <LI>Your account and what belongs to it: until you delete the account.</LI>
         <LI>Sign-in codes: they stop working after ten minutes.</LI>
         <LI>Questions to Ask: up to a year, without your name.</LI>
+        <LI>Photos and files you add to a form but never send: about two days.</LI>
+        <LI>
+          Lots and advertisements our desk has taken on, with your contact and files: for our work and our accounts, also
+          after you delete the account. Write to us to have them removed. We keep only what the law asks of us, such as
+          invoices.
+        </LI>
         <LI>
           Purchase references: kept without your name after you delete the account, so that a subscription you still pay
           for can be claimed again, and for our accounts.
@@ -105,7 +124,8 @@ export default function AppPrivacyPage() {
       <H2>5. Deleting your account</H2>
       <P>
         In the app, open <strong>Me</strong>, then <strong>Delete account</strong>. Your email address, name, firm, phone
-        number, alerts and open requests are deleted at once. If you no longer have the app, see{" "}
+        number, alerts, open requests, and lots and advertisements our desk has not taken on, with their files, are deleted
+        at once. What our desk has taken on stays with us until you write to us. If you no longer have the app, see{" "}
         <A href="/app/delete-account">how to delete your account</A> by email. Copies in our backups disappear as older
         backups are replaced. A firm we have already introduced you to keeps the contact it was given, and we keep our
         own record of that introduction.
