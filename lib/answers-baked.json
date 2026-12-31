@@ -154,7 +154,7 @@
     "answer": "The Netherlands and France export the most fresh potatoes by value: USD 1.31 billion and USD 1.20 billion in 2025, with Germany third at USD 0.75 billion (UN Comtrade 2025). For frozen fries, Belgium is first at USD 3.32 billion.\n\n**Fresh potatoes, seed included (UN Comtrade 2025):**\n- Netherlands: USD 1.31 billion\n- France: USD 1.20 billion\n- Germany: USD 0.75 billion\n- Egypt: USD 0.52 billion\n- Canada: USD 0.38 billion\n- China: USD 0.38 billion\n\nIn 2024 France was narrowly ahead, at USD 1.41 billion against USD 1.37 billion for the Netherlands.\n\n**Frozen fries (UN Comtrade 2025):**\n- Belgium: USD 3.32 billion, 2.54 million tonnes\n- Netherlands: USD 2.33 billion\n- Canada: USD 1.90 billion\n- United States: USD 1.45 billion\n- France: USD 1.06 billion\n\n**Seed potatoes:** the Netherlands leads by far, with USD 0.80 billion in 2025, ahead of France at USD 0.17 billion.\n\nThe biggest grower is not the biggest exporter. China grew 94.87 million tonnes in 2024 (FAOSTAT) but exported under 1 million tonnes of fresh potatoes in 2025 (UN Comtrade).",
     "sources": [
       {
-        "title": "UN Comtrade, potato exports by country",
+        "title": "Potato exports by country",
         "source": "UN Comtrade 2025",
         "category": "general",
         "relevance_score": 0.9,
@@ -162,7 +162,7 @@
         "data_year": 2025
       },
       {
-        "title": "FAOSTAT, potato production",
+        "title": "Potato production by country",
         "source": "FAOSTAT 2024",
         "category": "general",
         "relevance_score": 0.8,
