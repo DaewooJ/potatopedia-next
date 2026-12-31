@@ -8,7 +8,7 @@ export default function Footer() {
         <div className="pf-top">
           <div>
             <Link href="/" className="pf-logo">Potatopedia</Link>
-            <p className="pf-about">The neutral reference on potatoes. Free, sourced, no paywall.</p>
+            <p className="pf-about">The neutral reference on potatoes. Every figure sourced.</p>
             <p className="pf-about">Sources: FAOSTAT · USDA · CIP · UN Comtrade · CPRI · Europatat · peer-reviewed journals</p>
           </div>
           <nav className="pf-col" aria-label="Platform">
