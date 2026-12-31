@@ -23,7 +23,7 @@ const buildFaqs = (st) => [
   { q: "What is Potatopedia?", a: `Potatopedia is the sourced potato reference. We gather, check and organise data from ${st.sources} authoritative sources — FAOSTAT, USDA, CIP, ICAR-CPRI, peer-reviewed journals, and government agencies — into ${fmt(st.dataPoints)} searchable data points covering 99 producing countries, ${st.varieties} varieties, and the complete potato value chain.` },
   { q: "Where does the data come from?", a: "Primary sources only: FAOSTAT (UN FAO), USDA NASS/ERS, CIP (International Potato Center, Lima), ICAR-CPRI (India), CAAS (China), UN Comtrade, Eurostat, AHDB Potatoes (UK), PMC/PubMed, and dozens of national agriculture ministries. We exclude crowd-sourced encyclopaedias, news aggregators, and sources whose methodology can't be inspected." },
   { q: "How accurate is the data?", a: "Every data point traces to a primary or peer-reviewed source. The backend tracks source provenance for each fact, and the AI Q&A interface returns citations with every answer." },
-  { q: "Is Potatopedia free to use?", a: "Yes — free, with no paywall or subscription. Any sponsored placement is clearly labelled and never mixed into the sourced data. The mission is to make potato intelligence accessible to researchers, growers, traders, policymakers, and students worldwide." },
+  { q: "Is Potatopedia free to use?", a: "Yes, the website is free to read. The full price and trade sheets will come with Potatopedia Premium in our app. Any sponsored placement is clearly labelled and never mixed into the sourced data. The mission is to make potato intelligence accessible to researchers, growers, traders, policymakers, and students worldwide." },
   { q: "Can I contribute data?", a: "Yes. We welcome contributions from researchers, breeders, agricultural extension specialists, and industry professionals. Email hello@potatopedia.com with the data, source, and methodology, and we'll work with you to verify and integrate it." },
   { q: "Who built Potatopedia?", a: "A small team of agricultural data professionals and potato-industry specialists with experience across Germany, the Netherlands, France, Canada, India, China, and South Africa." },
 ];
@@ -104,7 +104,7 @@ export default async function AboutPage() {
             <span style={{ background: "var(--accent-bg)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>Potato Knowledge Base</span>
           </h1>
           <p style={{ fontSize: 16, color: "var(--mute)", lineHeight: 1.7, maxWidth: 580, margin: "0 auto 12px" }}>
-            Powered by AI with human-curated data from FAOSTAT, USDA, CIP, ICAR-CPRI, and official government agencies — the verified, citable source of truth for the global potato industry. Free, with no paywalls.
+            Powered by AI with human-curated data from FAOSTAT, USDA, CIP, ICAR-CPRI, and official government agencies — the verified, citable source of truth for the global potato industry. Free to read on this website.
           </p>
           <p style={{ fontSize: 12, color: "var(--mute2)", margin: 0 }}>Last reviewed {UPDATED_SHORT} · Reviewed by Potatopedia editorial team</p>
         </div>
@@ -120,7 +120,7 @@ export default async function AboutPage() {
           Potato Intelligence, Verified and Citable
         </h2>
         <p style={{ fontSize: 15, color: "var(--mute)", lineHeight: 1.7, maxWidth: 640, margin: "0 auto" }}>
-          Potato data is scattered across UN agencies, national research institutes, breeder datasheets, and trade associations — finding a reliable answer usually means hours of searching PDFs and statistical portals, with no guarantee it's citable. Potatopedia changes that: we aggregate, verify, and organise data from {st.sources} authoritative sources, then make it instantly searchable with AI, with citations on every answer. Built for growers, traders, researchers, policymakers, and anyone who needs an answer they can stand behind — free, no paywall; any sponsored placement is clearly labelled.
+          Potato data is scattered across UN agencies, national research institutes, breeder datasheets, and trade associations — finding a reliable answer usually means hours of searching PDFs and statistical portals, with no guarantee it's citable. Potatopedia changes that: we aggregate, verify, and organise data from {st.sources} authoritative sources, then make it instantly searchable with AI, with citations on every answer. Built for growers, traders, researchers, policymakers, and anyone who needs an answer they can stand behind — free to read on this website; any sponsored placement is clearly labelled.
         </p>
       </section>
 

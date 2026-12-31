@@ -452,10 +452,14 @@ const CSS = `
 .hp-bar { display: none; }
 
 @media (prefers-reduced-motion: reduce) { .hp-rise, .hp-glow, .ar-card, .ar-root, .ar-pop, .ch-tuber, .tf-ring { animation: none !important } .hp * { transition: none !important } }
-@media (max-width: 900px) {
+@media (max-width: 1179px) {   /* the links need 1180 px in one row (31 Dec 2026) */
   .hp-links, .hp-adv { display: none; }
   .hp-mag-m, .hp a.hp-mag-m { display: inline-flex; margin: 0 0 0 auto; font-size: 14px; min-height: 44px; box-sizing: border-box; }
-  .hp-menu { display: block; margin-left: 10px; }
+  .hp-menu { display: block; }
+  .hp-nav { gap: 12px; }
+}
+@media (max-width: 379px) { .hp-nav .hp-mag-m svg { display: none; } }
+@media (max-width: 900px) {
   .hp-split, .hp-co-in, .hp-foot-top, .ch-cols { flex-direction: column; align-items: stretch; }
   .hp-list { grid-template-columns: 1fr; }
   .ch-stages { grid-template-columns: repeat(3, minmax(0, 1fr)); }
