@@ -8,8 +8,8 @@ import MagazineShare from "@/components/MagazineShare";
 // report_download with report "issue/<title>/<date>" → lead saved in Neon (→ Pers via estate-sync) → a signed 7-day link
 // is emailed (SES) → /api/report/<token> streams the PDF from the private Blob store. The newsletter is a separate,
 // unticked choice that goes through the normal double opt-in (POST /api/newsletters/subscribe).
-const RED = "#C62828";
-const fld = { width: "100%", boxSizing: "border-box", padding: "11px 12px", fontSize: 15, fontFamily: "inherit", border: "1px solid var(--line2)", borderRadius: 10, background: "var(--card)", color: "var(--ink)", minWidth: 0 };
+const INK = "var(--accent-bg)";
+const fld = { width: "100%", boxSizing: "border-box", padding: "11px 12px", fontSize: 15, fontFamily: "inherit", border: "1px solid var(--line2)", borderRadius: 3, background: "var(--card)", color: "var(--ink)", minWidth: 0 };
 const lbl = { display: "block", fontSize: 13, fontWeight: 500, color: "var(--ink2)", marginBottom: 5 };
 
 // shareUrl = the public edition page (never the private /api/report token link), shown in the success panel.
@@ -55,7 +55,7 @@ export default function MagazineGate({ magRef, title, pages, mb, newsletter, new
     }
   }
 
-  const box = { border: "1px solid var(--line)", borderRadius: 16, background: "var(--card)", padding: "20px 18px", boxShadow: "var(--shadow)" };
+  const box = { border: "1px solid var(--line)", borderRadius: 3, background: "var(--card)", padding: "20px 18px", boxShadow: "var(--shadow)" };
 
   if (!live) {
     return (
@@ -104,16 +104,16 @@ export default function MagazineGate({ magRef, title, pages, mb, newsletter, new
         </div>
       </div>
       <label style={{ display: "flex", gap: 10, alignItems: "flex-start", fontSize: 14, color: "var(--ink2)", lineHeight: 1.45, cursor: "pointer" }}>
-        <input type="checkbox" name="subscribe" style={{ marginTop: 2, width: 17, height: 17, accentColor: RED, flex: "none" }} />
+        <input type="checkbox" name="subscribe" style={{ marginTop: 2, width: 17, height: 17, accentColor: INK, flex: "none" }} />
         <span>Also send me {newsletterName} by email (free; one email to confirm, one-click unsubscribe).</span>
       </label>
       <label style={{ display: "flex", gap: 10, alignItems: "flex-start", fontSize: 14, color: "var(--ink2)", lineHeight: 1.45, cursor: "pointer" }}>
-        <input type="checkbox" name="privacy_ok" required style={{ marginTop: 2, width: 17, height: 17, accentColor: RED, flex: "none" }} />
+        <input type="checkbox" name="privacy_ok" required style={{ marginTop: 2, width: 17, height: 17, accentColor: INK, flex: "none" }} />
         <span>I agree to the <a href="/privacy" style={{ color: "var(--gold)" }}>privacy policy</a>.</span>
       </label>
-      {error && <p role="alert" style={{ margin: 0, fontSize: 14, color: RED }}>{error}</p>}
+      {error && <p role="alert" style={{ margin: 0, fontSize: 14, color: "var(--red)" }}>{error}</p>}
       <div>
-        <button type="submit" disabled={state === "sending"} style={{ padding: "12px 22px", fontSize: 15, fontWeight: 600, fontFamily: "inherit", background: RED, color: "#fff", border: "none", borderRadius: 10, cursor: state === "sending" ? "wait" : "pointer", opacity: state === "sending" ? 0.7 : 1 }}>
+        <button type="submit" disabled={state === "sending"} style={{ padding: "12px 22px", fontSize: 15, fontWeight: 600, fontFamily: "inherit", background: INK, color: "#fff", border: "none", borderRadius: 3, cursor: state === "sending" ? "wait" : "pointer", opacity: state === "sending" ? 0.7 : 1 }}>
           {state === "sending" ? "Sending…" : "Email me the PDF"}
         </button>
       </div>

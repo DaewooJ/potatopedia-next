@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { serif, sans } from "../../lib/fonts";
+import { sans } from "../../lib/fonts";
 import CompanyForm from "../../components/CompanyForm";
 
 // /for-companies — one door for companies, breeders and data owners (7 Nov 2026): free listing claim,
@@ -54,11 +54,10 @@ const jsonLd = {
 
 export default function ForCompaniesPage() {
   return (
-    <div className={`fc ${serif.variable} ${sans.variable}`}>
+    <div className={`fc ${sans.variable}`}>
       <style>{CSS}</style>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <section className="fc-hero">
-        <div className="fc-glow" aria-hidden="true" />
         <div className="fc-wrap">
           <p className="fc-eyebrow">For companies</p>
           <h1 className="fc-h1">For companies, breeders and <em>data owners</em></h1>
@@ -107,21 +106,20 @@ export default function ForCompaniesPage() {
 }
 
 const CSS = `
-.fc { --ink:#16140F; --mute:#5E584D; --gold:#9A7238; --line:#E6DCCB; font-family: var(--hp-sans), system-ui, sans-serif; background:#FBF8F2; color: var(--ink); overflow-x: hidden; }
+.fc { font-family: var(--hp-sans), system-ui, sans-serif; background: var(--bg); color: var(--ink); overflow-x: hidden; }
 .fc a { color: var(--gold); }
 .fc-wrap { max-width: 1160px; margin: 0 auto; padding: 0 32px; box-sizing: border-box; }
-.fc-hero { position: relative; overflow: hidden; background:#0A0A0D; color:#F4F1EC; padding: 88px 0 72px; }
-.fc-glow { position: absolute; left: 50%; top: -260px; width: 1100px; height: 700px; transform: translateX(-50%); background: radial-gradient(closest-side, rgba(214,168,91,.22), transparent 70%); pointer-events: none; }
+.fc-hero { position: relative; overflow: hidden; background:#11110D; color:#FFFFFF; padding: 88px 0 72px; }
 .fc-hero .fc-wrap { position: relative; }
-.fc-eyebrow { margin: 0 0 20px; font-size: 12.5px; letter-spacing: .22em; text-transform: uppercase; color: #E2C08D; }
+.fc-eyebrow { margin: 0 0 20px; font-size: 12.5px; letter-spacing: .09em; text-transform: uppercase; color: #C8993E; }
 .fc-h1 { margin: 0; font-family: var(--hp-serif), Georgia, serif; font-weight: 400; font-size: clamp(40px, 6vw, 78px); line-height: 1; letter-spacing: -.02em; max-width: 900px; }
-.fc-h1 em { color: #E2C08D; }
-.fc-lede { margin: 24px 0 0; max-width: 640px; font-size: 18px; line-height: 1.65; color: #B7B2AA; font-weight: 300; }
-.fc-trust { margin: 24px 0 0; max-width: 680px; padding-left: 16px; border-left: 2px solid #E2C08D; font-size: 15px; line-height: 1.6; color: #E8E2D8; }
+.fc-h1 em { color: #C8993E; }
+.fc-lede { margin: 24px 0 0; max-width: 640px; font-size: 18px; line-height: 1.65; color: #CFD2CB; font-weight: 300; }
+.fc-trust { margin: 24px 0 0; max-width: 680px; padding-left: 16px; border-left: 2px solid #C8993E; font-size: 15px; line-height: 1.6; color: #E4E5DF; }
 .fc-sec { padding: 56px 0 72px; }
 .fc-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 20px; }
-.fc-card { background:#FFFFFF; border: 1px solid var(--line); border-radius: 18px; padding: 28px; scroll-margin-top: 90px; min-width: 0; }
-.fc-n { font-family: var(--hp-serif), Georgia, serif; font-size: 20px; color: #B79A6B; }
+.fc-card { background: var(--card); border: 1px solid var(--line); border-radius: 3px; padding: 28px; scroll-margin-top: 90px; min-width: 0; }
+.fc-n { font-family: var(--hp-serif), Georgia, serif; font-size: 20px; color: var(--gold); }
 .fc-h2 { margin: 8px 0 8px; font-family: var(--hp-serif), Georgia, serif; font-weight: 400; font-size: 30px; line-height: 1.1; }
 .fc-s { margin: 0 0 18px; font-size: 15px; line-height: 1.6; color: var(--mute); }
 .fc-small { margin: 14px 0 0; font-size: 13.5px; }
@@ -129,16 +127,16 @@ const CSS = `
 .fc-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
 .fc-wide { grid-column: 1 / -1; }
 .fc-l { display: block; margin-bottom: 6px; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--mute); }
-.fc-i { width: 100%; box-sizing: border-box; padding: 12px 14px; font: inherit; font-size: 15px; border: 1px solid var(--line); border-radius: 10px; background:#FBF8F2; color: var(--ink); resize: vertical; }
+.fc-i { width: 100%; box-sizing: border-box; padding: 12px 14px; font: inherit; font-size: 15px; border: 1px solid var(--line); border-radius: 3px; background: var(--card); color: var(--ink); resize: vertical; }
 .fc-check { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; line-height: 1.5; color: var(--ink); }
 .fc-check input { margin-top: 3px; }
-.fc-err { margin: 0; font-size: 14px; color: #C62828; }
+.fc-err { margin: 0; font-size: 14px; color: var(--red); }
 .fc-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; font-size: 13px; color: var(--mute); }
-.fc-btn { display: inline-block; border: 0; cursor: pointer; background: var(--ink); color:#FBF8F2 !important; text-decoration: none; font: inherit; font-weight: 500; padding: 13px 22px; border-radius: 999px; }
+.fc-btn { display: inline-block; border: 0; cursor: pointer; background: var(--accent-bg); color:#FFFFFF !important; text-decoration: none; font: inherit; font-weight: 500; padding: 13px 22px; border-radius: 3px; }
 .fc-btn:disabled { opacity: .7; cursor: wait; }
 .fc-btn-ghost { background: transparent; color: var(--ink) !important; border: 1px solid var(--ink); }
 .fc-links { display: flex; flex-wrap: wrap; gap: 12px; }
-.fc-done { display: grid; gap: 6px; padding: 18px; border: 1px solid var(--line); border-radius: 14px; background:#FBF8F2; font-size: 14.5px; color: var(--mute); }
+.fc-done { display: grid; gap: 6px; padding: 18px; border: 1px solid var(--line); border-radius: 3px; background: var(--card); font-size: 14.5px; color: var(--mute); }
 .fc-done strong { color: var(--ink); font-size: 16px; }
 @media (max-width: 560px) { .fc-cards { grid-template-columns: minmax(0, 1fr); } .fc-grid { grid-template-columns: minmax(0, 1fr); } .fc-wrap { padding: 0 16px; } .fc-hero { padding: 56px 0 48px; } .fc-card { padding: 20px; } }
 `;

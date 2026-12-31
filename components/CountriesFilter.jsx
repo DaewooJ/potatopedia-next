@@ -21,10 +21,10 @@ export default function CountriesFilter() {
             className="pp-pill"
             onClick={() => setRegion(r)}
             style={{
-              padding: "8px 20px", borderRadius: 20, border: "1px solid",
-              borderColor: region === r ? "var(--gold)" : "#e0e0e0",
-              background: region === r ? "var(--gold)" : "white",
-              color: region === r ? "white" : "#666",
+              padding: "8px 20px", borderRadius: 3, border: "1px solid",
+              borderColor: region === r ? "var(--accent-bg)" : "var(--line2)",
+              background: region === r ? "var(--accent-bg)" : "var(--card)",
+              color: region === r ? "white" : "var(--mute)",
               fontSize: 13, fontWeight: 600, cursor: "pointer", fontFamily: "inherit",
             }}
           >{r}</button>
@@ -39,7 +39,7 @@ export default function CountriesFilter() {
             href={"/country/" + c.slug}
             className="pp-country-card"
             style={{
-              background: "var(--card)", borderRadius: 16, padding: "26px 20px",
+              background: "var(--card)", borderRadius: 3, padding: "26px 20px",
               textAlign: "center", border: "1px solid var(--line)",
               textDecoration: "none", color: "inherit",
             }}
@@ -48,7 +48,7 @@ export default function CountriesFilter() {
             <div style={{ fontSize: 15, fontWeight: 600, color: "var(--ink)", marginBottom: 5 }}>{c.name}</div>
             <div style={{ fontSize: 26, color: "var(--gold)", fontWeight: 800, lineHeight: 1 }}>{c.prod}</div>
             <div style={{ fontSize: 11, color: "var(--mute3)", fontWeight: 400, marginBottom: 7 }}>tonnes produced</div>
-            <div style={{ display: "inline-block", fontSize: 11, color: "var(--gold)", fontWeight: 600, background: "rgba(154,114,56,0.06)", borderRadius: 20, padding: "4px 12px" }}>#{c.rank} Global</div>
+            <div style={{ display: "inline-block", fontSize: 11, color: "var(--gold)", fontWeight: 600, background: "rgba(133,96,26,0.06)", borderRadius: 3, padding: "4px 12px" }}>#{c.rank} Global</div>
             <div style={{ fontSize: 10, color: "var(--mute3)", marginTop: 6 }}>Updated {UPDATED_SHORT}</div>
           </Link>
         ))}

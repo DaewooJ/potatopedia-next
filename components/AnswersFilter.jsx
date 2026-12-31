@@ -28,8 +28,8 @@ export default function AnswersFilter({ answers }) {
       {/* Filter bar */}
       <div style={{ marginBottom: 24 }}>
         <div style={{ display: "flex", alignItems: "center", gap: 16, flexWrap: "wrap", marginBottom: 16 }}>
-          <div style={{ flex: 1, minWidth: 200, display: "flex", alignItems: "center", gap: 10, background: "var(--card)", borderRadius: 12, border: "1.5px solid var(--line)", padding: "0 14px" }}>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#bbb" strokeWidth="2"><circle cx="11" cy="11" r="8" /><line x1="21" y1="21" x2="16.65" y2="16.65" /></svg>
+          <div style={{ flex: 1, minWidth: 200, display: "flex", alignItems: "center", gap: 10, background: "var(--card)", borderRadius: 3, border: "1.5px solid var(--line)", padding: "0 14px" }}>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--mute2)" strokeWidth="2"><circle cx="11" cy="11" r="8" /><line x1="21" y1="21" x2="16.65" y2="16.65" /></svg>
             <input
               value={search}
               onChange={(e) => setSearch(e.target.value)}
@@ -48,10 +48,10 @@ export default function AnswersFilter({ answers }) {
               className="pp-pill"
               onClick={() => setCategory(c)}
               style={{
-                padding: "6px 16px", borderRadius: 20, border: "1px solid",
-                borderColor: category === c ? "var(--gold)" : "#e0e0e0",
-                background: category === c ? "var(--gold)" : "white",
-                color: category === c ? "white" : "#666",
+                padding: "6px 16px", borderRadius: 3, border: "1px solid",
+                borderColor: category === c ? "var(--accent-bg)" : "var(--line2)",
+                background: category === c ? "var(--accent-bg)" : "var(--card)",
+                color: category === c ? "white" : "var(--mute)",
                 fontSize: 12, fontWeight: 600, cursor: "pointer", fontFamily: "inherit",
               }}
             >{c}</button>
@@ -70,7 +70,7 @@ export default function AnswersFilter({ answers }) {
               className="pp-country-card"
               style={{
                 display: visible ? "block" : "none",
-                padding: "20px 24px", borderRadius: 14,
+                padding: "20px 24px", borderRadius: 3,
                 border: "1px solid var(--line)", background: "var(--card)",
                 textDecoration: "none", position: "relative",
               }}
@@ -80,8 +80,8 @@ export default function AnswersFilter({ answers }) {
                   <span style={{
                     display: "inline-block", fontSize: 10, fontWeight: 700,
                     color: "var(--gold)", textTransform: "uppercase", letterSpacing: 1.5,
-                    background: "rgba(154,114,56,0.06)", padding: "3px 10px",
-                    borderRadius: 6, marginBottom: 10,
+                    background: "rgba(133,96,26,0.06)", padding: "3px 10px",
+                    borderRadius: 3, marginBottom: 10,
                   }}>{pa.category}</span>
                   <h2 style={{ fontSize: 15, fontWeight: 600, color: "var(--ink)", lineHeight: 1.5, margin: 0 }}>{pa.question}</h2>
                 </div>

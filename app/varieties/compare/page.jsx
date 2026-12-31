@@ -121,7 +121,7 @@ export default async function VarietyComparePage({ searchParams }) {
   return (
     <div style={{ minHeight: "100vh", background: "var(--card)", color: "var(--ink)", overflowX: "hidden" }}>
       <style>{ppCSS}{`
-        .pp-compare-table { display: block; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--card); }
+        .pp-compare-table { display: block; border: 1px solid var(--line); border-radius: 3px; overflow: hidden; background: var(--card); }
         .pp-compare-row { display: grid; border-bottom: 1px solid var(--line); }
         .pp-compare-row:last-child { border-bottom: none; }
         .pp-compare-row > div { padding: 14px 16px; border-right: 1px solid var(--line); min-width: 0; }
@@ -143,7 +143,7 @@ export default async function VarietyComparePage({ searchParams }) {
 
         {/* Hero */}
         <header style={{ textAlign: "center", marginBottom: 28 }}>
-          <span style={{ display: "inline-block", fontSize: 11, fontWeight: 700, color: "var(--gold)", textTransform: "uppercase", letterSpacing: 2, background: "rgba(154,114,56,0.06)", padding: "5px 14px", borderRadius: 14, marginBottom: 14 }}>Compare tool</span>
+          <span style={{ display: "inline-block", fontSize: 11, fontWeight: 700, color: "var(--gold)", textTransform: "uppercase", letterSpacing: 2, background: "rgba(133,96,26,0.06)", padding: "5px 14px", borderRadius: 3, marginBottom: 14 }}>Compare tool</span>
           <h1 style={{ fontSize: 36, fontWeight: 800, color: "var(--ink)", letterSpacing: -1.2, lineHeight: 1.15, marginBottom: 12 }}>
             {hasComparison
               ? <>Compare <span style={{ background: "var(--accent-bg)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>{varieties.map((v) => v.name).join(" vs ")}</span></>
@@ -157,14 +157,14 @@ export default async function VarietyComparePage({ searchParams }) {
         </header>
 
         {/* Picker */}
-        <section style={{ background: "var(--paper)", border: "1px solid var(--line)", borderRadius: 14, padding: "20px 22px", marginBottom: 28 }}>
+        <section style={{ background: "var(--paper)", border: "1px solid var(--line)", borderRadius: 3, padding: "20px 22px", marginBottom: 28 }}>
           <div style={{ fontSize: 11, fontWeight: 700, color: "var(--mute2)", textTransform: "uppercase", letterSpacing: 1.5, marginBottom: 12, textAlign: "center" }}>
             Selected ({varieties.length}/{MAX_SLOTS})
           </div>
           {varieties.length > 0 && (
             <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: 8, marginBottom: 16 }}>
               {varieties.map((v) => (
-                <div key={v.slug} style={{ display: "inline-flex", alignItems: "center", gap: 8, background: "var(--card)", border: "1px solid var(--line)", borderRadius: 16, padding: "5px 12px" }}>
+                <div key={v.slug} style={{ display: "inline-flex", alignItems: "center", gap: 8, background: "var(--card)", border: "1px solid var(--line)", borderRadius: 3, padding: "5px 12px" }}>
                   <Link href={`/varieties/${v.slug}`} style={{ fontSize: 13, fontWeight: 700, color: "var(--ink)", textDecoration: "none" }}>{v.name}</Link>
                   <RemoveButton slug={v.slug} currentIds={validIds} />
                 </div>
@@ -178,7 +178,7 @@ export default async function VarietyComparePage({ searchParams }) {
         {hasComparison && (
           <>
             {sharedHighlights.length > 0 && (
-              <div style={{ marginBottom: 18, padding: "12px 16px", background: "rgba(154,114,56,0.04)", border: "1px solid rgba(154,114,56,0.12)", borderRadius: 10, textAlign: "center" }}>
+              <div style={{ marginBottom: 18, padding: "12px 16px", background: "rgba(133,96,26,0.04)", border: "1px solid rgba(133,96,26,0.12)", borderRadius: 3, textAlign: "center" }}>
                 <div style={{ fontSize: 11, fontWeight: 700, color: "var(--gold)", textTransform: "uppercase", letterSpacing: 1.5, marginBottom: 4 }}>Shared attributes</div>
                 <div style={{ fontSize: 13, color: "var(--mute)" }}>{sharedHighlights.join(" · ")}</div>
               </div>
@@ -205,7 +205,7 @@ export default async function VarietyComparePage({ searchParams }) {
                     return (
                       <div key={v.slug}>
                         {tc ? (
-                          <span style={{ display: "inline-block", fontSize: 10, fontWeight: 700, background: tc.bg, color: tc.fg, padding: "3px 9px", borderRadius: 10, textTransform: "uppercase", letterSpacing: 1 }}>{v.tier}</span>
+                          <span style={{ display: "inline-block", fontSize: 10, fontWeight: 700, background: tc.bg, color: tc.fg, padding: "3px 9px", borderRadius: 3, textTransform: "uppercase", letterSpacing: 1 }}>{v.tier}</span>
                         ) : (
                           <span style={{ fontSize: 13, color: "var(--mute3)" }}>—</span>
                         )}
@@ -264,7 +264,7 @@ export default async function VarietyComparePage({ searchParams }) {
                       <div style={{ display: "flex", flexWrap: "wrap", gap: 4 }}>
                         {(v.uses || []).map((u) => {
                           const c = USE_COLORS[u] || { bg: "rgba(120,120,120,0.08)", fg: "#666" };
-                          return <span key={u} style={{ fontSize: 10, fontWeight: 600, color: c.fg, background: c.bg, padding: "3px 8px", borderRadius: 10 }}>{u}</span>;
+                          return <span key={u} style={{ fontSize: 10, fontWeight: 600, color: c.fg, background: c.bg, padding: "3px 8px", borderRadius: 3 }}>{u}</span>;
                         })}
                       </div>
                     </div>
@@ -279,7 +279,7 @@ export default async function VarietyComparePage({ searchParams }) {
               </div>
             </div>
 
-            <div style={{ marginTop: 24, padding: "16px 20px", background: "var(--paper)", border: "1px solid var(--line)", borderRadius: 10, fontSize: 12, color: "var(--mute2)", lineHeight: 1.6 }}>
+            <div style={{ marginTop: 24, padding: "16px 20px", background: "var(--paper)", border: "1px solid var(--line)", borderRadius: 3, fontSize: 12, color: "var(--mute2)", lineHeight: 1.6 }}>
               <strong style={{ color: "var(--mute)" }}>Methodology:</strong> Variety attributes aggregated from CIP Lima genebank, ICAR-CPRI catalogue, EU Common Catalogue, USDA PVPO, AHDB, NIAB, NAK Netherlands, Potato Pedigree Database, and primary breeder releases (CAAS, EARO, BARI, INTA, EMBRAPA, IHAR-PIB, VNIIKKH). Year fields populated only where the release date is well-documented across sources.
             </div>
           </>
@@ -294,14 +294,14 @@ export default async function VarietyComparePage({ searchParams }) {
             </div>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: 14 }}>
               {FEATURED_COMPARISONS.map((fc, i) => (
-                <Link key={i} href={`/varieties/compare?ids=${fc.ids.join(",")}`} style={{ display: "block", padding: "18px 20px", background: "var(--card)", border: "1px solid var(--line)", borderRadius: 12, textDecoration: "none", color: "inherit" }}>
+                <Link key={i} href={`/varieties/compare?ids=${fc.ids.join(",")}`} style={{ display: "block", padding: "18px 20px", background: "var(--card)", border: "1px solid var(--line)", borderRadius: 3, textDecoration: "none", color: "inherit" }}>
                   <div style={{ fontSize: 11, fontWeight: 700, color: "var(--gold)", textTransform: "uppercase", letterSpacing: 1.2, marginBottom: 6 }}>{fc.ids.length} varieties</div>
                   <div style={{ fontSize: 15, fontWeight: 700, color: "var(--ink)", marginBottom: 6 }}>{fc.label}</div>
                   <div style={{ fontSize: 12.5, color: "var(--mute)", lineHeight: 1.55, marginBottom: 10 }}>{fc.blurb}</div>
                   <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
                     {fc.ids.map((id) => {
                       const v = getVarietyBySlug(id);
-                      return v ? <span key={id} style={{ fontSize: 11, fontWeight: 600, color: "var(--ink2)", background: "var(--paper)", padding: "3px 8px", borderRadius: 10 }}>{v.name}</span> : null;
+                      return v ? <span key={id} style={{ fontSize: 11, fontWeight: 600, color: "var(--ink2)", background: "var(--paper)", padding: "3px 8px", borderRadius: 3 }}>{v.name}</span> : null;
                     })}
                   </div>
                 </Link>

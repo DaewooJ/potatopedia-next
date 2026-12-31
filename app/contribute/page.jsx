@@ -75,7 +75,7 @@ export default function ContributePage() {
           <p data-summary="true" style={{ ...P, fontSize: 18 }}>
             Potatopedia publishes bylined articles by people who know the crop: breeders, scientists, extension specialists and consultants. Articles run on the site and in our newsletters, read by growers, processors, seed houses and traders worldwide. You write 800 to 1,500 words; we check the facts and sources; you approve the edit.
           </p>
-          <p style={{ margin: 0 }}><a href="#pitch" style={{ display: "inline-block", background: "#C62828", color: "#fff", textDecoration: "none", fontWeight: 600, padding: "12px 20px", borderRadius: 10, fontSize: 15 }}>Pitch an article</a></p>
+          <p style={{ margin: 0 }}><a href="#pitch" style={{ display: "inline-block", background: "var(--accent-bg)", color: "#fff", textDecoration: "none", fontWeight: 600, padding: "12px 20px", borderRadius: 3, fontSize: 15 }}>Pitch an article</a></p>
         </div>
       </header>
       <div style={WRAP}>

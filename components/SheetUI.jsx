@@ -59,7 +59,7 @@ export function InTheApp({ e }) {
   if (!appLive()) return null;
   const badge = { height: 48, width: "auto", display: "block" };
   return (
-    <aside aria-label="The Potatopedia app" style={{ background: "var(--card)", border: "1px solid var(--line)", borderRadius: 14, padding: "20px 20px 22px", marginTop: 28 }}>
+    <aside aria-label="The Potatopedia app" style={{ background: "var(--card)", border: "1px solid var(--line)", borderRadius: 3, padding: "20px 20px 22px", marginTop: 28 }}>
       <p style={{ margin: "0 0 14px", fontSize: 16, lineHeight: 1.6, color: "var(--ink2)" }}>
         {e && e.pages > e.free_pages ? `The full sheet of ${e.pages} pages, and every new issue, come with Potatopedia Premium in our app for Android and iPhone.` : "Every sheet and every new issue is in the Potatopedia app for Android and iPhone."}
       </p>

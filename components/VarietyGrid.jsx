@@ -45,7 +45,7 @@ export default function VarietyGrid({ varieties }) {
             {...useFlags(v)}
             style={{
               display: "block", textDecoration: "none", color: "inherit",
-              background: "var(--card)", border: "1px solid var(--line)", borderRadius: 12, padding: "16px 18px",
+              background: "var(--card)", border: "1px solid var(--line)", borderRadius: 3, padding: "16px 18px",
               transition: "transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease",
             }}
           >
@@ -58,14 +58,14 @@ export default function VarietyGrid({ varieties }) {
             <div style={{ display: "flex", flexWrap: "wrap", gap: 4, alignItems: "center" }}>
               {tc && (
                 <span style={{
-                  fontSize: 10, fontWeight: 700, padding: "3px 8px", borderRadius: 10,
+                  fontSize: 10, fontWeight: 700, padding: "3px 8px", borderRadius: 3,
                   background: tc.bg, color: tc.fg, textTransform: "uppercase", letterSpacing: 0.5,
                 }}>{v.tier}</span>
               )}
               {(v.uses || []).map((u) => {
                 const c = USE_COLORS[u] || { bg: "rgba(120,120,120,0.08)", fg: "#666" };
                 return (
-                  <span key={u} style={{ fontSize: 10, fontWeight: 600, color: c.fg, background: c.bg, padding: "3px 8px", borderRadius: 10 }}>{u}</span>
+                  <span key={u} style={{ fontSize: 10, fontWeight: 600, color: c.fg, background: c.bg, padding: "3px 8px", borderRadius: 3 }}>{u}</span>
                 );
               })}
             </div>
@@ -76,7 +76,7 @@ export default function VarietyGrid({ varieties }) {
         .pp-variety-card:hover {
           transform: translateY(-2px);
           box-shadow: 0 8px 22px rgba(0,0,0,0.05);
-          border-color: rgba(154,114,56,0.25) !important;
+          border-color: rgba(133,96,26,0.25) !important;
         }
         .pp-variety-card[data-hidden="1"] { display: none !important; }
         @media (max-width: 768px) {

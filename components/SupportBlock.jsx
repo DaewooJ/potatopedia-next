@@ -8,13 +8,13 @@ export default function SupportBlock() {
       style={{
         border: "1px solid var(--line)",
         borderTop: "2px solid var(--gold)",
-        borderRadius: 14,
+        borderRadius: 3,
         padding: "22px 26px",
         margin: "40px 0",
         background: "var(--card, #FFFFFF)",
       }}
     >
-      <div style={{ fontSize: 11, letterSpacing: ".2em", textTransform: "uppercase", color: "var(--gold)" }}>For companies</div>
+      <div style={{ fontSize: 11, letterSpacing: ".09em", textTransform: "uppercase", color: "var(--gold)" }}>For companies</div>
       <p style={{ fontFamily: "var(--hp-serif), Georgia, serif", fontSize: 26, lineHeight: 1.15, margin: "8px 0 8px", color: "var(--ink)" }}>
         Reach the potato industry, inside the answer.
       </p>

@@ -102,8 +102,8 @@ export default function ContentRequestCTA({
       <div
         style={{
           background: "var(--card)",
-          border: "1px solid rgba(154,114,56,0.18)",
-          borderRadius: 14,
+          border: "1px solid rgba(133,96,26,0.18)",
+          borderRadius: 3,
           padding: isCompact ? "20px 22px" : "28px 32px",
           maxWidth: 720,
           margin: "0 auto",
@@ -115,11 +115,11 @@ export default function ContentRequestCTA({
             display: "inline-flex",
             alignItems: "center",
             gap: 8,
-            background: "rgba(154,114,56,0.08)",
+            background: "rgba(133,96,26,0.08)",
             color: "var(--gold)",
-            border: "1px solid rgba(154,114,56,0.2)",
+            border: "1px solid rgba(133,96,26,0.2)",
             padding: "6px 14px",
-            borderRadius: 20,
+            borderRadius: 3,
             fontSize: 12,
             fontWeight: 700,
             letterSpacing: 0.5,
@@ -144,12 +144,12 @@ export default function ContentRequestCTA({
       onSubmit={handleSubmit}
       style={{
         background: "var(--card)",
-        border: "1px solid rgba(154,114,56,0.14)",
-        borderRadius: 16,
+        border: "1px solid rgba(133,96,26,0.14)",
+        borderRadius: 3,
         padding: isCompact ? "24px 22px" : "36px 36px",
         maxWidth: 720,
         margin: "0 auto",
-        boxShadow: "0 1px 3px rgba(154,114,56,0.04), 0 8px 24px rgba(0,0,0,0.03)",
+        boxShadow: "0 1px 3px rgba(133,96,26,0.04), 0 8px 24px rgba(0,0,0,0.03)",
       }}
       autoComplete="off"
       noValidate
@@ -163,9 +163,9 @@ export default function ContentRequestCTA({
             color: "var(--gold)",
             textTransform: "uppercase",
             letterSpacing: 2,
-            background: "rgba(154,114,56,0.06)",
+            background: "rgba(133,96,26,0.06)",
             padding: "4px 12px",
-            borderRadius: 20,
+            borderRadius: 3,
             marginBottom: 14,
           }}
         >
@@ -230,7 +230,7 @@ export default function ContentRequestCTA({
           fontSize: 14,
           fontFamily: "inherit",
           border: "1px solid var(--line)",
-          borderRadius: 10,
+          borderRadius: 3,
           outline: "none",
           background: "var(--card)",
           color: "var(--ink)",
@@ -239,7 +239,7 @@ export default function ContentRequestCTA({
           transition: "border-color 0.15s, box-shadow 0.15s",
           boxSizing: "border-box",
         }}
-        onFocus={(e) => { e.target.style.borderColor = "var(--gold)"; e.target.style.boxShadow = "0 0 0 3px rgba(154,114,56,0.08)"; }}
+        onFocus={(e) => { e.target.style.borderColor = "var(--gold)"; e.target.style.boxShadow = "0 0 0 3px rgba(133,96,26,0.08)"; }}
         onBlur={(e) => { e.target.style.borderColor = "#E5E5E5"; e.target.style.boxShadow = "none"; }}
       />
 
@@ -261,14 +261,14 @@ export default function ContentRequestCTA({
           fontSize: 14,
           fontFamily: "inherit",
           border: "1px solid var(--line)",
-          borderRadius: 10,
+          borderRadius: 3,
           outline: "none",
           background: "var(--card)",
           color: "var(--ink)",
           transition: "border-color 0.15s, box-shadow 0.15s",
           boxSizing: "border-box",
         }}
-        onFocus={(e) => { e.target.style.borderColor = "var(--gold)"; e.target.style.boxShadow = "0 0 0 3px rgba(154,114,56,0.08)"; }}
+        onFocus={(e) => { e.target.style.borderColor = "var(--gold)"; e.target.style.boxShadow = "0 0 0 3px rgba(133,96,26,0.08)"; }}
         onBlur={(e) => { e.target.style.borderColor = "#E5E5E5"; e.target.style.boxShadow = "none"; }}
       />
 
@@ -290,12 +290,12 @@ export default function ContentRequestCTA({
             background: "var(--accent-bg)",
             color: "#fff",
             border: "none",
-            borderRadius: 12,
+            borderRadius: 3,
             fontSize: 14,
             fontWeight: 700,
             fontFamily: "inherit",
             cursor: busy ? "wait" : "pointer",
-            boxShadow: "0 1px 2px rgba(154,114,56,0.18), 0 4px 12px rgba(154,114,56,0.10)",
+            boxShadow: "0 1px 2px rgba(133,96,26,0.18), 0 4px 12px rgba(133,96,26,0.10)",
             transition: "transform 0.12s ease, box-shadow 0.12s ease, opacity 0.15s",
             opacity: busy ? 0.8 : 1,
           }}

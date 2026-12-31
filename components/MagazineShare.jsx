@@ -8,7 +8,7 @@ import { useEffect, useState } from "react";
 const UTM = (url, src) => `${url}${url.includes("?") ? "&" : "?"}utm_source=${src}&utm_medium=share&utm_campaign=magazine`;
 const ev = (name, p) => { try { window.gtag?.("event", name, p); } catch {} };
 
-const btn = { display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 7, minWidth: 44, minHeight: 44, padding: "0 14px", borderRadius: 999, border: "1.5px solid var(--line2)", background: "var(--card)", color: "var(--ink)", fontSize: 14, fontWeight: 600, fontFamily: "inherit", textDecoration: "none", cursor: "pointer", boxSizing: "border-box" };
+const btn = { display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 7, minWidth: 44, minHeight: 44, padding: "0 14px", borderRadius: 3, border: "1.5px solid var(--line2)", background: "var(--card)", color: "var(--ink)", fontSize: 14, fontWeight: 600, fontFamily: "inherit", textDecoration: "none", cursor: "pointer", boxSizing: "border-box" };
 
 const I = {
   wa: <path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Zm4.6 12.6c-.2.6-1.1 1.1-1.6 1.1-.4 0-.9.2-3-.7-2.5-1-4.1-3.6-4.2-3.8-.1-.2-1-1.3-1-2.5s.6-1.8.9-2c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.3 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 1.9 1.1.9 1.9 1.2 2.2 1.3.3.1.4.1.6-.1l.8-1c.2-.2.4-.2.6-.1l1.8.9c.3.1.4.2.5.3.1.2.1.6-.1 1.2Z" fill="currentColor" />,

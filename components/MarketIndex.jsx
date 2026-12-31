@@ -47,16 +47,16 @@ const CSS = `
 .mi a { color: var(--gold); }
 .mi-wrap { max-width: 1200px; margin: 0 auto; padding-left: 32px; padding-right: 32px; box-sizing: border-box; }
 .mi-top { padding-top: 56px; padding-bottom: 32px; }
-.mi-k { margin: 0 0 14px; font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); }
+.mi-k { margin: 0 0 14px; font-size: 12px; letter-spacing: .09em; text-transform: uppercase; color: var(--gold); }
 .mi-h1 { margin: 0; font-family: var(--hp-serif), Georgia, serif; font-weight: 400; font-size: clamp(46px, 7vw, 92px); line-height: .98; letter-spacing: -.02em; max-width: 960px; }
-.mi-h1 em { color: var(--gold); }
+.mi-h1 em { color: inherit; }
 .mi-lede { margin: 20px 0 0; max-width: 680px; font-size: 18px; line-height: 1.6; color: var(--mute); font-weight: 300; }
 .mi-switch { margin: 18px 0 0; font-size: 14.5px; }
 .mi-switch a { text-decoration: none; }
 .mi-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; padding-bottom: 40px; }
-.mi-card { display: flex; flex-direction: column; gap: 8px; background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 26px; text-decoration: none; transition: border-color .2s, transform .2s; min-width: 0; }
+.mi-card { display: flex; flex-direction: column; gap: 8px; background: var(--card); border: 1px solid var(--line); border-radius: 3px; padding: 26px; text-decoration: none; transition: border-color .2s, transform .2s; min-width: 0; }
 .mi-card:hover { border-color: var(--gold-line); transform: translateY(-2px); }
-.mi-n { font-size: 11.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--mute2); }
+.mi-n { font-size: 11.5px; letter-spacing: .09em; text-transform: uppercase; color: var(--mute2); }
 .mi-t { font-family: var(--hp-serif), Georgia, serif; font-size: 32px; line-height: 1.05; color: var(--ink); }
 .mi-s { font-size: 14.5px; color: var(--mute); }
 .mi-c { margin-top: auto; padding-top: 14px; border-top: 1px solid var(--line); font-size: 13.5px; color: var(--ink2); display: flex; justify-content: space-between; }

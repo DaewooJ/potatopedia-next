@@ -105,8 +105,8 @@ export default function VarietiesFilter({ totalCount, regionCounts = {} }) {
     <div style={{ maxWidth: 1080, margin: "0 auto", padding: "0 48px 24px" }} className="pp-section">
       {/* Top row */}
       <div style={{ display: "flex", alignItems: "center", gap: 12, flexWrap: "wrap", marginBottom: 18 }}>
-        <div style={{ flex: 1, minWidth: 220, display: "flex", alignItems: "center", gap: 10, background: "var(--card)", borderRadius: 10, border: "1.5px solid var(--line)", padding: "0 14px" }}>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#bbb" strokeWidth="2"><circle cx="11" cy="11" r="8" /><line x1="21" y1="21" x2="16.65" y2="16.65" /></svg>
+        <div style={{ flex: 1, minWidth: 220, display: "flex", alignItems: "center", gap: 10, background: "var(--card)", borderRadius: 3, border: "1.5px solid var(--line)", padding: "0 14px" }}>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--mute2)" strokeWidth="2"><circle cx="11" cy="11" r="8" /><line x1="21" y1="21" x2="16.65" y2="16.65" /></svg>
           <input
             value={search}
             onChange={(e) => setSearch(e.target.value)}
@@ -115,14 +115,14 @@ export default function VarietiesFilter({ totalCount, regionCounts = {} }) {
           />
           {search && <button onClick={() => setSearch("")} style={{ border: "none", background: "transparent", fontSize: 16, color: "var(--mute2)", cursor: "pointer" }} aria-label="Clear search">×</button>}
         </div>
-        <select value={sort} onChange={(e) => setSort(e.target.value)} style={{ padding: "10px 14px", borderRadius: 10, border: "1.5px solid var(--line)", background: "var(--card)", fontSize: 13, fontFamily: "inherit", cursor: "pointer", color: "var(--ink2)" }}>
+        <select value={sort} onChange={(e) => setSort(e.target.value)} style={{ padding: "10px 14px", borderRadius: 3, border: "1.5px solid var(--line)", background: "var(--card)", fontSize: 13, fontFamily: "inherit", cursor: "pointer", color: "var(--ink2)" }}>
           {SORT_OPTIONS.map(o => <option key={o.value} value={o.value}>Sort: {o.label}</option>)}
         </select>
         <span style={{ fontSize: 12, color: "var(--mute2)", whiteSpace: "nowrap" }}>
           {matchCount} of {totalCount}
         </span>
         {activeCount > 0 && (
-          <button onClick={clearAll} style={{ fontSize: 12, color: "var(--gold)", background: "transparent", border: "1px solid rgba(154,114,56,0.25)", padding: "6px 12px", borderRadius: 16, cursor: "pointer", fontFamily: "inherit", fontWeight: 600 }}>
+          <button onClick={clearAll} style={{ fontSize: 12, color: "var(--gold)", background: "transparent", border: "1px solid rgba(133,96,26,0.25)", padding: "6px 12px", borderRadius: 3, cursor: "pointer", fontFamily: "inherit", fontWeight: 600 }}>
             Clear {activeCount} filter{activeCount > 1 ? "s" : ""}
           </button>
         )}
@@ -132,10 +132,10 @@ export default function VarietiesFilter({ totalCount, regionCounts = {} }) {
       <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginBottom: 14 }}>
         {REGION_ORDER.map((r) => (
           <button key={r} className="pp-pill" onClick={() => setRegion(r)} style={{
-            padding: "6px 14px", borderRadius: 18, border: "1px solid",
-            borderColor: region === r ? "var(--gold)" : "#e0e0e0",
-            background: region === r ? "var(--gold)" : "white",
-            color: region === r ? "white" : "#666",
+            padding: "6px 14px", borderRadius: 3, border: "1px solid",
+            borderColor: region === r ? "var(--accent-bg)" : "var(--line2)",
+            background: region === r ? "var(--accent-bg)" : "var(--card)",
+            color: region === r ? "white" : "var(--mute)",
             fontSize: 12, fontWeight: 600, cursor: "pointer", fontFamily: "inherit",
           }}>{r}{r !== "All" && regionCounts[r] ? ` (${regionCounts[r]})` : ""}</button>
         ))}
@@ -147,10 +147,10 @@ export default function VarietiesFilter({ totalCount, regionCounts = {} }) {
           const c = USE_COLORS[u];
           return (
             <button key={u} className="pp-pill" onClick={() => setUse(u)} style={{
-              padding: "6px 14px", borderRadius: 18, border: "1px solid",
-              borderColor: use === u ? (c?.fg || "var(--gold)") : "#e0e0e0",
-              background: use === u ? (c?.fg || "var(--gold)") : "white",
-              color: use === u ? "white" : "#666",
+              padding: "6px 14px", borderRadius: 3, border: "1px solid",
+              borderColor: use === u ? (c?.fg || "var(--accent-bg)") : "var(--line2)",
+              background: use === u ? (c?.fg || "var(--accent-bg)") : "var(--card)",
+              color: use === u ? "white" : "var(--mute)",
               fontSize: 12, fontWeight: 600, cursor: "pointer", fontFamily: "inherit",
             }}>{u}</button>
           );
@@ -161,10 +161,10 @@ export default function VarietiesFilter({ totalCount, regionCounts = {} }) {
       <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
         {TIER_ORDER.map((t) => (
           <button key={t} className="pp-pill" onClick={() => setTier(t)} style={{
-            padding: "6px 14px", borderRadius: 18, border: "1px solid",
-            borderColor: tier === t ? "var(--gold)" : "#e0e0e0",
-            background: tier === t ? "var(--gold)" : "white",
-            color: tier === t ? "white" : "#666",
+            padding: "6px 14px", borderRadius: 3, border: "1px solid",
+            borderColor: tier === t ? "var(--accent-bg)" : "var(--line2)",
+            background: tier === t ? "var(--accent-bg)" : "var(--card)",
+            color: tier === t ? "white" : "var(--mute)",
             fontSize: 12, fontWeight: 600, cursor: "pointer", fontFamily: "inherit",
           }}>{t}</button>
         ))}

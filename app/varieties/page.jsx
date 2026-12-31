@@ -89,8 +89,8 @@ export default async function VarietiesPage() {
               ["/knowledge/potato-varieties-guide", "Reference", "Complete varieties guide", "Floury vs waxy, breeding programmes, and how to pick a variety for the job."],
               ["/varieties/compare", "Tool", "Compare side by side", "Put two to four varieties in one table: origin, uses and datasheet traits."],
             ].map(([href, k, t, s]) => (
-              <Link key={href} href={href} style={{ background: "var(--card)", border: "1px solid var(--line)", borderRadius: 14, padding: "18px 20px", textDecoration: "none", color: "inherit", display: "block" }}>
-                <span style={{ display: "block", fontSize: 11, letterSpacing: ".12em", textTransform: "uppercase", color: "var(--gold)", marginBottom: 6 }}>{k}</span>
+              <Link key={href} href={href} style={{ background: "var(--card)", border: "1px solid var(--line)", borderRadius: 3, padding: "18px 20px", textDecoration: "none", color: "inherit", display: "block" }}>
+                <span style={{ display: "block", fontSize: 11, letterSpacing: ".09em", textTransform: "uppercase", color: "var(--gold)", marginBottom: 6 }}>{k}</span>
                 <span style={{ display: "block", fontFamily: "var(--hp-serif), Georgia, serif", fontSize: 22, color: "var(--ink)", marginBottom: 4 }}>{t}</span>
                 <span style={{ display: "block", fontSize: 13, color: "var(--mute)", lineHeight: 1.5 }}>{s}</span>
               </Link>

@@ -112,7 +112,7 @@ export default function Page() {
       ]}
     >
       <OpenSlot label="Sponsored" title="Featured seed house" text="One clearly labelled place on this page for a seed house or breeder. The neutral facts above never change and are never paid for." href="/advertise" />
-      <section id="find-seed" aria-labelledby="find-seed-h" style={{ background: "var(--card)", border: "1px solid var(--line)", borderRadius: 14, padding: "20px 18px", margin: "28px 0", scrollMarginTop: 96 }}>
+      <section id="find-seed" aria-labelledby="find-seed-h" style={{ background: "var(--card)", border: "1px solid var(--line)", borderRadius: 3, padding: "20px 18px", margin: "28px 0", scrollMarginTop: 96 }}>
         <h2 id="find-seed-h" style={{ margin: "0 0 6px", fontSize: 22, fontWeight: 700, color: "var(--ink)" }}>Find certified seed</h2>
         <p style={{ margin: "0 0 16px", fontSize: 15, lineHeight: 1.6, color: "var(--mute)" }}>Tell us what you want to plant, how much and when. We reply with certified sources for your country.</p>
         <LeadForm

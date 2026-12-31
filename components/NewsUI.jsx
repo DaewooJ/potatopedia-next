@@ -8,8 +8,8 @@ export const WRAP = { maxWidth: 860, margin: "0 auto", padding: "0 16px", boxSiz
 export const H1 = { fontSize: "clamp(30px, 6.4vw, 46px)", lineHeight: 1.1, letterSpacing: -0.6, fontWeight: 400, fontFamily: "var(--hp-serif), Georgia, serif", color: "var(--ink)", margin: "0 0 14px" };
 export const H2 = { fontSize: "clamp(22px, 4.6vw, 28px)", lineHeight: 1.2, fontWeight: 400, fontFamily: "var(--hp-serif), Georgia, serif", color: "var(--ink)", margin: "40px 0 12px" };
 export const P = { fontSize: 16.5, lineHeight: 1.7, color: "var(--ink2)", margin: "0 0 14px" };
-export const KICK = { fontSize: 11.5, fontWeight: 600, letterSpacing: ".16em", textTransform: "uppercase", color: "var(--gold)", margin: "0 0 10px" };
-export const CARD = { background: "var(--card)", border: "1px solid var(--line)", borderRadius: 14, padding: "18px 18px" };
+export const KICK = { fontSize: 11.5, fontWeight: 600, letterSpacing: ".09em", textTransform: "uppercase", color: "var(--gold)", margin: "0 0 10px" };
+export const CARD = { background: "var(--card)", border: "1px solid var(--line)", borderRadius: 3, padding: "18px 18px" };
 export const LINK = { color: "var(--gold)", fontWeight: 600, textDecoration: "none" };
 
 export function Crumbs({ items }) {
@@ -50,8 +50,8 @@ export function TitleTag({ slug }) {
   const n = bySlug(slug);
   if (!n) return null;
   return (
-    <Link href={`/newsletters/${n.slug}`} style={{ display: "inline-flex", alignItems: "center", gap: 6, fontSize: 11.5, fontWeight: 600, letterSpacing: ".06em", textTransform: "uppercase", color: "var(--ink2)", textDecoration: "none", border: `1px solid ${n.accent}`, borderRadius: 999, padding: "3px 10px" }}>
-      <span aria-hidden="true" style={{ width: 7, height: 7, borderRadius: 99, background: n.accent }} />
+    <Link href={`/newsletters/${n.slug}`} style={{ display: "inline-flex", alignItems: "center", gap: 6, fontSize: 11.5, fontWeight: 600, letterSpacing: ".06em", textTransform: "uppercase", color: "var(--ink2)", textDecoration: "none", border: `1px solid ${n.accent}`, borderRadius: 3, padding: "3px 10px" }}>
+      <span aria-hidden="true" style={{ width: 7, height: 7, borderRadius: 3, background: n.accent }} />
       {n.short}
     </Link>
   );
@@ -114,8 +114,8 @@ export async function LatestNews({ hub = null, newsletter = null, title, limit =
 // A labelled, unsold sponsor place (house rule: never a class name with ad-/banner/sponsor; always says Sponsored).
 export function OpenSlot({ label = "Sponsored", title, text, href = "/advertise#newsletters" }) {
   return (
-    <aside aria-label={`${label}: ${title}`} style={{ margin: "24px 0", border: "1px dashed var(--dash)", borderRadius: 14, padding: "16px 18px", background: "var(--paper)" }}>
-      <p style={{ margin: "0 0 6px", fontSize: 11, fontWeight: 700, letterSpacing: ".14em", textTransform: "uppercase", color: "var(--mute2)" }}>{label} · available</p>
+    <aside aria-label={`${label}: ${title}`} style={{ margin: "24px 0", border: "1px dashed var(--dash)", borderRadius: 3, padding: "16px 18px", background: "var(--paper)" }}>
+      <p style={{ margin: "0 0 6px", fontSize: 11, fontWeight: 700, letterSpacing: ".09em", textTransform: "uppercase", color: "var(--mute2)" }}>{label} · available</p>
       <p style={{ margin: "0 0 4px", fontSize: 16, fontWeight: 600, color: "var(--ink)" }}>{title}</p>
       <p style={{ margin: "0 0 8px", fontSize: 14, lineHeight: 1.55, color: "var(--mute)" }}>{text}</p>
       <Link href={href} style={{ ...LINK, fontSize: 14 }}>How this place works →</Link>

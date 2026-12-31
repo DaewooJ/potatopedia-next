@@ -8,8 +8,8 @@ import REPORTS from "@/lib/reports-manifest.json";
 // Country report button. Ungated: opens the browser print dialog (save as PDF), as before.
 // Gated (REPORT_GATE_LIVE): opens a form; the report link is emailed to verify the address.
 // ?print=1 (arrives from the mailed link) opens the print dialog once.
-const RED = "#C62828";
-const fld = { width: "100%", boxSizing: "border-box", padding: "11px 12px", fontSize: 15, fontFamily: "inherit", border: "1px solid var(--line2)", borderRadius: 10, background: "var(--card)", color: "var(--ink)" };
+const INK = "var(--accent-bg)";
+const fld = { width: "100%", boxSizing: "border-box", padding: "11px 12px", fontSize: 15, fontFamily: "inherit", border: "1px solid var(--line2)", borderRadius: 3, background: "var(--card)", color: "var(--ink)" };
 const lbl = { display: "block", fontSize: 13, fontWeight: 500, color: "var(--ink2)", marginBottom: 5 };
 
 export default function PdfDownloadButtonClient({ size = "md", placement = "banner", gated = false }) {
@@ -89,9 +89,9 @@ export default function PdfDownloadButtonClient({ size = "md", placement = "bann
   }
 
   const isLarge = size === "lg";
-  const base = { display: "inline-flex", alignItems: "center", gap: 8, border: "none", borderRadius: 10, cursor: busy ? "wait" : "pointer", fontWeight: 600, fontFamily: "inherit", transition: "transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease", whiteSpace: "nowrap" };
-  const banner = { ...base, padding: isLarge ? "12px 22px" : "9px 16px", fontSize: isLarge ? 14 : 13, background: "var(--accent-bg)", color: "#FFFFFF", boxShadow: "0 1px 2px rgba(154,114,56,0.18), 0 4px 12px rgba(154,114,56,0.10)" };
-  const footer = { ...base, padding: "16px 28px", fontSize: 15, background: "var(--card)", color: "var(--gold)", border: "1.5px solid rgba(154,114,56,0.25)" };
+  const base = { display: "inline-flex", alignItems: "center", gap: 8, border: "none", borderRadius: 3, cursor: busy ? "wait" : "pointer", fontWeight: 600, fontFamily: "inherit", transition: "transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease", whiteSpace: "nowrap" };
+  const banner = { ...base, padding: isLarge ? "12px 22px" : "9px 16px", fontSize: isLarge ? 14 : 13, background: "var(--accent-bg)", color: "#FFFFFF", boxShadow: "0 1px 2px rgba(133,96,26,0.18), 0 4px 12px rgba(133,96,26,0.10)" };
+  const footer = { ...base, padding: "16px 28px", fontSize: 15, background: "var(--card)", color: "var(--gold)", border: "1.5px solid rgba(133,96,26,0.25)" };
 
   return (
     <>
@@ -113,7 +113,7 @@ export default function PdfDownloadButtonClient({ size = "md", placement = "bann
 
       {gated && open && (
         <div className="pp-no-print" onClick={(e) => e.target === e.currentTarget && setOpen(false)} style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,.5)", zIndex: 1000, display: "grid", placeItems: "center", padding: 16, overflowY: "auto" }}>
-          <div ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby={`${uid}-t`} style={{ background: "var(--card, #fff)", color: "var(--ink)", borderRadius: 14, padding: 22, width: "100%", maxWidth: 460, maxHeight: "92vh", overflowY: "auto", textAlign: "left", whiteSpace: "normal" }}>
+          <div ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby={`${uid}-t`} style={{ background: "var(--card, #fff)", color: "var(--ink)", borderRadius: 3, padding: 22, width: "100%", maxWidth: 460, maxHeight: "92vh", overflowY: "auto", textAlign: "left", whiteSpace: "normal" }}>
             <div style={{ display: "flex", justifyContent: "space-between", gap: 12, alignItems: "flex-start" }}>
               <h2 id={`${uid}-t`} style={{ margin: 0, fontSize: 21, fontWeight: 700 }}>{report ? `Get the ${report.name} report (PDF, ${report.pages} pages)` : "Get the country report (PDF)"}</h2>
               <button type="button" onClick={() => setOpen(false)} aria-label="Close" style={{ background: "none", border: "none", fontSize: 24, lineHeight: 1, cursor: "pointer", color: "var(--mute)" }}>×</button>
@@ -147,10 +147,10 @@ export default function PdfDownloadButtonClient({ size = "md", placement = "bann
                 </label>
                 <label style={{ display: "flex", gap: 10, alignItems: "flex-start", fontSize: 13.5, lineHeight: 1.4 }}>
                   <input type="checkbox" name="privacy_ok" required style={{ marginTop: 3, width: 18, height: 18, flex: "none" }} />
-                  <span>I agree to the <a href="/privacy" target="_blank" rel="noopener" style={{ color: RED }}>privacy policy</a> *</span>
+                  <span>I agree to the <a href="/privacy" target="_blank" rel="noopener" style={{ color: INK }}>privacy policy</a> *</span>
                 </label>
-                {error && <p role="alert" style={{ margin: 0, fontSize: 14, color: RED }}>{error}</p>}
-                <button type="submit" disabled={state === "sending"} style={{ padding: "13px 22px", fontSize: 15, fontWeight: 600, fontFamily: "inherit", background: RED, color: "#fff", border: "none", borderRadius: 10, cursor: state === "sending" ? "wait" : "pointer", opacity: state === "sending" ? 0.7 : 1 }}>
+                {error && <p role="alert" style={{ margin: 0, fontSize: 14, color: "var(--red)" }}>{error}</p>}
+                <button type="submit" disabled={state === "sending"} style={{ padding: "13px 22px", fontSize: 15, fontWeight: 600, fontFamily: "inherit", background: INK, color: "#fff", border: "none", borderRadius: 3, cursor: state === "sending" ? "wait" : "pointer", opacity: state === "sending" ? 0.7 : 1 }}>
                   {state === "sending" ? "Sending…" : "Email me the report link"}
                 </button>
                 <p style={{ margin: 0, fontSize: 12.5, color: "var(--mute)" }}>We email the link to verify your address. We never sell your details.</p>

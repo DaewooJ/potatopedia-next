@@ -14,10 +14,10 @@ export default function NotFound() {
         We couldn&apos;t find that page. It may have moved, or the link might be broken. Try one of the paths below to keep exploring.
       </p>
       <div style={{ display: "flex", flexWrap: "wrap", gap: 12, justifyContent: "center" }}>
-        <Link href="/" style={{ padding: "12px 24px", borderRadius: 12, background: "var(--accent-bg)", color: "white", fontSize: 14, fontWeight: 600, textDecoration: "none" }}>Home</Link>
-        <Link href="/knowledge" style={{ padding: "12px 24px", borderRadius: 12, background: "var(--card)", color: "var(--gold)", border: "1px solid rgba(154,114,56,0.2)", fontSize: 14, fontWeight: 600, textDecoration: "none" }}>Knowledge Hub</Link>
-        <Link href="/answers" style={{ padding: "12px 24px", borderRadius: 12, background: "var(--card)", color: "var(--gold)", border: "1px solid rgba(154,114,56,0.2)", fontSize: 14, fontWeight: 600, textDecoration: "none" }}>Answers</Link>
-        <Link href="/countries" style={{ padding: "12px 24px", borderRadius: 12, background: "var(--card)", color: "var(--gold)", border: "1px solid rgba(154,114,56,0.2)", fontSize: 14, fontWeight: 600, textDecoration: "none" }}>Countries</Link>
+        <Link href="/" style={{ padding: "12px 24px", borderRadius: 3, background: "var(--accent-bg)", color: "white", fontSize: 14, fontWeight: 600, textDecoration: "none" }}>Home</Link>
+        <Link href="/knowledge" style={{ padding: "12px 24px", borderRadius: 3, background: "var(--card)", color: "var(--gold)", border: "1px solid rgba(133,96,26,0.2)", fontSize: 14, fontWeight: 600, textDecoration: "none" }}>Knowledge Hub</Link>
+        <Link href="/answers" style={{ padding: "12px 24px", borderRadius: 3, background: "var(--card)", color: "var(--gold)", border: "1px solid rgba(133,96,26,0.2)", fontSize: 14, fontWeight: 600, textDecoration: "none" }}>Answers</Link>
+        <Link href="/countries" style={{ padding: "12px 24px", borderRadius: 3, background: "var(--card)", color: "var(--gold)", border: "1px solid rgba(133,96,26,0.2)", fontSize: 14, fontWeight: 600, textDecoration: "none" }}>Countries</Link>
       </div>
     </div>
   );

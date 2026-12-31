@@ -71,7 +71,7 @@ export function refMetadata({ title, description, path }) {
 function Table({ t }) {
   return (
     <div style={{ margin: "0 0 16px" }}>
-      <div style={{ overflowX: "auto", border: "1px solid var(--line)", borderRadius: 10, background: "var(--card)" }}>
+      <div style={{ overflowX: "auto", border: "1px solid var(--line)", borderRadius: 3, background: "var(--card)" }}>
         <table style={{ borderCollapse: "collapse", width: "100%", minWidth: 420 }}>
           <thead><tr>{t.headers.map((h) => <th key={h} style={th}>{h}</th>)}</tr></thead>
           <tbody>{t.rows.map((r, i) => <tr key={i}>{r.map((c, k) => <td key={k} style={{ ...td, fontWeight: k === 0 ? 600 : 400, color: k === 0 ? "var(--ink)" : "var(--ink2)" }}>{c}</td>)}</tr>)}</tbody>
@@ -90,7 +90,7 @@ export function Section({ s }) {
       {s.list && <ul style={{ margin: "0 0 14px", paddingLeft: 22 }}>{s.list.map((x, i) => <li key={i} style={lis}>{x}</li>)}</ul>}
       {s.table && <Table t={s.table} />}
       {s.callout && (
-        <div style={{ background: "var(--paper)", border: "1px solid var(--line)", borderLeft: "4px solid var(--gold)", borderRadius: 10, padding: "14px 16px", margin: "0 0 16px" }}>
+        <div style={{ background: "var(--paper)", border: "1px solid var(--line)", borderLeft: "4px solid var(--gold)", borderRadius: 3, padding: "14px 16px", margin: "0 0 16px" }}>
           <p style={{ ...ps, margin: 0, fontSize: 14.5 }}>{s.callout}</p>
         </div>
       )}
@@ -106,7 +106,7 @@ export function Related({ items, title = "Related on Potatopedia" }) {
       <h2 style={h2s}>{title}</h2>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(230px, 1fr))", gap: 12 }}>
         {items.map((r) => (
-          <Link key={r.href} href={r.href} style={{ display: "block", textDecoration: "none", background: "var(--card)", border: "1px solid var(--line)", borderRadius: 10, padding: "14px 16px" }}>
+          <Link key={r.href} href={r.href} style={{ display: "block", textDecoration: "none", background: "var(--card)", border: "1px solid var(--line)", borderRadius: 3, padding: "14px 16px" }}>
             <div style={{ fontSize: 14.5, fontWeight: 700, color: "var(--ink)", marginBottom: 4 }}>{r.title}</div>
             {r.desc && <div style={{ fontSize: 12.5, color: "var(--mute)", lineHeight: 1.5 }}>{r.desc}</div>}
           </Link>
@@ -155,7 +155,7 @@ export default function RefPage({ path, kicker, h1, lede, updatedLabel, updatedI
       </header>
       <div style={wrap}>
         {notice && (
-          <div role="note" style={{ background: "var(--card)", border: "1px solid var(--line)", borderLeft: "4px solid var(--gold)", borderRadius: 10, padding: "12px 16px", margin: "22px 0 0" }}>
+          <div role="note" style={{ background: "var(--card)", border: "1px solid var(--line)", borderLeft: "4px solid var(--gold)", borderRadius: 3, padding: "12px 16px", margin: "22px 0 0" }}>
             <p style={{ ...ps, margin: 0, fontSize: 14 }}>{notice}</p>
           </div>
         )}
@@ -174,7 +174,7 @@ export function Cards({ items, title }) {
       {title && <h2 style={h2s}>{title}</h2>}
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(240px, 1fr))", gap: 12, margin: "0 0 8px" }}>
         {items.map((c) => (
-          <Link key={c.href} href={c.href} style={{ display: "block", textDecoration: "none", background: "var(--card)", border: "1px solid var(--line)", borderRadius: 12, padding: "16px 18px" }}>
+          <Link key={c.href} href={c.href} style={{ display: "block", textDecoration: "none", background: "var(--card)", border: "1px solid var(--line)", borderRadius: 3, padding: "16px 18px" }}>
             <div style={{ fontSize: 16, fontWeight: 700, color: "var(--ink)", marginBottom: 4 }}>{c.title}</div>
             {c.sub && <div style={{ fontSize: 12, fontStyle: "italic", color: "var(--mute2)", marginBottom: 6 }}>{c.sub}</div>}
             <div style={{ fontSize: 13, color: "var(--mute)", lineHeight: 1.55 }}>{c.desc}</div>

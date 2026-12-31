@@ -17,9 +17,9 @@ const sIntro = { fontSize: 16, color: "var(--ink)", lineHeight: 1.75, margin: "0
 const sTh = { padding: "10px 12px", textAlign: "left", background: "var(--accent-bg)", color: "#fff", fontSize: 13, fontWeight: 700 };
 const sTd = { padding: "9px 12px", fontSize: 14, borderBottom: "1px solid var(--line)" };
 const sSource = { fontSize: 12, color: "var(--mute2)", marginTop: 8, marginBottom: 0, fontStyle: "italic" };
-const cardWrap = { background: "var(--card)", border: "1px solid var(--line)", borderRadius: 14, padding: "26px 28px 22px", marginBottom: 18 };
+const cardWrap = { background: "var(--card)", border: "1px solid var(--line)", borderRadius: 3, padding: "26px 28px 22px", marginBottom: 18 };
 const linkRed = { color: "var(--gold)", textDecoration: "none", fontWeight: 600 };
-const qfBox = { background: "var(--paper)", border: "1px solid var(--line)", borderRadius: 10, padding: "14px 18px", marginBottom: 16 };
+const qfBox = { background: "var(--paper)", border: "1px solid var(--line)", borderRadius: 3, padding: "14px 18px", marginBottom: 16 };
 const qfTitle = { fontSize: 10, fontWeight: 700, color: "var(--gold)", textTransform: "uppercase", letterSpacing: 1.5, marginBottom: 8 };
 
 function QuickFacts({ items }) {
@@ -36,9 +36,9 @@ function QuickFacts({ items }) {
 function StatCallout({ number, unit, context, source }) {
   return (
     <>
-      <style>{`.pp-cp-cb{display:flex;gap:18px;align-items:flex-start;margin:22px 0}.pp-cp-cbm{display:none}@media(max-width:640px){.pp-cp-cb{display:none!important}.pp-cp-cbm{display:block!important;margin:22px 0;border-left: 4px solid var(--gold);border-radius:0 10px 10px 0;background: var(--paper);padding:16px 18px}}`}</style>
+      <style>{`.pp-cp-cb{display:flex;gap:18px;align-items:flex-start;margin:22px 0}.pp-cp-cbm{display:none}@media(max-width:640px){.pp-cp-cb{display:none!important}.pp-cp-cbm{display:block!important;margin:22px 0;border-left: 4px solid var(--gold);border-radius:0 3px 3px 0;background: var(--paper);padding:16px 18px}}`}</style>
       <div className="pp-cp-cb">
-        <div style={{ background: "var(--accent-bg)", borderRadius: 12, padding: "18px 22px", minWidth: 110, textAlign: "center", flexShrink: 0 }}>
+        <div style={{ background: "var(--accent-bg)", borderRadius: 3, padding: "18px 22px", minWidth: 110, textAlign: "center", flexShrink: 0 }}>
           <div style={{ fontSize: 24, fontWeight: 800, color: "#fff", lineHeight: 1 }}>{number}</div>
           {unit && <div style={{ fontSize: 11, color: "rgba(255,255,255,0.7)", marginTop: 4, textTransform: "uppercase" }}>{unit}</div>}
         </div>
@@ -62,7 +62,7 @@ export function TrajectoryTable({ slug, footnote }) {
   const series = PRODUCTION_TIMESERIES[slug];
   if (!series) return null;
   const trend = trendLabel(slug);
-  const trendColor = trend?.dir === "rising" ? "var(--gold)" : trend?.dir === "declining" ? "var(--gold)" : "#888";
+  const trendColor = trend?.dir === "rising" ? "var(--gold)" : trend?.dir === "declining" ? "var(--gold)" : "var(--mute2)";
   const fmt = (v) => v == null ? "—" : v.toFixed(2);
   const yoy = (year) => {
     const cur = series[year], prev = series[year - 1];
@@ -70,9 +70,9 @@ export function TrajectoryTable({ slug, footnote }) {
     return ((cur - prev) / prev) * 100;
   };
   const yoyFmt = (p) => p == null ? "—" : `${p >= 0 ? "+" : ""}${p.toFixed(1)}%`;
-  const yoyColor = (p) => p == null ? "#aaa" : p >= 0 ? "var(--gold)" : "var(--gold)";
+  const yoyColor = (p) => p == null ? "var(--mute2)" : p >= 0 ? "var(--gold)" : "var(--gold)";
   return (
-    <div style={{ background: "var(--paper)", border: "1px solid var(--line)", borderRadius: 10, padding: "14px 18px 10px", marginBottom: 16 }}>
+    <div style={{ background: "var(--paper)", border: "1px solid var(--line)", borderRadius: 3, padding: "14px 18px 10px", marginBottom: 16 }}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", marginBottom: 10, flexWrap: "wrap", gap: 8 }}>
         <div style={qfTitle}>FAOSTAT 2018–2024 trajectory</div>
         {trend && <div style={{ fontSize: 11, fontWeight: 700, color: trendColor }}>{trend.sym} 7-yr {trend.pct >= 0 ? "+" : ""}{trend.pct.toFixed(0)}% ({trend.dir})</div>}
@@ -82,14 +82,14 @@ export function TrajectoryTable({ slug, footnote }) {
           <thead><tr>
             <th style={{ padding: "6px 8px", textAlign: "left", fontSize: 11, color: "var(--mute2)", fontWeight: 700, borderBottom: "1px solid var(--line)" }}>Year</th>
             {FAOSTAT_YEARS.map((y) => (
-              <th key={y} style={{ padding: "6px 8px", textAlign: "right", fontSize: 11, color: y === 2024 ? "var(--gold)" : "#888", fontWeight: 700, borderBottom: "1px solid var(--line)" }}>{y}</th>
+              <th key={y} style={{ padding: "6px 8px", textAlign: "right", fontSize: 11, color: y === 2024 ? "var(--gold)" : "var(--mute2)", fontWeight: 700, borderBottom: "1px solid var(--line)" }}>{y}</th>
             ))}
           </tr></thead>
           <tbody>
             <tr>
               <td style={{ padding: "6px 8px", fontSize: 11, color: "var(--ink2)", fontWeight: 600 }}>Mt</td>
               {FAOSTAT_YEARS.map((y) => (
-                <td key={y} style={{ padding: "6px 8px", textAlign: "right", fontVariantNumeric: "tabular-nums", fontWeight: y === 2024 ? 700 : 500, color: y === 2024 ? "var(--gold)" : "#222" }}>{fmt(series[y])}</td>
+                <td key={y} style={{ padding: "6px 8px", textAlign: "right", fontVariantNumeric: "tabular-nums", fontWeight: y === 2024 ? 700 : 500, color: y === 2024 ? "var(--gold)" : "var(--ink)" }}>{fmt(series[y])}</td>
               ))}
             </tr>
             <tr>
@@ -122,9 +122,9 @@ function Card({ id, dataCard, h2, lead, quickFacts, trajectorySlug, trajectoryFo
             <thead><tr>{table.headers.map((h) => <th key={h} style={sTh}>{h}</th>)}</tr></thead>
             <tbody>
               {table.rows.map((r, i) => (
-                <tr key={i} style={{ background: i < 3 ? "rgba(154,114,56,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
+                <tr key={i} style={{ background: i < 3 ? "rgba(133,96,26,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
                   {r.map((cell, j) => (
-                    <td key={j} style={{ ...sTd, fontWeight: j === 0 ? (i < 3 ? 700 : 600) : 400, color: j > 1 ? "#666" : "#333" }} dangerouslySetInnerHTML={{ __html: cell }} />
+                    <td key={j} style={{ ...sTd, fontWeight: j === 0 ? (i < 3 ? 700 : 600) : 400, color: j > 1 ? "#666" : "var(--ink)" }} dangerouslySetInnerHTML={{ __html: cell }} />
                   ))}
                 </tr>
               ))}
@@ -184,7 +184,7 @@ function FurtherReading({ regionalCountries, indiaContext = false }) {
     });
   }
   return (
-    <section style={{ marginTop: 40, padding: "22px 24px", background: "var(--paper)", border: "1px solid var(--line)", borderRadius: 14 }}>
+    <section style={{ marginTop: 40, padding: "22px 24px", background: "var(--paper)", border: "1px solid var(--line)", borderRadius: 3 }}>
       <h2 style={{ fontSize: 20, fontWeight: 700, color: "var(--ink)", margin: "0 0 6px" }}>Further reading</h2>
       <p style={{ fontSize: 13, color: "var(--mute)", lineHeight: 1.6, marginBottom: 16 }}>Deeper Potatopedia references on seed systems, processing, varieties, and global potato production.</p>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px,1fr))", gap: 16 }}>
@@ -254,7 +254,7 @@ export default function CountryProfilePremium({ data }) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqItems.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) }) }} />
 
       {/* Hero */}
-      <style>{`.pp-cp-hero{padding:56px 24px 40px;background: var(--paper);position:relative;overflow:hidden;border-bottom: 1px solid var(--line);background-image:repeating-linear-gradient(0deg,rgba(154,114,56,0.04) 0,rgba(154,114,56,0.04) 1px,transparent 1px,transparent 60px),repeating-linear-gradient(90deg,rgba(154,114,56,0.04) 0,rgba(154,114,56,0.04) 1px,transparent 1px,transparent 60px)}@media(max-width:768px){.pp-cp-hero{padding:40px 20px 32px}}`}</style>
+      <style>{`.pp-cp-hero{padding:56px 24px 40px;background: var(--paper);position:relative;overflow:hidden;border-bottom: 1px solid var(--line);background-image:repeating-linear-gradient(0deg,rgba(133,96,26,0.04) 0,rgba(133,96,26,0.04) 1px,transparent 1px,transparent 60px),repeating-linear-gradient(90deg,rgba(133,96,26,0.04) 0,rgba(133,96,26,0.04) 1px,transparent 1px,transparent 60px)}@media(max-width:768px){.pp-cp-hero{padding:40px 20px 32px}}`}</style>
       <section className="pp-cp-hero">
         <div style={{ position: "absolute", top: 16, right: 24, width: 200, height: 2, background: "var(--accent-bg)", borderRadius: 1, zIndex: 0 }} />
         <div style={{ position: "relative", zIndex: 1, maxWidth: 1080, margin: "0 auto" }}>
@@ -266,7 +266,7 @@ export default function CountryProfilePremium({ data }) {
             <span style={{ color: "var(--gold)", fontWeight: 700 }}>{name} {flag}</span>
           </div>
           <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap", marginBottom: 14 }}>
-            <span style={{ display: "inline-block", fontSize: 10, fontWeight: 700, color: "var(--gold)", textTransform: "uppercase", letterSpacing: 1.5, background: "rgba(154,114,56,0.06)", padding: "4px 12px", borderRadius: 10 }}>{tagLabel}</span>
+            <span style={{ display: "inline-block", fontSize: 10, fontWeight: 700, color: "var(--gold)", textTransform: "uppercase", letterSpacing: 1.5, background: "rgba(133,96,26,0.06)", padding: "4px 12px", borderRadius: 3 }}>{tagLabel}</span>
             <span style={{ fontSize: 12, color: "var(--mute2)" }}>·</span>
             <span style={{ fontSize: 12, color: "var(--mute2)" }}>Updated {UPDATED_SHORT}</span>
             <span style={{ fontSize: 12, color: "var(--mute2)" }}>·</span>
@@ -284,12 +284,12 @@ export default function CountryProfilePremium({ data }) {
           <QuickFacts items={quickFacts} />
 
           {/* Definitive Answer */}
-          <div data-summary="true" style={{ background: "rgba(154,114,56,0.03)", border: "1px solid rgba(154,114,56,0.12)", borderLeft: "4px solid var(--gold)", borderRadius: "0 12px 12px 0", padding: "22px 28px", marginBottom: 22, fontSize: 16, color: "var(--ink2)", lineHeight: 1.75 }}>
+          <div data-summary="true" style={{ background: "rgba(133,96,26,0.03)", border: "1px solid rgba(133,96,26,0.12)", borderLeft: "4px solid var(--gold)", borderRadius: "0 3px 3px 0", padding: "22px 28px", marginBottom: 22, fontSize: 16, color: "var(--ink2)", lineHeight: 1.75 }}>
             <p style={{ margin: 0 }} dangerouslySetInnerHTML={{ __html: definitiveAnswer }} />
           </div>
 
           {/* Key Stat Strip */}
-          <style>{`.pp-cp-stats{display:grid;grid-template-columns:repeat(${keyStats.length},1fr);gap:0;background: var(--panel);border-radius:12px;padding:26px 22px;margin-bottom:24px}@media(max-width:768px){.pp-cp-stats{grid-template-columns:repeat(2,1fr)!important;gap:18px!important;padding:22px 18px!important}}@media(max-width:400px){.pp-cp-stats{grid-template-columns:1fr!important}}`}</style>
+          <style>{`.pp-cp-stats{display:grid;grid-template-columns:repeat(${keyStats.length},1fr);gap:0;background: var(--panel);border-radius:3px;padding:26px 22px;margin-bottom:24px}@media(max-width:768px){.pp-cp-stats{grid-template-columns:repeat(2,1fr)!important;gap:18px!important;padding:22px 18px!important}}@media(max-width:400px){.pp-cp-stats{grid-template-columns:1fr!important}}`}</style>
           <div className="pp-cp-stats">
             {keyStats.map((s, i, arr) => (
               <div key={i} style={{ textAlign: "center", borderRight: i < arr.length - 1 ? "1px solid rgba(255,255,255,0.1)" : "none", padding: "0 10px" }}>
@@ -300,7 +300,7 @@ export default function CountryProfilePremium({ data }) {
           </div>
 
           {/* TOC */}
-          <details style={{ background: "var(--paper)", border: "1px solid var(--line)", borderRadius: 10, padding: "12px 18px", marginBottom: 28 }}>
+          <details style={{ background: "var(--paper)", border: "1px solid var(--line)", borderRadius: 3, padding: "12px 18px", marginBottom: 28 }}>
             <summary style={{ cursor: "pointer", listStyle: "none", display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: 13, fontWeight: 600, color: "var(--mute)" }}>
               <span>In this article ({tocItems.length} sections)</span><span style={{ fontSize: 10, color: "var(--mute3)" }}>▾</span>
             </summary>
@@ -313,7 +313,7 @@ export default function CountryProfilePremium({ data }) {
           {cards.map((c, i) => <Card key={c.id || i} {...c} trajectorySlug={i === 0 ? slug : undefined} trajectoryFootnote={i === 0 ? data.trajectoryFootnote : undefined} />)}
 
           {/* Sources */}
-          <div style={{ padding: "16px 20px", background: "var(--paper)", borderRadius: 10, marginTop: 28, marginBottom: 8 }}>
+          <div style={{ padding: "16px 20px", background: "var(--paper)", borderRadius: 3, marginTop: 28, marginBottom: 8 }}>
             <div style={qfTitle}>Sources</div>
             {sourceList.map((s, i) => <div key={i} style={{ fontSize: 12, color: "var(--mute)", lineHeight: 1.6 }}>{s}</div>)}
           </div>
@@ -323,7 +323,7 @@ export default function CountryProfilePremium({ data }) {
             <h2 style={{ fontSize: 22, fontWeight: 700, color: "var(--ink)", marginBottom: 14 }}>Frequently Asked Questions</h2>
             <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
               {faqItems.map((item, i) => (
-                <details key={i} style={{ padding: "16px 20px", borderRadius: 12, border: "1px solid var(--line)", background: "var(--paper)" }}>
+                <details key={i} style={{ padding: "16px 20px", borderRadius: 3, border: "1px solid var(--line)", background: "var(--paper)" }}>
                   <summary style={{ cursor: "pointer", listStyle: "none", display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12 }}>
                     <span style={{ fontSize: 14, fontWeight: 600, color: "var(--ink)", lineHeight: 1.4 }}>{item.q}</span>
                     <span style={{ fontSize: 16, color: "var(--gold)", flexShrink: 0 }}>+</span>
@@ -342,7 +342,7 @@ export default function CountryProfilePremium({ data }) {
                 const co = COUNTRIES.find((x) => x.slug === rc.slug);
                 if (!co) return null;
                 return (
-                  <Link key={co.slug} href={`/country/${co.slug}`} style={{ background: "var(--paper)", border: "1px solid var(--line)", borderRadius: 12, padding: "16px 18px", textDecoration: "none", color: "inherit", display: "block" }}>
+                  <Link key={co.slug} href={`/country/${co.slug}`} style={{ background: "var(--paper)", border: "1px solid var(--line)", borderRadius: 3, padding: "16px 18px", textDecoration: "none", color: "inherit", display: "block" }}>
                     <div style={{ fontSize: 22, marginBottom: 6 }}>{co.flag}</div>
                     <div style={{ fontSize: 15, fontWeight: 700, color: "var(--ink)", marginBottom: 4 }}>{co.name}</div>
                     <div style={{ fontSize: 12, color: "var(--mute)" }}>{co.prod} tonnes · {rc.note || co.region}</div>
@@ -357,8 +357,8 @@ export default function CountryProfilePremium({ data }) {
             <h2 style={{ fontSize: 20, fontWeight: 700, color: "var(--ink)", marginBottom: 14 }}>Continue Reading</h2>
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
               {continueReading.map((a, i) => (
-                <Link key={i} href={a.href} style={{ background: "var(--paper)", border: "1px solid var(--line)", borderRadius: 12, padding: "16px 18px", textDecoration: "none", color: "inherit", display: "block" }}>
-                  <span style={{ display: "inline-block", fontSize: 10, fontWeight: 700, color: "var(--gold)", textTransform: "uppercase", letterSpacing: 1.2, background: "rgba(154,114,56,0.06)", padding: "2px 8px", borderRadius: 6, marginBottom: 8 }}>{a.tag}</span>
+                <Link key={i} href={a.href} style={{ background: "var(--paper)", border: "1px solid var(--line)", borderRadius: 3, padding: "16px 18px", textDecoration: "none", color: "inherit", display: "block" }}>
+                  <span style={{ display: "inline-block", fontSize: 10, fontWeight: 700, color: "var(--gold)", textTransform: "uppercase", letterSpacing: 1.2, background: "rgba(133,96,26,0.06)", padding: "2px 8px", borderRadius: 3, marginBottom: 8 }}>{a.tag}</span>
                   <div style={{ fontSize: 14, fontWeight: 600, color: "var(--ink)", lineHeight: 1.4, marginBottom: 4 }}>{a.title}</div>
                   <div style={{ fontSize: 12, color: "var(--mute2)", lineHeight: 1.4 }}>{a.desc}</div>
                 </Link>
@@ -373,10 +373,10 @@ export default function CountryProfilePremium({ data }) {
           }).filter(Boolean)} indiaContext={indiaContext} />
 
           {/* Bottom CTA */}
-          <div style={{ marginTop: 44, padding: "28px 28px", borderRadius: 16, background: "linear-gradient(135deg, rgba(154,114,56,0.06), rgba(154,114,56,0.02))", border: "1px solid rgba(154,114,56,0.12)", textAlign: "center" }}>
+          <div style={{ marginTop: 44, padding: "28px 28px", borderRadius: 3, background: "linear-gradient(135deg, rgba(133,96,26,0.06), rgba(133,96,26,0.02))", border: "1px solid rgba(133,96,26,0.12)", textAlign: "center" }}>
             <div style={{ fontSize: 18, fontWeight: 700, color: "var(--ink)", marginBottom: 8 }}>Have a question about {name} potato production?</div>
             <div style={{ fontSize: 14, color: "var(--mute)", marginBottom: 16 }}>Ask Potatopedia AI for instant, data-backed answers drawn from FAOSTAT, government statistical agencies, peer-reviewed research, and other authoritative sources.</div>
-            <Link href="/ask" style={{ display: "inline-block", padding: "12px 28px", borderRadius: 12, background: "var(--accent-bg)", color: "#fff", fontSize: 14, fontWeight: 700, textDecoration: "none" }}>Ask Potatopedia AI →</Link>
+            <Link href="/ask" style={{ display: "inline-block", padding: "12px 28px", borderRadius: 3, background: "var(--accent-bg)", color: "#fff", fontSize: 14, fontWeight: 700, textDecoration: "none" }}>Ask Potatopedia AI →</Link>
           </div>
 
         </div>

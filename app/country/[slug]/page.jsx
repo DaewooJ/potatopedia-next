@@ -73,7 +73,7 @@ function CountryVarieties({ countrySlug, countryName }) {
         </div>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(220px, 1fr))", gap: 12 }}>
           {top.map(v => (
-            <Link key={v.slug} href={"/varieties/" + v.slug} style={{ display: "block", textDecoration: "none", color: "inherit", background: "var(--card)", border: "1px solid var(--line)", borderRadius: 10, padding: "14px 16px" }}>
+            <Link key={v.slug} href={"/varieties/" + v.slug} style={{ display: "block", textDecoration: "none", color: "inherit", background: "var(--card)", border: "1px solid var(--line)", borderRadius: 3, padding: "14px 16px" }}>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 6, marginBottom: 4 }}>
                 <div style={{ fontSize: 14, fontWeight: 700, color: "var(--ink)" }}>{v.name}</div>
                 {v.year && <div style={{ fontSize: 11, color: "var(--mute2)" }}>{v.year}</div>}
@@ -330,7 +330,7 @@ function StandardCountryPage({ c, slug }) {
                   key={x.slug}
                   href={"/country/" + x.slug}
                   className="pp-country-card"
-                  style={{ background: "var(--card)", borderRadius: 16, padding: "22px 16px", textAlign: "center", border: "1px solid var(--line)", textDecoration: "none", color: "inherit" }}
+                  style={{ background: "var(--card)", borderRadius: 3, padding: "22px 16px", textAlign: "center", border: "1px solid var(--line)", textDecoration: "none", color: "inherit" }}
                 >
                   <div style={{ fontSize: 32, marginBottom: 6 }}>{x.flag}</div>
                   <div style={{ fontSize: 14, fontWeight: 600, color: "var(--ink)", marginBottom: 4 }}>{x.name}</div>
@@ -554,10 +554,10 @@ function IndiaProfilePage({ c }) {
         @media (max-width: 480px) {
           .pp-vital-stats-grid { grid-template-columns: 1fr 1fr !important; gap: 8px !important; }
         }
-        .pp-share-bar-track { position: relative; height: 6px; background: rgba(154,114,56,0.08); border-radius: 3px; min-width: 80px; margin-top: 4px; }
+        .pp-share-bar-track { position: relative; height: 6px; background: rgba(133,96,26,0.08); border-radius: 3px; min-width: 80px; margin-top: 4px; }
         .pp-share-bar-fill { position: absolute; top: 0; left: 0; height: 100%; background: var(--accent-bg); border-radius: 3px; }
         .pp-quickfact-card { transition: transform 0.15s ease, box-shadow 0.15s ease; }
-        .pp-quickfact-card:hover { transform: translateY(-2px); box-shadow: 0 4px 16px rgba(154,114,56,0.08); }
+        .pp-quickfact-card:hover { transform: translateY(-2px); box-shadow: 0 4px 16px rgba(133,96,26,0.08); }
       `}</style>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
@@ -612,7 +612,7 @@ function IndiaProfilePage({ c }) {
       <style>{`
         .pp-state-gateway-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
         .pp-state-gateway-card { transition: transform 0.18s ease, box-shadow 0.18s ease; }
-        .pp-state-gateway-card:hover { transform: translateY(-4px); box-shadow: 0 4px 16px rgba(0,0,0,0.06), 0 12px 32px rgba(154,114,56,0.08); }
+        .pp-state-gateway-card:hover { transform: translateY(-4px); box-shadow: 0 4px 16px rgba(0,0,0,0.06), 0 12px 32px rgba(133,96,26,0.08); }
         .pp-state-gateway-cta { transition: background 0.18s ease, color 0.18s ease; }
         .pp-state-gateway-card:hover .pp-state-gateway-cta { background: var(--accent-bg); color: #fff !important; }
         @media (max-width: 1024px) { .pp-state-gateway-grid { grid-template-columns: repeat(3, 1fr); } }
@@ -649,21 +649,21 @@ function IndiaProfilePage({ c }) {
               { slug: "manipur", name: "Manipur", rank: "#20", prod: "14.63K tonnes", share: "0.03% of India", teaser: "Small producer. Series shows an apparent 22× area jump 2019-20 → 2021-22 — flagged honestly as reporting-baseline revision, not real agronomic growth.", variety: "Kufri (ICAR-RCNEH rec.)" },
               { slug: "arunachal-pradesh", name: "Arunachal Pradesh", rank: "#22", prod: "6.07K tonnes", share: "0.01% of India", teaser: "India's smallest measurable producer. 4 years of identical figures then a 22× step change in 2023-24 — almost certainly survey methodology revision.", variety: "Kufri (ICAR-RCNEH rec.)" },
             ];
-            const cardStyle = { background: "var(--card)", border: "1px solid var(--line)", borderTop: "4px solid var(--gold)", borderRadius: 12, padding: "18px 18px 16px", textDecoration: "none", color: "inherit", display: "flex", flexDirection: "column", minHeight: 220 };
+            const cardStyle = { background: "var(--card)", border: "1px solid var(--line)", borderTop: "4px solid var(--gold)", borderRadius: 3, padding: "18px 18px 16px", textDecoration: "none", color: "inherit", display: "flex", flexDirection: "column", minHeight: 220 };
             const renderCard = (s, mobileClass) => (
               <a key={s.slug} href={`/country/india/${s.slug}`} className={`pp-state-gateway-card ${mobileClass || ""}`} style={cardStyle}>
                 <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", marginBottom: 10 }}>
-                  <span style={{ display: "inline-block", fontSize: 12, fontWeight: 700, color: "var(--gold)", background: "var(--card)", border: "1px solid rgba(154,114,56,0.25)", padding: "3px 10px", borderRadius: 14, lineHeight: 1 }}>{s.rank}</span>
+                  <span style={{ display: "inline-block", fontSize: 12, fontWeight: 700, color: "var(--gold)", background: "var(--card)", border: "1px solid rgba(133,96,26,0.25)", padding: "3px 10px", borderRadius: 3, lineHeight: 1 }}>{s.rank}</span>
                   <span style={{ fontSize: 10, color: "var(--mute2)", textTransform: "uppercase", letterSpacing: 1.2 }}>India</span>
                 </div>
                 <div style={{ fontSize: 18, fontWeight: 800, color: "var(--ink)", letterSpacing: -0.4, marginBottom: 6, lineHeight: 1.25 }}>{s.name}</div>
                 <div style={{ fontSize: 16, fontWeight: 700, color: "var(--ink)", marginBottom: 4 }}>{s.prod}<span style={{ fontSize: 11, color: "var(--mute2)", fontWeight: 500 }}> /yr</span></div>
-                <div style={{ display: "inline-block", fontSize: 11, fontWeight: 700, color: "var(--gold)", background: "rgba(154,114,56,0.06)", padding: "3px 8px", borderRadius: 6, marginBottom: 10, alignSelf: "flex-start" }}>{s.share}</div>
+                <div style={{ display: "inline-block", fontSize: 11, fontWeight: 700, color: "var(--gold)", background: "rgba(133,96,26,0.06)", padding: "3px 8px", borderRadius: 3, marginBottom: 10, alignSelf: "flex-start" }}>{s.share}</div>
                 <div style={{ fontSize: 12.5, color: "var(--mute)", lineHeight: 1.55, marginBottom: 12, flex: 1 }}>{s.teaser}</div>
                 <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 10 }}>
                   <span style={{ display: "inline-block", fontSize: 10, color: "var(--mute)", fontWeight: 600, background: "var(--paper)", border: "1px solid var(--line)", padding: "2px 8px", borderRadius: 4 }}>{s.variety}</span>
                 </div>
-                <div className="pp-state-gateway-cta" style={{ background: "var(--paper)", border: "1px solid var(--line)", borderRadius: 8, padding: "9px 12px", textAlign: "center", fontSize: 13, fontWeight: 700, color: "var(--gold)" }}>Explore {s.name} →</div>
+                <div className="pp-state-gateway-cta" style={{ background: "var(--paper)", border: "1px solid var(--line)", borderRadius: 3, padding: "9px 12px", textAlign: "center", fontSize: 13, fontWeight: 700, color: "var(--gold)" }}>Explore {s.name} →</div>
               </a>
             );
             return (
@@ -683,18 +683,18 @@ function IndiaProfilePage({ c }) {
       {/* ─── S2 · Vital Statistics Dashboard ─── */}
       <section className="pp-vital-stats" style={{ background: "var(--panel)", padding: "40px 0", color: "#fff" }}>
         <div style={sectionWrap} className="pp-section-wrap">
-          <div data-summary="true" className="pp-vital-stats-summary" style={{ background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.1)", borderLeft: "3px solid var(--gold)", borderRadius: "0 8px 8px 0", padding: "16px 20px", marginBottom: 28, fontSize: 14, lineHeight: 1.7, color: "#E5E5E5" }}>
+          <div data-summary="true" className="pp-vital-stats-summary" style={{ background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.1)", borderLeft: "3px solid var(--gold)", borderRadius: "0 3px 3px 0", padding: "16px 20px", marginBottom: 28, fontSize: 14, lineHeight: 1.7, color: "#E5E5E5" }}>
             <strong style={{ color: "#fff" }}>India produced {INDIA_POTATO.value} million tonnes of potatoes in {INDIA_POTATO.year}</strong> ({INDIA_POTATO.label}, {INDIA_POTATO.publisher}), ranking <strong>#2 globally</strong> after China. FAOSTAT 2023 puts the area at 2.33 million hectares and national yield at 25.8 t/ha, above the world average of 22.8 t/ha. <strong>Uttar Pradesh is the largest state</strong> at 20.13 M t in 2023-24, about a third of national output. <strong>85% of India&apos;s crop is grown during the rabi (winter) season.</strong> Processing share is just 7&ndash;8% of total production but frozen French fry exports grew <strong>30.9% in 2024</strong> to 268,342 tonnes &mdash; the 8th-largest exporter globally. India operates the world&apos;s 2nd-largest cold storage network at 39.42 M tonnes capacity. Only 15% of seed used is certified.
           </div>
           <div className="pp-vital-stats-grid" style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 16 }}>
             {stats.map((s, i) => (
-              <div key={i} className="pp-vital-stat-cell" style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 10, padding: "18px 16px" }}>
+              <div key={i} className="pp-vital-stat-cell" style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 3, padding: "18px 16px" }}>
                 <div className="pp-vital-stat-value" style={{ fontSize: 26, fontWeight: 800, color: "#fff", letterSpacing: -0.5, lineHeight: 1.1, fontVariantNumeric: "tabular-nums" }}>
                   {s.value}
-                  {s.positive && <span className="pp-delta-up" style={{ display: "inline-block", marginLeft: 8, fontSize: 10, fontWeight: 700, color: "var(--gold)", background: "rgba(154,114,56,0.12)", padding: "2px 6px", borderRadius: 3, verticalAlign: "middle" }}>YoY</span>}
+                  {s.positive && <span className="pp-delta-up" style={{ display: "inline-block", marginLeft: 8, fontSize: 10, fontWeight: 700, color: "var(--panel-gold)", background: "rgba(133,96,26,0.12)", padding: "2px 6px", borderRadius: 3, verticalAlign: "middle" }}>YoY</span>}
                 </div>
                 <div className="pp-vital-stat-label" style={{ fontSize: 10, fontWeight: 600, color: "rgba(255,255,255,0.55)", textTransform: "uppercase", letterSpacing: 1.2, marginTop: 8 }}>{s.label}</div>
-                <div className="pp-vital-stat-sub" style={{ fontSize: 11, color: "rgba(255,255,255,0.4)", marginTop: 4 }}>{s.sub}</div>
+                <div className="pp-vital-stat-sub" style={{ fontSize: 11, color: "#CFD2CB", marginTop: 4 }}>{s.sub}</div>
               </div>
             ))}
           </div>
@@ -722,7 +722,7 @@ function IndiaProfilePage({ c }) {
           <h2 style={sectionTitle}>Did you know?</h2>
           <div className="pp-quickfacts-grid" style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 16 }}>
             {quickFacts.map((f, i) => (
-              <div key={i} className="pp-quickfact-card" style={{ background: "var(--card)", border: "1px solid var(--line)", borderRadius: 10, padding: "16px 18px", fontSize: 13.5, color: "var(--ink2)", lineHeight: 1.55, display: "flex", gap: 10, alignItems: "flex-start" }}>
+              <div key={i} className="pp-quickfact-card" style={{ background: "var(--card)", border: "1px solid var(--line)", borderRadius: 3, padding: "16px 18px", fontSize: 13.5, color: "var(--ink2)", lineHeight: 1.55, display: "flex", gap: 10, alignItems: "flex-start" }}>
                 <span style={{ flexShrink: 0, color: "var(--gold)", fontWeight: 800, fontSize: 16, lineHeight: 1.3 }}>&#9642;</span>
                 <span>{f}</span>
               </div>
@@ -744,7 +744,7 @@ function IndiaProfilePage({ c }) {
                   const stateProfileMap = { "Uttar Pradesh": "uttar-pradesh", "West Bengal": "west-bengal", "Bihar": "bihar", "Gujarat": "gujarat", "Madhya Pradesh": "madhya-pradesh", "Maharashtra": "maharashtra", "Jharkhand": "jharkhand", "Assam": "assam", "Andhra Pradesh": "andhra-pradesh", "Meghalaya": "meghalaya", "Tripura": "tripura", "Nagaland": "nagaland", "Manipur": "manipur", "Arunachal Pradesh": "arunachal-pradesh" };
                   const profileSlug = stateProfileMap[r[0]];
                   return (
-                  <tr key={r[0]} style={{ background: i < 3 ? "rgba(154,114,56,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
+                  <tr key={r[0]} style={{ background: i < 3 ? "rgba(133,96,26,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
                     <td style={{ ...tableTD, fontWeight: i < 3 ? 700 : 500, color: "var(--ink)" }}>{profileSlug ? <Link href={`/country/india/${profileSlug}`} style={{ color: "var(--gold)", textDecoration: "none", fontWeight: i < 3 ? 700 : 600 }}>{r[0]} →</Link> : r[0]}</td>
                     <td style={{ ...tableTD, color: i < 3 ? "var(--gold)" : "var(--ink)", fontWeight: 600 }}>{r[1]}</td>
                     <td style={tableTD}>
@@ -765,7 +765,7 @@ function IndiaProfilePage({ c }) {
           </div>
           <p style={sourceLine}>Source: FAOSTAT 2023 (national); ICAR-CPRI state-wise estimates 2023-24; Gujarat Agriculture Department; PIB Government of India. Top-5 state names link to dedicated industry profiles above; full state deep-dives are linked at the top of this page.</p>
 
-          <div className="pp-ai-inline-cta pp-no-print" style={{ marginTop: 16, padding: "10px 16px", background: "rgba(154,114,56,0.04)", borderLeft: "3px solid var(--gold)", borderRadius: "0 6px 6px 0", fontSize: 13, color: "var(--ink2)" }}>
+          <div className="pp-ai-inline-cta pp-no-print" style={{ marginTop: 16, padding: "10px 16px", background: "rgba(133,96,26,0.04)", borderLeft: "3px solid var(--gold)", borderRadius: "0 3px 3px 0", fontSize: 13, color: "var(--ink2)" }}>
             Want details on a specific state or district? <a href="#ai-explorer" style={{ color: "var(--gold)", fontWeight: 600, textDecoration: "none" }}>Ask Potatopedia AI &rarr;</a>
           </div>
         </div>
@@ -781,7 +781,7 @@ function IndiaProfilePage({ c }) {
               <thead><tr>{["Season / Zone", "Region", "Planting", "Harvest", "Share of National Output"].map((h) => <th key={h} style={tableTH}>{h}</th>)}</tr></thead>
               <tbody>
                 {seasonRows.map((r, i) => (
-                  <tr key={r[0]} style={{ background: i < 3 ? "rgba(154,114,56,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
+                  <tr key={r[0]} style={{ background: i < 3 ? "rgba(133,96,26,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
                     <td style={{ ...tableTD, fontWeight: 600 }}>{r[0]}</td>
                     <td style={tableTD}>{r[1]}</td>
                     <td style={tableTD}>{r[2]}</td>
@@ -806,7 +806,7 @@ function IndiaProfilePage({ c }) {
               <thead><tr>{["Variety", "Year", "Type", "Key States", "Yield", "Dry Matter", "Maturity"].map((h) => <th key={h} style={tableTH}>{h}</th>)}</tr></thead>
               <tbody>
                 {varietyRows.map((r, i) => (
-                  <tr key={r[0]} style={{ background: i < 3 ? "rgba(154,114,56,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
+                  <tr key={r[0]} style={{ background: i < 3 ? "rgba(133,96,26,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
                     <td style={{ ...tableTD, fontWeight: 600, color: "var(--ink)" }}>{r[0]}</td>
                     <td style={tableTD}>{r[1]}</td>
                     <td style={{ ...tableTD, color: r[2].includes("processing") || r[2].includes("French") || r[2].includes("Chip") ? "var(--gold)" : "var(--ink)", fontWeight: 500 }}>{r[2]}</td>
@@ -834,7 +834,7 @@ function IndiaProfilePage({ c }) {
               <thead><tr>{["Category", "Direction", "Volume / Value", "Trend / Year", "Notes"].map((h) => <th key={h} style={tableTH}>{h}</th>)}</tr></thead>
               <tbody>
                 {tradeRows.map((r, i) => (
-                  <tr key={r[0] + i} style={{ background: i < 3 ? "rgba(154,114,56,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
+                  <tr key={r[0] + i} style={{ background: i < 3 ? "rgba(133,96,26,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
                     <td style={{ ...tableTD, fontWeight: 600 }}>{r[0]}</td>
                     <td style={tableTD}>{r[1]}</td>
                     <td style={{ ...tableTD, color: "var(--gold)", fontWeight: 600 }}>{r[2]}</td>
@@ -846,7 +846,7 @@ function IndiaProfilePage({ c }) {
             </table>
           </div>
           <p style={sourceLine}>Source: APEDA 2023-24 trade data; DGCIS; FAOSTAT global trade flow 2024.</p>
-          <div className="pp-trajectory-callout" style={{ marginTop: 16, padding: "16px 20px", background: "linear-gradient(135deg,rgba(154,114,56,0.04),rgba(154,114,56,0.02))", border: "1px solid rgba(154,114,56,0.12)", borderRadius: 10 }}>
+          <div className="pp-trajectory-callout" style={{ marginTop: 16, padding: "16px 20px", background: "linear-gradient(135deg,rgba(133,96,26,0.04),rgba(133,96,26,0.02))", border: "1px solid rgba(133,96,26,0.12)", borderRadius: 3 }}>
             <div style={{ fontSize: 13, fontWeight: 700, color: "var(--gold)", textTransform: "uppercase", letterSpacing: 1, marginBottom: 6 }}>Frozen Fry Trajectory</div>
             <div style={{ fontSize: 14, color: "var(--ink)", lineHeight: 1.6 }}>
               <strong>2015:</strong> 5,000 tonnes &nbsp;&rarr;&nbsp; <strong>2020:</strong> ~80,000 tonnes &nbsp;&rarr;&nbsp; <strong>2024:</strong> 268,342 tonnes &mdash; a <strong style={{ color: "var(--gold)" }}>54&times; increase</strong> in nine years.
@@ -865,7 +865,7 @@ function IndiaProfilePage({ c }) {
               <thead><tr>{["Company", "Category", "Key Location", "Notes"].map((h) => <th key={h} style={tableTH}>{h}</th>)}</tr></thead>
               <tbody>
                 {companyRows.map((r, i) => (
-                  <tr key={r[0]} style={{ background: i < 3 ? "rgba(154,114,56,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
+                  <tr key={r[0]} style={{ background: i < 3 ? "rgba(133,96,26,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
                     <td style={{ ...tableTD, fontWeight: 600 }}>{r[0]}</td>
                     <td style={tableTD}>{r[1]}</td>
                     <td style={tableTD}>{r[2]}</td>
@@ -890,7 +890,7 @@ function IndiaProfilePage({ c }) {
               <thead><tr>{["State", "Approx. Facilities", "Potato-Specific Capacity", "Notes"].map((h) => <th key={h} style={tableTH}>{h}</th>)}</tr></thead>
               <tbody>
                 {coldStorageRows.map((r, i) => (
-                  <tr key={r[0]} style={{ background: i < 3 ? "rgba(154,114,56,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
+                  <tr key={r[0]} style={{ background: i < 3 ? "rgba(133,96,26,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
                     <td style={{ ...tableTD, fontWeight: 600 }}>{r[0]}</td>
                     <td style={tableTD}>{r[1]}</td>
                     <td style={{ ...tableTD, color: "var(--gold)", fontWeight: 600 }}>{r[2]}</td>
@@ -916,7 +916,7 @@ function IndiaProfilePage({ c }) {
               <thead><tr>{["Metric", "Value", "Source / Note"].map((h) => <th key={h} style={tableTH}>{h}</th>)}</tr></thead>
               <tbody>
                 {seedSystemRows.map((r, i) => (
-                  <tr key={r[0]} style={{ background: i < 3 ? "rgba(154,114,56,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
+                  <tr key={r[0]} style={{ background: i < 3 ? "rgba(133,96,26,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
                     <td style={{ ...tableTD, fontWeight: 600 }}>{r[0]}</td>
                     <td style={{ ...tableTD, color: "var(--gold)", fontWeight: 600 }}>{r[1]}</td>
                     <td style={{ ...tableTD, fontSize: 12.5, color: "var(--mute)" }}>{r[2]}</td>
@@ -937,7 +937,7 @@ function IndiaProfilePage({ c }) {
           <p style={proseP}>India&apos;s per-capita potato consumption is approximately <strong>28 kg per year</strong> &mdash; below the global average of 33 kg but rising steadily as urban income growth fuels both fresh and processed demand. <strong>Fresh consumption dominates at 68.5% of total utilisation</strong>; processed potato (chips, frozen fries, dehydrated, flakes) is just 7&ndash;8% but growing 10%+ annually. The potato is integral to virtually every regional cuisine, with hundreds of preparations across India&apos;s culinary geography.</p>
           <div className="pp-cuisine-grid" style={{ display: "grid", gridTemplateColumns: "repeat(2, 1fr)", gap: 16, marginTop: 16 }}>
             {consumptionDishes.map((c2, i) => (
-              <div key={c2.region} style={{ background: "var(--card)", border: "1px solid var(--line)", borderRadius: 10, padding: "18px 20px" }}>
+              <div key={c2.region} style={{ background: "var(--card)", border: "1px solid var(--line)", borderRadius: 3, padding: "18px 20px" }}>
                 <div style={{ fontSize: 11, fontWeight: 700, color: "var(--gold)", textTransform: "uppercase", letterSpacing: 1.5, marginBottom: 6 }}>{c2.region} India</div>
                 <div style={{ fontSize: 14, color: "var(--ink)", lineHeight: 1.6 }}>{c2.dishes}</div>
               </div>
@@ -958,7 +958,7 @@ function IndiaProfilePage({ c }) {
               <thead><tr>{["Policy / Programme", "Description"].map((h) => <th key={h} style={tableTH}>{h}</th>)}</tr></thead>
               <tbody>
                 {policyRows.map((r, i) => (
-                  <tr key={r[0]} style={{ background: i < 3 ? "rgba(154,114,56,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
+                  <tr key={r[0]} style={{ background: i < 3 ? "rgba(133,96,26,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
                     <td style={{ ...tableTD, fontWeight: 600, width: "32%" }}>{r[0]}</td>
                     <td style={{ ...tableTD, fontSize: 13, color: "var(--ink)" }}>{r[1]}</td>
                   </tr>
@@ -980,7 +980,7 @@ function IndiaProfilePage({ c }) {
               <thead><tr>{["Challenge", "Magnitude", "Root Driver / Note"].map((h) => <th key={h} style={tableTH}>{h}</th>)}</tr></thead>
               <tbody>
                 {challengeRows.map((r, i) => (
-                  <tr key={r[0]} style={{ background: i < 3 ? "rgba(154,114,56,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
+                  <tr key={r[0]} style={{ background: i < 3 ? "rgba(133,96,26,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
                     <td style={{ ...tableTD, fontWeight: 600 }}>{r[0]}</td>
                     <td style={{ ...tableTD, color: "var(--gold)", fontWeight: 600 }}>{r[1]}</td>
                     <td style={{ ...tableTD, fontSize: 12.5, color: "var(--ink2)" }}>{r[2]}</td>
@@ -1009,7 +1009,7 @@ function IndiaProfilePage({ c }) {
       <section id="ai-explorer" className="pp-ai-explorer-band pp-no-print" style={{ background: "var(--panel)", color: "#fff", padding: "52px 0 36px" }}>
         <div style={sectionWrap} className="pp-section-wrap">
           <div style={{ maxWidth: 760, margin: "0 auto", textAlign: "center" }}>
-            <div style={{ fontSize: 11, fontWeight: 700, color: "var(--gold)", textTransform: "uppercase", letterSpacing: 2, marginBottom: 14 }}>Potatopedia AI &middot; India</div>
+            <div style={{ fontSize: 11, fontWeight: 700, color: "var(--panel-gold)", textTransform: "uppercase", letterSpacing: 2, marginBottom: 14 }}>Potatopedia AI &middot; India</div>
             <h2 style={{ fontSize: 32, fontWeight: 800, color: "#fff", margin: "0 0 12px", letterSpacing: -1, lineHeight: 1.2 }}>Ask Anything About India&apos;s Potato Industry</h2>
             <p style={{ fontSize: 15, color: "rgba(255,255,255,0.7)", margin: "0", lineHeight: 1.6 }}>
               Get data-backed answers from our 5,657 data-point knowledge base &mdash; pre-filtered for India.
@@ -1032,7 +1032,7 @@ function IndiaProfilePage({ c }) {
           <h2 style={{ ...sectionTitle, textAlign: "left" }}>Compare with Regional Peers</h2>
           <div className="pp-india-comparable-grid" style={{ display: "grid", gridTemplateColumns: "repeat(4,1fr)", gap: 16, marginTop: 8 }}>
             {COUNTRIES.filter((x) => ["china", "bangladesh", "pakistan", "indonesia"].includes(x.slug)).map((x) => (
-              <Link key={x.slug} href={"/country/" + x.slug} style={{ background: "var(--card)", borderRadius: 14, padding: "20px 16px", textAlign: "center", border: "1px solid var(--line)", textDecoration: "none", color: "inherit", transition: "border-color 0.15s, box-shadow 0.15s" }}>
+              <Link key={x.slug} href={"/country/" + x.slug} style={{ background: "var(--card)", borderRadius: 3, padding: "20px 16px", textAlign: "center", border: "1px solid var(--line)", textDecoration: "none", color: "inherit", transition: "border-color 0.15s, box-shadow 0.15s" }}>
                 <div style={{ fontSize: 36, marginBottom: 8 }}>{x.flag}</div>
                 <div style={{ fontSize: 14, fontWeight: 700, color: "var(--ink)", marginBottom: 4 }}>{x.name}</div>
                 <div style={{ fontSize: 22, color: "var(--gold)", fontWeight: 800, lineHeight: 1, fontVariantNumeric: "tabular-nums" }}>{x.prod}</div>
@@ -1058,14 +1058,14 @@ function IndiaProfilePage({ c }) {
                   { slug: "potato-storage-cold-chain", title: "Potato Cold Storage: Temperatures, Design, Post-Harvest Losses", desc: "How India's 39M-tonne cold network compares globally." },
                   { slug: "global-potato-trade", title: "Global Potato Trade Statistics", desc: "$22.8B trade — frozen fry exports led by Belgium, India growing fastest." },
                 ].map((a) => (
-                  <Link key={a.slug} href={"/knowledge/" + a.slug} style={{ background: "var(--card)", border: "1px solid var(--line)", borderRadius: 10, padding: "12px 16px", textDecoration: "none", color: "inherit", transition: "border-color 0.15s" }}>
+                  <Link key={a.slug} href={"/knowledge/" + a.slug} style={{ background: "var(--card)", border: "1px solid var(--line)", borderRadius: 3, padding: "12px 16px", textDecoration: "none", color: "inherit", transition: "border-color 0.15s" }}>
                     <div style={{ fontSize: 14, fontWeight: 600, color: "var(--ink)", marginBottom: 3 }}>{a.title}</div>
                     <div style={{ fontSize: 12.5, color: "var(--mute)", lineHeight: 1.5 }}>{a.desc}</div>
                   </Link>
                 ))}
               </div>
             </div>
-            <div className="pp-sources-block" style={{ background: "var(--paper)", border: "1px solid var(--line)", borderRadius: 10, padding: "20px 22px" }}>
+            <div className="pp-sources-block" style={{ background: "var(--paper)", border: "1px solid var(--line)", borderRadius: 3, padding: "20px 22px" }}>
               <h3 style={{ fontSize: 14, fontWeight: 700, color: "var(--gold)", textTransform: "uppercase", letterSpacing: 1.5, marginBottom: 14 }}>Sources</h3>
               <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: 8 }}>
                 <li style={{ fontSize: 12, color: "var(--ink2)", lineHeight: 1.55 }}><strong>FAOSTAT 2023</strong> — UN Food and Agriculture Organization production data</li>
@@ -1257,7 +1257,7 @@ function ChinaProfilePage({ c }) {
         @media (max-width: 480px) {
           .pp-vital-stats-grid { grid-template-columns: 1fr 1fr !important; gap: 8px !important; }
         }
-        .pp-share-bar-track { position: relative; height: 6px; background: rgba(154,114,56,0.08); border-radius: 3px; min-width: 80px; margin-top: 4px; }
+        .pp-share-bar-track { position: relative; height: 6px; background: rgba(133,96,26,0.08); border-radius: 3px; min-width: 80px; margin-top: 4px; }
         .pp-share-bar-fill { position: absolute; top: 0; left: 0; height: 100%; background: var(--accent-bg); border-radius: 3px; }
       `}</style>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
@@ -1307,18 +1307,18 @@ function ChinaProfilePage({ c }) {
       {/* S2 · Vital Stats Dashboard */}
       <section className="pp-vital-stats" style={{ background: "var(--panel)", padding: "40px 0", color: "#fff" }}>
         <div style={sectionWrap} className="pp-section-wrap">
-          <div data-summary="true" className="pp-vital-stats-summary" style={{ background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.1)", borderLeft: "3px solid var(--gold)", borderRadius: "0 8px 8px 0", padding: "16px 20px", marginBottom: 28, fontSize: 14, lineHeight: 1.7, color: "#E5E5E5" }}>
+          <div data-summary="true" className="pp-vital-stats-summary" style={{ background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.1)", borderLeft: "3px solid var(--gold)", borderRadius: "0 3px 3px 0", padding: "16px 20px", marginBottom: 28, fontSize: 14, lineHeight: 1.7, color: "#E5E5E5" }}>
             <strong style={{ color: "#fff" }}>China produced 94.87 million tonnes of potatoes in 2024</strong> (FAOSTAT; 93.49 M t in 2023) on 4.56 million hectares &mdash; <strong>24.3% of global output</strong> and the world&apos;s #1 ranking. Production is concentrated in two zones: the Northern Single-Crop Zone (50% of area) led by <strong>Inner Mongolia and Gansu</strong>, and the Southwestern Mixed-Cropping Zone (37%) led by <strong>Sichuan, Yunnan, and Guizhou</strong>. The 2015 <strong>Potato Staple Food Strategy</strong> positioned potato as China&apos;s 4th national staple. Only 15% of the crop is processed (vs 60%+ in the US) but frozen French fry output reached <strong>1.274 M tonnes in 2023</strong> and China became a <strong>net frozen-fry exporter for the first time in 2022</strong>.
           </div>
           <div className="pp-vital-stats-grid" style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 16 }}>
             {stats.map((s, i) => (
-              <div key={i} className="pp-vital-stat-cell" style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 10, padding: "18px 16px" }}>
+              <div key={i} className="pp-vital-stat-cell" style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 3, padding: "18px 16px" }}>
                 <div className="pp-vital-stat-value" style={{ fontSize: 22, fontWeight: 800, color: "#fff", letterSpacing: -0.5, lineHeight: 1.15, fontVariantNumeric: "tabular-nums" }}>
                   {s.value}
-                  {s.positive && <span className="pp-delta-up" style={{ display: "inline-block", marginLeft: 8, fontSize: 9, fontWeight: 700, color: "var(--gold)", background: "rgba(154,114,56,0.12)", padding: "2px 6px", borderRadius: 3, verticalAlign: "middle" }}>NEW</span>}
+                  {s.positive && <span className="pp-delta-up" style={{ display: "inline-block", marginLeft: 8, fontSize: 9, fontWeight: 700, color: "var(--panel-gold)", background: "rgba(133,96,26,0.12)", padding: "2px 6px", borderRadius: 3, verticalAlign: "middle" }}>NEW</span>}
                 </div>
                 <div className="pp-vital-stat-label" style={{ fontSize: 10, fontWeight: 600, color: "rgba(255,255,255,0.55)", textTransform: "uppercase", letterSpacing: 1.2, marginTop: 8 }}>{s.label}</div>
-                <div className="pp-vital-stat-sub" style={{ fontSize: 11, color: "rgba(255,255,255,0.4)", marginTop: 4 }}>{s.sub}</div>
+                <div className="pp-vital-stat-sub" style={{ fontSize: 11, color: "#CFD2CB", marginTop: 4 }}>{s.sub}</div>
               </div>
             ))}
           </div>
@@ -1346,7 +1346,7 @@ function ChinaProfilePage({ c }) {
           <h2 style={sectionTitle}>Did you know?</h2>
           <div className="pp-quickfacts-grid" style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 16 }}>
             {quickFacts.map((f, i) => (
-              <div key={i} style={{ background: "var(--card)", border: "1px solid var(--line)", borderRadius: 10, padding: "16px 18px", fontSize: 13.5, color: "var(--ink2)", lineHeight: 1.55, display: "flex", gap: 10, alignItems: "flex-start" }}>
+              <div key={i} style={{ background: "var(--card)", border: "1px solid var(--line)", borderRadius: 3, padding: "16px 18px", fontSize: 13.5, color: "var(--ink2)", lineHeight: 1.55, display: "flex", gap: 10, alignItems: "flex-start" }}>
                 <span style={{ flexShrink: 0, color: "var(--gold)", fontWeight: 800, fontSize: 16, lineHeight: 1.3 }}>&#9642;</span>
                 <span>{f}</span>
               </div>
@@ -1365,7 +1365,7 @@ function ChinaProfilePage({ c }) {
               <thead><tr>{["Province", "Production (M t)", "% of National", "Zone", "Dominant Varieties"].map((h, idx) => <th key={h} style={{ ...tableTH, width: idx === 2 ? "20%" : undefined }}>{h}</th>)}</tr></thead>
               <tbody>
                 {provinceRows.map((r, i) => (
-                  <tr key={r[0]} style={{ background: i < 3 ? "rgba(154,114,56,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
+                  <tr key={r[0]} style={{ background: i < 3 ? "rgba(133,96,26,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
                     <td style={{ ...tableTD, fontWeight: i < 3 ? 700 : 500, color: "var(--ink)" }}>{r[0]}</td>
                     <td style={{ ...tableTD, color: i < 3 ? "var(--gold)" : "var(--ink)", fontWeight: 600 }}>{r[1]}</td>
                     <td style={tableTD}>
@@ -1397,7 +1397,7 @@ function ChinaProfilePage({ c }) {
               <thead><tr>{["Zone", "Provinces", "Planting", "Harvest", "Notes"].map((h) => <th key={h} style={tableTH}>{h}</th>)}</tr></thead>
               <tbody>
                 {zoneRows.map((r, i) => (
-                  <tr key={r[0]} style={{ background: i < 3 ? "rgba(154,114,56,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
+                  <tr key={r[0]} style={{ background: i < 3 ? "rgba(133,96,26,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
                     <td style={{ ...tableTD, fontWeight: 600 }}>{r[0]}</td>
                     <td style={{ ...tableTD, fontSize: 12.5 }}>{r[1]}</td>
                     <td style={tableTD}>{r[2]}</td>
@@ -1422,7 +1422,7 @@ function ChinaProfilePage({ c }) {
               <thead><tr>{["Variety", "Year", "Type", "Key Provinces", "Yield", "Dry Matter"].map((h) => <th key={h} style={tableTH}>{h}</th>)}</tr></thead>
               <tbody>
                 {varietyRows.map((r, i) => (
-                  <tr key={r[0]} style={{ background: i < 3 ? "rgba(154,114,56,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
+                  <tr key={r[0]} style={{ background: i < 3 ? "rgba(133,96,26,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
                     <td style={{ ...tableTD, fontWeight: 600, color: "var(--ink)" }}>{r[0]}</td>
                     <td style={tableTD}>{r[1]}</td>
                     <td style={{ ...tableTD, color: r[2].includes("processing") || r[2].includes("French") || r[2].includes("chip") ? "var(--gold)" : "var(--ink)", fontWeight: 500 }}>{r[2]}</td>
@@ -1448,7 +1448,7 @@ function ChinaProfilePage({ c }) {
               <thead><tr>{["Category", "Direction / Year", "Volume / Value", "Trend", "Notes"].map((h) => <th key={h} style={tableTH}>{h}</th>)}</tr></thead>
               <tbody>
                 {tradeRows.map((r, i) => (
-                  <tr key={r[0] + i} style={{ background: i < 3 ? "rgba(154,114,56,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
+                  <tr key={r[0] + i} style={{ background: i < 3 ? "rgba(133,96,26,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
                     <td style={{ ...tableTD, fontWeight: 600 }}>{r[0]}</td>
                     <td style={tableTD}>{r[1]}</td>
                     <td style={{ ...tableTD, color: "var(--gold)", fontWeight: 600 }}>{r[2]}</td>
@@ -1473,7 +1473,7 @@ function ChinaProfilePage({ c }) {
               <thead><tr>{["Cluster / Player", "Activity", "Location", "Notes"].map((h) => <th key={h} style={tableTH}>{h}</th>)}</tr></thead>
               <tbody>
                 {processingRows.map((r, i) => (
-                  <tr key={r[0]} style={{ background: i < 3 ? "rgba(154,114,56,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
+                  <tr key={r[0]} style={{ background: i < 3 ? "rgba(133,96,26,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
                     <td style={{ ...tableTD, fontWeight: 600 }}>{r[0]}</td>
                     <td style={tableTD}>{r[1]}</td>
                     <td style={tableTD}>{r[2]}</td>
@@ -1515,7 +1515,7 @@ function ChinaProfilePage({ c }) {
                   ["Post-harvest losses", "9.79", "—", "—", "Storage / cold-chain gap"],
                   ["Total utilisation", "92.52", "65 (avg)", "—", "CAAS 2024 final estimate"],
                 ].map((r, i) => (
-                  <tr key={r[0]} style={{ background: i < 3 ? "rgba(154,114,56,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
+                  <tr key={r[0]} style={{ background: i < 3 ? "rgba(133,96,26,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
                     <td style={{ ...tableTD, fontWeight: i < 3 ? 700 : 500 }}>{r[0]}</td>
                     <td style={{ ...tableTD, color: "var(--gold)", fontWeight: 600 }}>{r[1]}</td>
                     <td style={tableTD}>{r[2]}</td>
@@ -1557,7 +1557,7 @@ function ChinaProfilePage({ c }) {
                   ["Profit per hectare", "¥6,945 / ha", "−70.47%", "Sharpest single-year decline in recent record"],
                   ["Margin vs other grains", "Still positive", "—", "Potato remains more profitable than wheat/maize"],
                 ].map((r, i) => (
-                  <tr key={r[0]} style={{ background: i < 3 ? "rgba(154,114,56,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
+                  <tr key={r[0]} style={{ background: i < 3 ? "rgba(133,96,26,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
                     <td style={{ ...tableTD, fontWeight: 600 }}>{r[0]}</td>
                     <td style={{ ...tableTD, color: "var(--gold)", fontWeight: 600 }}>{r[1]}</td>
                     <td style={tableTD}>{r[2]}</td>
@@ -1587,7 +1587,7 @@ function ChinaProfilePage({ c }) {
                   ["Frozen-fry export share", "~155 K t (Jan–Oct)", "Already > full 2023", "Net exporter since 2022"],
                   ["FAOSTAT 2022 baseline", "626 K tonnes total exports", "—", "Trade trajectory accelerated 2022→2024"],
                 ].map((r, i) => (
-                  <tr key={r[0]} style={{ background: i < 3 ? "rgba(154,114,56,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
+                  <tr key={r[0]} style={{ background: i < 3 ? "rgba(133,96,26,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
                     <td style={{ ...tableTD, fontWeight: 600 }}>{r[0]}</td>
                     <td style={{ ...tableTD, color: "var(--gold)", fontWeight: 600 }}>{r[1]}</td>
                     <td style={tableTD}>{r[2]}</td>
@@ -1610,7 +1610,7 @@ function ChinaProfilePage({ c }) {
               <thead><tr>{["Challenge", "Magnitude", "Driver / Note"].map((h) => <th key={h} style={tableTH}>{h}</th>)}</tr></thead>
               <tbody>
                 {challengeRows.map((r, i) => (
-                  <tr key={r[0]} style={{ background: i < 3 ? "rgba(154,114,56,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
+                  <tr key={r[0]} style={{ background: i < 3 ? "rgba(133,96,26,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
                     <td style={{ ...tableTD, fontWeight: 600 }}>{r[0]}</td>
                     <td style={{ ...tableTD, color: "var(--gold)", fontWeight: 600 }}>{r[1]}</td>
                     <td style={{ ...tableTD, fontSize: 12.5, color: "var(--ink2)" }}>{r[2]}</td>
@@ -1626,7 +1626,7 @@ function ChinaProfilePage({ c }) {
       <section id="ai-explorer" className="pp-ai-explorer-band pp-no-print" style={{ background: "var(--panel)", color: "#fff", padding: "52px 0 36px" }}>
         <div style={sectionWrap} className="pp-section-wrap">
           <div style={{ maxWidth: 760, margin: "0 auto", textAlign: "center" }}>
-            <div style={{ fontSize: 11, fontWeight: 700, color: "var(--gold)", textTransform: "uppercase", letterSpacing: 2, marginBottom: 14 }}>Potatopedia AI &middot; China</div>
+            <div style={{ fontSize: 11, fontWeight: 700, color: "var(--panel-gold)", textTransform: "uppercase", letterSpacing: 2, marginBottom: 14 }}>Potatopedia AI &middot; China</div>
             <h2 style={{ fontSize: 32, fontWeight: 800, color: "#fff", margin: "0 0 12px", letterSpacing: -1, lineHeight: 1.2 }}>Ask Anything About China&apos;s Potato Industry</h2>
             <p style={{ fontSize: 15, color: "rgba(255,255,255,0.7)", margin: "0", lineHeight: 1.6 }}>
               Get data-backed answers from our 5,657 data-point knowledge base &mdash; pre-filtered for China.
@@ -1648,7 +1648,7 @@ function ChinaProfilePage({ c }) {
           <h2 style={{ ...sectionTitle, textAlign: "left" }}>Compare with Regional Peers</h2>
           <div className="pp-india-comparable-grid" style={{ display: "grid", gridTemplateColumns: "repeat(4,1fr)", gap: 16, marginTop: 8 }}>
             {COUNTRIES.filter((x) => ["india", "bangladesh", "japan", "south-korea"].includes(x.slug)).map((x) => (
-              <Link key={x.slug} href={"/country/" + x.slug} style={{ background: "var(--card)", borderRadius: 14, padding: "20px 16px", textAlign: "center", border: "1px solid var(--line)", textDecoration: "none", color: "inherit", transition: "border-color 0.15s" }}>
+              <Link key={x.slug} href={"/country/" + x.slug} style={{ background: "var(--card)", borderRadius: 3, padding: "20px 16px", textAlign: "center", border: "1px solid var(--line)", textDecoration: "none", color: "inherit", transition: "border-color 0.15s" }}>
                 <div style={{ fontSize: 36, marginBottom: 8 }}>{x.flag}</div>
                 <div style={{ fontSize: 14, fontWeight: 700, color: "var(--ink)", marginBottom: 4 }}>{x.name}</div>
                 <div style={{ fontSize: 22, color: "var(--gold)", fontWeight: 800, lineHeight: 1, fontVariantNumeric: "tabular-nums" }}>{x.prod}</div>
@@ -1672,14 +1672,14 @@ function ChinaProfilePage({ c }) {
                   { slug: "mcdonalds-potato-varieties", title: "What Potatoes Does McDonald's Use?", desc: "The Russet Burbank story behind the global frozen fry industry." },
                   { slug: "global-potato-trade", title: "Global Potato Trade Statistics", desc: "$22.8B trade — Belgium leads frozen fries; China rising fast." },
                 ].map((a) => (
-                  <Link key={a.slug} href={"/knowledge/" + a.slug} style={{ background: "var(--card)", border: "1px solid var(--line)", borderRadius: 10, padding: "12px 16px", textDecoration: "none", color: "inherit", transition: "border-color 0.15s" }}>
+                  <Link key={a.slug} href={"/knowledge/" + a.slug} style={{ background: "var(--card)", border: "1px solid var(--line)", borderRadius: 3, padding: "12px 16px", textDecoration: "none", color: "inherit", transition: "border-color 0.15s" }}>
                     <div style={{ fontSize: 14, fontWeight: 600, color: "var(--ink)", marginBottom: 3 }}>{a.title}</div>
                     <div style={{ fontSize: 12.5, color: "var(--mute)", lineHeight: 1.5 }}>{a.desc}</div>
                   </Link>
                 ))}
               </div>
             </div>
-            <div className="pp-sources-block" style={{ background: "var(--paper)", border: "1px solid var(--line)", borderRadius: 10, padding: "20px 22px" }}>
+            <div className="pp-sources-block" style={{ background: "var(--paper)", border: "1px solid var(--line)", borderRadius: 3, padding: "20px 22px" }}>
               <h3 style={{ fontSize: 14, fontWeight: 700, color: "var(--gold)", textTransform: "uppercase", letterSpacing: 1.5, marginBottom: 14 }}>Sources</h3>
               <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: 8 }}>
                 <li style={{ fontSize: 12, color: "var(--ink2)", lineHeight: 1.55 }}><strong>FAOSTAT 2023</strong> — UN Food and Agriculture Organization production data</li>
@@ -1853,7 +1853,7 @@ function BelgiumProfilePage({ c }) {
         @media (max-width: 480px) {
           .pp-vital-stats-grid { grid-template-columns: 1fr 1fr !important; gap: 8px !important; }
         }
-        .pp-share-bar-track { position: relative; height: 6px; background: rgba(154,114,56,0.08); border-radius: 3px; min-width: 80px; margin-top: 4px; }
+        .pp-share-bar-track { position: relative; height: 6px; background: rgba(133,96,26,0.08); border-radius: 3px; min-width: 80px; margin-top: 4px; }
         .pp-share-bar-fill { position: absolute; top: 0; left: 0; height: 100%; background: var(--accent-bg); border-radius: 3px; }
       `}</style>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
@@ -1901,18 +1901,18 @@ function BelgiumProfilePage({ c }) {
 
       <section className="pp-vital-stats" style={{ background: "var(--panel)", padding: "40px 0", color: "#fff" }}>
         <div style={sectionWrap} className="pp-section-wrap">
-          <div data-summary="true" className="pp-vital-stats-summary" style={{ background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.1)", borderLeft: "3px solid var(--gold)", borderRadius: "0 8px 8px 0", padding: "16px 20px", marginBottom: 28, fontSize: 14, lineHeight: 1.7, color: "#E5E5E5" }}>
+          <div data-summary="true" className="pp-vital-stats-summary" style={{ background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.1)", borderLeft: "3px solid var(--gold)", borderRadius: "0 3px 3px 0", padding: "16px 20px", marginBottom: 28, fontSize: 14, lineHeight: 1.7, color: "#E5E5E5" }}>
             <strong style={{ color: "#fff" }}>Belgium produced 3.98 million tonnes of potatoes in 2024</strong> (FAOSTAT; 4.02 M t in 2023) on 100,470 hectares at 39.6 t/ha &mdash; about 1.7&times; the world average. <strong>Acreage has nearly doubled since 2000</strong> (from ~55K to 105K ha by 2024), driven entirely by processing demand. Belgium is the <strong>world&apos;s #1 frozen French fry exporter at $4.6 billion</strong>, processing 5.5&ndash;6 M tonnes of raw potatoes per year &mdash; more than the country grows. <strong>Five major processors operate within a 30 km radius</strong> in the Westhoek region of West Flanders. Top players: Clarebout (1.5 M t/yr), Agristo (600K+ t/yr), Mydibel (400K t/yr), Lutosa/McCain, Farm Frites.
           </div>
           <div className="pp-vital-stats-grid" style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 16 }}>
             {stats.map((s, i) => (
-              <div key={i} className="pp-vital-stat-cell" style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 10, padding: "18px 16px" }}>
+              <div key={i} className="pp-vital-stat-cell" style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 3, padding: "18px 16px" }}>
                 <div className="pp-vital-stat-value" style={{ fontSize: 22, fontWeight: 800, color: "#fff", letterSpacing: -0.5, lineHeight: 1.15, fontVariantNumeric: "tabular-nums" }}>
                   {s.value}
-                  {s.positive && <span className="pp-delta-up" style={{ display: "inline-block", marginLeft: 8, fontSize: 9, fontWeight: 700, color: "var(--gold)", background: "rgba(154,114,56,0.12)", padding: "2px 6px", borderRadius: 3, verticalAlign: "middle" }}>GROWTH</span>}
+                  {s.positive && <span className="pp-delta-up" style={{ display: "inline-block", marginLeft: 8, fontSize: 9, fontWeight: 700, color: "var(--panel-gold)", background: "rgba(133,96,26,0.12)", padding: "2px 6px", borderRadius: 3, verticalAlign: "middle" }}>GROWTH</span>}
                 </div>
                 <div className="pp-vital-stat-label" style={{ fontSize: 10, fontWeight: 600, color: "rgba(255,255,255,0.55)", textTransform: "uppercase", letterSpacing: 1.2, marginTop: 8 }}>{s.label}</div>
-                <div className="pp-vital-stat-sub" style={{ fontSize: 11, color: "rgba(255,255,255,0.4)", marginTop: 4 }}>{s.sub}</div>
+                <div className="pp-vital-stat-sub" style={{ fontSize: 11, color: "#CFD2CB", marginTop: 4 }}>{s.sub}</div>
               </div>
             ))}
           </div>
@@ -1938,7 +1938,7 @@ function BelgiumProfilePage({ c }) {
           <h2 style={sectionTitle}>Did you know?</h2>
           <div className="pp-quickfacts-grid" style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 16 }}>
             {quickFacts.map((f, i) => (
-              <div key={i} style={{ background: "var(--card)", border: "1px solid var(--line)", borderRadius: 10, padding: "16px 18px", fontSize: 13.5, color: "var(--ink2)", lineHeight: 1.55, display: "flex", gap: 10, alignItems: "flex-start" }}>
+              <div key={i} style={{ background: "var(--card)", border: "1px solid var(--line)", borderRadius: 3, padding: "16px 18px", fontSize: 13.5, color: "var(--ink2)", lineHeight: 1.55, display: "flex", gap: 10, alignItems: "flex-start" }}>
                 <span style={{ flexShrink: 0, color: "var(--gold)", fontWeight: 800, fontSize: 16, lineHeight: 1.3 }}>&#9642;</span>
                 <span>{f}</span>
               </div>
@@ -1956,7 +1956,7 @@ function BelgiumProfilePage({ c }) {
               <thead><tr>{["Region", "Production (M t)", "% of National", "Notes"].map((h, idx) => <th key={h} style={{ ...tableTH, width: idx === 2 ? "20%" : undefined }}>{h}</th>)}</tr></thead>
               <tbody>
                 {regionRows.map((r, i) => (
-                  <tr key={r[0]} style={{ background: i < 3 ? "rgba(154,114,56,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
+                  <tr key={r[0]} style={{ background: i < 3 ? "rgba(133,96,26,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
                     <td style={{ ...tableTD, fontWeight: i < 3 ? 700 : 500, color: "var(--ink)" }}>{r[0]}</td>
                     <td style={{ ...tableTD, color: i < 3 ? "var(--gold)" : "var(--ink)", fontWeight: 600 }}>{r[1]}</td>
                     <td style={tableTD}>
@@ -1986,7 +1986,7 @@ function BelgiumProfilePage({ c }) {
               <thead><tr>{["Variety", "Year / Origin", "Type", "Notes", "Yield", "Dry Matter"].map((h) => <th key={h} style={tableTH}>{h}</th>)}</tr></thead>
               <tbody>
                 {varietyRows.map((r, i) => (
-                  <tr key={r[0]} style={{ background: i < 3 ? "rgba(154,114,56,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
+                  <tr key={r[0]} style={{ background: i < 3 ? "rgba(133,96,26,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
                     <td style={{ ...tableTD, fontWeight: 600, color: "var(--ink)" }}>{r[0]}</td>
                     <td style={tableTD}>{r[1]}</td>
                     <td style={{ ...tableTD, color: r[2].includes("Processing") || r[2].includes("Crisp") ? "var(--gold)" : "var(--ink)", fontWeight: 500 }}>{r[2]}</td>
@@ -2011,7 +2011,7 @@ function BelgiumProfilePage({ c }) {
               <thead><tr>{["Processor", "Capacity", "Location", "Notes"].map((h) => <th key={h} style={tableTH}>{h}</th>)}</tr></thead>
               <tbody>
                 {processorRows.map((r, i) => (
-                  <tr key={r[0]} style={{ background: i < 3 ? "rgba(154,114,56,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
+                  <tr key={r[0]} style={{ background: i < 3 ? "rgba(133,96,26,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
                     <td style={{ ...tableTD, fontWeight: 600 }}>{r[0]}</td>
                     <td style={{ ...tableTD, color: "var(--gold)", fontWeight: 600 }}>{r[1]}</td>
                     <td style={tableTD}>{r[2]}</td>
@@ -2035,7 +2035,7 @@ function BelgiumProfilePage({ c }) {
               <thead><tr>{["Category", "Direction", "Volume / Value", "Trend / Position", "Notes"].map((h) => <th key={h} style={tableTH}>{h}</th>)}</tr></thead>
               <tbody>
                 {tradeRows.map((r, i) => (
-                  <tr key={r[0] + i} style={{ background: i < 3 ? "rgba(154,114,56,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
+                  <tr key={r[0] + i} style={{ background: i < 3 ? "rgba(133,96,26,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
                     <td style={{ ...tableTD, fontWeight: 600 }}>{r[0]}</td>
                     <td style={tableTD}>{r[1]}</td>
                     <td style={{ ...tableTD, color: "var(--gold)", fontWeight: 600 }}>{r[2]}</td>
@@ -2068,7 +2068,7 @@ function BelgiumProfilePage({ c }) {
                   ["Harvest", "Sep–Oct", "Flanders + Wallonia", "Yield 40–50 t/ha typical"],
                   ["Storage / cold chain", "Oct–Apr (next yr)", "Westhoek + processing hubs", "Ambient cooling + CIPC alternatives"],
                 ].map((r, i) => (
-                  <tr key={r[0]} style={{ background: i < 3 ? "rgba(154,114,56,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
+                  <tr key={r[0]} style={{ background: i < 3 ? "rgba(133,96,26,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
                     <td style={{ ...tableTD, fontWeight: 600 }}>{r[0]}</td>
                     <td style={{ ...tableTD, color: "var(--gold)", fontWeight: 600 }}>{r[1]}</td>
                     <td style={tableTD}>{r[2]}</td>
@@ -2141,7 +2141,7 @@ function BelgiumProfilePage({ c }) {
               <thead><tr>{["Challenge", "Magnitude", "Driver / Note"].map((h) => <th key={h} style={tableTH}>{h}</th>)}</tr></thead>
               <tbody>
                 {challengeRows.map((r, i) => (
-                  <tr key={r[0]} style={{ background: i < 3 ? "rgba(154,114,56,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
+                  <tr key={r[0]} style={{ background: i < 3 ? "rgba(133,96,26,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
                     <td style={{ ...tableTD, fontWeight: 600 }}>{r[0]}</td>
                     <td style={{ ...tableTD, color: "var(--gold)", fontWeight: 600 }}>{r[1]}</td>
                     <td style={{ ...tableTD, fontSize: 12.5, color: "var(--ink2)" }}>{r[2]}</td>
@@ -2156,7 +2156,7 @@ function BelgiumProfilePage({ c }) {
       <section id="ai-explorer" className="pp-ai-explorer-band pp-no-print" style={{ background: "var(--panel)", color: "#fff", padding: "52px 0 36px" }}>
         <div style={sectionWrap} className="pp-section-wrap">
           <div style={{ maxWidth: 760, margin: "0 auto", textAlign: "center" }}>
-            <div style={{ fontSize: 11, fontWeight: 700, color: "var(--gold)", textTransform: "uppercase", letterSpacing: 2, marginBottom: 14 }}>Potatopedia AI &middot; Belgium</div>
+            <div style={{ fontSize: 11, fontWeight: 700, color: "var(--panel-gold)", textTransform: "uppercase", letterSpacing: 2, marginBottom: 14 }}>Potatopedia AI &middot; Belgium</div>
             <h2 style={{ fontSize: 32, fontWeight: 800, color: "#fff", margin: "0 0 12px", letterSpacing: -1, lineHeight: 1.2 }}>Ask Anything About Belgium&apos;s Potato Industry</h2>
             <p style={{ fontSize: 15, color: "rgba(255,255,255,0.7)", margin: "0", lineHeight: 1.6 }}>
               Get data-backed answers from our 5,657 data-point knowledge base &mdash; pre-filtered for Belgium.
@@ -2177,7 +2177,7 @@ function BelgiumProfilePage({ c }) {
           <h2 style={{ ...sectionTitle, textAlign: "left" }}>Compare with European Peers</h2>
           <div className="pp-india-comparable-grid" style={{ display: "grid", gridTemplateColumns: "repeat(4,1fr)", gap: 16, marginTop: 8 }}>
             {COUNTRIES.filter((x) => ["netherlands", "germany", "france", "united-kingdom"].includes(x.slug)).map((x) => (
-              <Link key={x.slug} href={"/country/" + x.slug} style={{ background: "var(--card)", borderRadius: 14, padding: "20px 16px", textAlign: "center", border: "1px solid var(--line)", textDecoration: "none", color: "inherit", transition: "border-color 0.15s" }}>
+              <Link key={x.slug} href={"/country/" + x.slug} style={{ background: "var(--card)", borderRadius: 3, padding: "20px 16px", textAlign: "center", border: "1px solid var(--line)", textDecoration: "none", color: "inherit", transition: "border-color 0.15s" }}>
                 <div style={{ fontSize: 36, marginBottom: 8 }}>{x.flag}</div>
                 <div style={{ fontSize: 14, fontWeight: 700, color: "var(--ink)", marginBottom: 4 }}>{x.name}</div>
                 <div style={{ fontSize: 22, color: "var(--gold)", fontWeight: 800, lineHeight: 1, fontVariantNumeric: "tabular-nums" }}>{x.prod}</div>
@@ -2200,14 +2200,14 @@ function BelgiumProfilePage({ c }) {
                   { slug: "global-potato-trade", title: "Global Potato Trade Statistics", desc: "$22.8B trade — Belgium leads frozen fries at 25-30% of global exports." },
                   { slug: "top-potato-producing-countries", title: "Top Potato Producing Countries 2025", desc: "FAOSTAT rankings — Belgium #18 by production but #1 in fry trade." },
                 ].map((a) => (
-                  <Link key={a.slug} href={"/knowledge/" + a.slug} style={{ background: "var(--card)", border: "1px solid var(--line)", borderRadius: 10, padding: "12px 16px", textDecoration: "none", color: "inherit", transition: "border-color 0.15s" }}>
+                  <Link key={a.slug} href={"/knowledge/" + a.slug} style={{ background: "var(--card)", border: "1px solid var(--line)", borderRadius: 3, padding: "12px 16px", textDecoration: "none", color: "inherit", transition: "border-color 0.15s" }}>
                     <div style={{ fontSize: 14, fontWeight: 600, color: "var(--ink)", marginBottom: 3 }}>{a.title}</div>
                     <div style={{ fontSize: 12.5, color: "var(--mute)", lineHeight: 1.5 }}>{a.desc}</div>
                   </Link>
                 ))}
               </div>
             </div>
-            <div className="pp-sources-block" style={{ background: "var(--paper)", border: "1px solid var(--line)", borderRadius: 10, padding: "20px 22px" }}>
+            <div className="pp-sources-block" style={{ background: "var(--paper)", border: "1px solid var(--line)", borderRadius: 3, padding: "20px 22px" }}>
               <h3 style={{ fontSize: 14, fontWeight: 700, color: "var(--gold)", textTransform: "uppercase", letterSpacing: 1.5, marginBottom: 14 }}>Sources</h3>
               <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: 8 }}>
                 <li style={{ fontSize: 12, color: "var(--ink2)", lineHeight: 1.55 }}><strong>FAOSTAT 2023</strong> — UN Food and Agriculture Organization production data</li>
@@ -2424,7 +2424,7 @@ function NetherlandsProfilePage({ c }) {
         @media (max-width: 480px) {
           .pp-vital-stats-grid { grid-template-columns: 1fr 1fr !important; gap: 8px !important; }
         }
-        .pp-share-bar-track { position: relative; height: 6px; background: rgba(154,114,56,0.08); border-radius: 3px; min-width: 80px; margin-top: 4px; }
+        .pp-share-bar-track { position: relative; height: 6px; background: rgba(133,96,26,0.08); border-radius: 3px; min-width: 80px; margin-top: 4px; }
         .pp-share-bar-fill { position: absolute; top: 0; left: 0; height: 100%; background: var(--accent-bg); border-radius: 3px; }
       `}</style>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
@@ -2474,18 +2474,18 @@ function NetherlandsProfilePage({ c }) {
       {/* S2 · Vital Stats */}
       <section className="pp-vital-stats" style={{ background: "var(--panel)", padding: "40px 0", color: "#fff" }}>
         <div style={sectionWrap} className="pp-section-wrap">
-          <div data-summary="true" className="pp-vital-stats-summary" style={{ background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.1)", borderLeft: "3px solid var(--gold)", borderRadius: "0 8px 8px 0", padding: "16px 20px", marginBottom: 28, fontSize: 14, lineHeight: 1.7, color: "#E5E5E5" }}>
+          <div data-summary="true" className="pp-vital-stats-summary" style={{ background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.1)", borderLeft: "3px solid var(--gold)", borderRadius: "0 3px 3px 0", padding: "16px 20px", marginBottom: 28, fontSize: 14, lineHeight: 1.7, color: "#E5E5E5" }}>
             <strong style={{ color: "#fff" }}>The Netherlands produced 6.5 million tonnes of potatoes in 2023</strong> on 158,000 hectares (Eurostat) at <strong>41.1 t/ha</strong> &mdash; nearly 2&times; the world average. The country is the <strong>world&apos;s #1 certified seed-potato exporter</strong>, capturing over 60% of the global market and 69.2% of intra-EU seed-potato trade by value. Annual seed exports total <strong>800,000 tonnes to 80+ countries</strong>. The breeding ecosystem &mdash; HZPC, Agrico, Meijer, Europlant, Danespo NL, STET Holland, plus hybrid pioneer Solynta and WUR public research &mdash; ships <strong>more new commercial potato varieties per year than any other country in the world</strong>. AVEBE produces 600,000 t of starch annually; Aviko, Farm Frites, and Lamb Weston Meijer dominate frozen-fry processing.
           </div>
           <div className="pp-vital-stats-grid" style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 16 }}>
             {stats.map((s, i) => (
-              <div key={i} className="pp-vital-stat-cell" style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 10, padding: "18px 16px" }}>
+              <div key={i} className="pp-vital-stat-cell" style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 3, padding: "18px 16px" }}>
                 <div className="pp-vital-stat-value" style={{ fontSize: 22, fontWeight: 800, color: "#fff", letterSpacing: -0.5, lineHeight: 1.15, fontVariantNumeric: "tabular-nums" }}>
                   {s.value}
-                  {s.positive && <span className="pp-delta-up" style={{ display: "inline-block", marginLeft: 8, fontSize: 9, fontWeight: 700, color: "var(--gold)", background: "rgba(154,114,56,0.12)", padding: "2px 6px", borderRadius: 3, verticalAlign: "middle" }}>EU</span>}
+                  {s.positive && <span className="pp-delta-up" style={{ display: "inline-block", marginLeft: 8, fontSize: 9, fontWeight: 700, color: "var(--panel-gold)", background: "rgba(133,96,26,0.12)", padding: "2px 6px", borderRadius: 3, verticalAlign: "middle" }}>EU</span>}
                 </div>
                 <div className="pp-vital-stat-label" style={{ fontSize: 10, fontWeight: 600, color: "rgba(255,255,255,0.55)", textTransform: "uppercase", letterSpacing: 1.2, marginTop: 8 }}>{s.label}</div>
-                <div className="pp-vital-stat-sub" style={{ fontSize: 11, color: "rgba(255,255,255,0.4)", marginTop: 4 }}>{s.sub}</div>
+                <div className="pp-vital-stat-sub" style={{ fontSize: 11, color: "#CFD2CB", marginTop: 4 }}>{s.sub}</div>
               </div>
             ))}
           </div>
@@ -2513,7 +2513,7 @@ function NetherlandsProfilePage({ c }) {
           <h2 style={sectionTitle}>Did you know?</h2>
           <div className="pp-quickfacts-grid" style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 16 }}>
             {quickFacts.map((f, i) => (
-              <div key={i} style={{ background: "var(--card)", border: "1px solid var(--line)", borderRadius: 10, padding: "16px 18px", fontSize: 13.5, color: "var(--ink2)", lineHeight: 1.55, display: "flex", gap: 10, alignItems: "flex-start" }}>
+              <div key={i} style={{ background: "var(--card)", border: "1px solid var(--line)", borderRadius: 3, padding: "16px 18px", fontSize: 13.5, color: "var(--ink2)", lineHeight: 1.55, display: "flex", gap: 10, alignItems: "flex-start" }}>
                 <span style={{ flexShrink: 0, color: "var(--gold)", fontWeight: 800, fontSize: 16, lineHeight: 1.3 }}>&#9642;</span>
                 <span>{f}</span>
               </div>
@@ -2532,7 +2532,7 @@ function NetherlandsProfilePage({ c }) {
               <thead><tr>{["Province", "Area / Role", "Segment", "Notes"].map((h) => <th key={h} style={tableTH}>{h}</th>)}</tr></thead>
               <tbody>
                 {provinceRows.map((r, i) => (
-                  <tr key={r[0]} style={{ background: i < 3 ? "rgba(154,114,56,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
+                  <tr key={r[0]} style={{ background: i < 3 ? "rgba(133,96,26,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
                     <td style={{ ...tableTD, fontWeight: i < 3 ? 700 : 500, color: "var(--ink)" }}>{r[0]}</td>
                     <td style={{ ...tableTD, color: i < 3 ? "var(--gold)" : "var(--ink)", fontWeight: 600 }}>{r[1]}</td>
                     <td style={tableTD}>{r[2]}</td>
@@ -2550,7 +2550,7 @@ function NetherlandsProfilePage({ c }) {
               <thead><tr>{["Segment", "Share of Area", "Share of Production", "Anchor"].map((h) => <th key={h} style={tableTH}>{h}</th>)}</tr></thead>
               <tbody>
                 {segmentRows.map((r, i) => (
-                  <tr key={r[0]} style={{ background: i % 2 === 0 ? "rgba(154,114,56,0.03)" : "#fff" }}>
+                  <tr key={r[0]} style={{ background: i % 2 === 0 ? "rgba(133,96,26,0.03)" : "var(--card)" }}>
                     <td style={{ ...tableTD, fontWeight: 600 }}>{r[0]}</td>
                     <td style={{ ...tableTD, color: "var(--gold)", fontWeight: 600 }}>{r[1]}</td>
                     <td style={tableTD}>{r[2]}</td>
@@ -2574,7 +2574,7 @@ function NetherlandsProfilePage({ c }) {
               <thead><tr>{["Metric", "Value", "Note"].map((h) => <th key={h} style={tableTH}>{h}</th>)}</tr></thead>
               <tbody>
                 {seedExportRows.map((r, i) => (
-                  <tr key={r[0]} style={{ background: i < 3 ? "rgba(154,114,56,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
+                  <tr key={r[0]} style={{ background: i < 3 ? "rgba(133,96,26,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
                     <td style={{ ...tableTD, fontWeight: 600 }}>{r[0]}</td>
                     <td style={{ ...tableTD, color: "var(--gold)", fontWeight: 600 }}>{r[1]}</td>
                     <td style={{ ...tableTD, fontSize: 12.5, color: "var(--mute)" }}>{r[2]}</td>
@@ -2599,7 +2599,7 @@ function NetherlandsProfilePage({ c }) {
               <thead><tr>{["Company / Institution", "Location", "Role", "Detail"].map((h) => <th key={h} style={tableTH}>{h}</th>)}</tr></thead>
               <tbody>
                 {breederRows.map((r, i) => (
-                  <tr key={r[0]} style={{ background: i < 3 ? "rgba(154,114,56,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
+                  <tr key={r[0]} style={{ background: i < 3 ? "rgba(133,96,26,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
                     <td style={{ ...tableTD, fontWeight: 600 }}>{r[0]}</td>
                     <td style={tableTD}>{r[1]}</td>
                     <td style={{ ...tableTD, color: "var(--gold)", fontWeight: 600 }}>{r[2]}</td>
@@ -2623,7 +2623,7 @@ function NetherlandsProfilePage({ c }) {
               <thead><tr>{["Variety", "Breeder", "Type", "Key Traits", "Market Position"].map((h) => <th key={h} style={tableTH}>{h}</th>)}</tr></thead>
               <tbody>
                 {varietyRows.map((r, i) => (
-                  <tr key={r[0]} style={{ background: i < 3 ? "rgba(154,114,56,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
+                  <tr key={r[0]} style={{ background: i < 3 ? "rgba(133,96,26,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
                     <td style={{ ...tableTD, fontWeight: 600, color: "var(--ink)" }}>{r[0]}</td>
                     <td style={tableTD}>{r[1]}</td>
                     <td style={{ ...tableTD, color: r[2].includes("Processing") || r[2].includes("Crisp") ? "var(--gold)" : "var(--ink)", fontWeight: 500 }}>{r[2]}</td>
@@ -2648,7 +2648,7 @@ function NetherlandsProfilePage({ c }) {
               <thead><tr>{["Company", "Location", "Activity", "Notes"].map((h) => <th key={h} style={tableTH}>{h}</th>)}</tr></thead>
               <tbody>
                 {processorRows.map((r, i) => (
-                  <tr key={r[0]} style={{ background: i < 3 ? "rgba(154,114,56,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
+                  <tr key={r[0]} style={{ background: i < 3 ? "rgba(133,96,26,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
                     <td style={{ ...tableTD, fontWeight: 600 }}>{r[0]}</td>
                     <td style={tableTD}>{r[1]}</td>
                     <td style={{ ...tableTD, color: "var(--gold)", fontWeight: 600 }}>{r[2]}</td>
@@ -2673,7 +2673,7 @@ function NetherlandsProfilePage({ c }) {
               <thead><tr>{["Category", "Direction", "Volume / Value", "Position", "Notes"].map((h) => <th key={h} style={tableTH}>{h}</th>)}</tr></thead>
               <tbody>
                 {tradeRows.map((r, i) => (
-                  <tr key={r[0] + i} style={{ background: i < 3 ? "rgba(154,114,56,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
+                  <tr key={r[0] + i} style={{ background: i < 3 ? "rgba(133,96,26,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
                     <td style={{ ...tableTD, fontWeight: 600 }}>{r[0]}</td>
                     <td style={tableTD}>{r[1]}</td>
                     <td style={{ ...tableTD, color: "var(--gold)", fontWeight: 600 }}>{r[2]}</td>
@@ -2708,7 +2708,7 @@ function NetherlandsProfilePage({ c }) {
               <thead><tr>{["Technology", "Adoption", "Reference", "Impact"].map((h) => <th key={h} style={tableTH}>{h}</th>)}</tr></thead>
               <tbody>
                 {techRows.map((r, i) => (
-                  <tr key={r[0]} style={{ background: i < 3 ? "rgba(154,114,56,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
+                  <tr key={r[0]} style={{ background: i < 3 ? "rgba(133,96,26,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
                     <td style={{ ...tableTD, fontWeight: 600 }}>{r[0]}</td>
                     <td style={tableTD}>{r[1]}</td>
                     <td style={{ ...tableTD, fontSize: 12.5, color: "var(--mute)" }}>{r[2]}</td>
@@ -2732,7 +2732,7 @@ function NetherlandsProfilePage({ c }) {
               <thead><tr>{["Challenge", "Magnitude", "Driver / Note"].map((h) => <th key={h} style={tableTH}>{h}</th>)}</tr></thead>
               <tbody>
                 {challengeRows.map((r, i) => (
-                  <tr key={r[0]} style={{ background: i < 3 ? "rgba(154,114,56,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
+                  <tr key={r[0]} style={{ background: i < 3 ? "rgba(133,96,26,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
                     <td style={{ ...tableTD, fontWeight: 600 }}>{r[0]}</td>
                     <td style={{ ...tableTD, color: "var(--gold)", fontWeight: 600 }}>{r[1]}</td>
                     <td style={{ ...tableTD, fontSize: 12.5, color: "var(--ink2)" }}>{r[2]}</td>
@@ -2748,7 +2748,7 @@ function NetherlandsProfilePage({ c }) {
       <section id="ai-explorer" className="pp-ai-explorer-band pp-no-print" style={{ background: "var(--panel)", color: "#fff", padding: "52px 0 36px" }}>
         <div style={sectionWrap} className="pp-section-wrap">
           <div style={{ maxWidth: 760, margin: "0 auto", textAlign: "center" }}>
-            <div style={{ fontSize: 11, fontWeight: 700, color: "var(--gold)", textTransform: "uppercase", letterSpacing: 2, marginBottom: 14 }}>Potatopedia AI &middot; Netherlands</div>
+            <div style={{ fontSize: 11, fontWeight: 700, color: "var(--panel-gold)", textTransform: "uppercase", letterSpacing: 2, marginBottom: 14 }}>Potatopedia AI &middot; Netherlands</div>
             <h2 style={{ fontSize: 32, fontWeight: 800, color: "#fff", margin: "0 0 12px", letterSpacing: -1, lineHeight: 1.2 }}>Ask Anything About the Netherlands&apos; Potato Industry</h2>
             <p style={{ fontSize: 15, color: "rgba(255,255,255,0.7)", margin: "0", lineHeight: 1.6 }}>
               Get data-backed answers from our 5,657 data-point knowledge base &mdash; pre-filtered for Netherlands.
@@ -2770,7 +2770,7 @@ function NetherlandsProfilePage({ c }) {
           <h2 style={{ ...sectionTitle, textAlign: "left" }}>Compare with European Peers</h2>
           <div className="pp-india-comparable-grid" style={{ display: "grid", gridTemplateColumns: "repeat(4,1fr)", gap: 16, marginTop: 8 }}>
             {COUNTRIES.filter((x) => ["belgium", "germany", "france", "united-kingdom"].includes(x.slug)).map((x) => (
-              <Link key={x.slug} href={"/country/" + x.slug} style={{ background: "var(--card)", borderRadius: 14, padding: "20px 16px", textAlign: "center", border: "1px solid var(--line)", textDecoration: "none", color: "inherit", transition: "border-color 0.15s" }}>
+              <Link key={x.slug} href={"/country/" + x.slug} style={{ background: "var(--card)", borderRadius: 3, padding: "20px 16px", textAlign: "center", border: "1px solid var(--line)", textDecoration: "none", color: "inherit", transition: "border-color 0.15s" }}>
                 <div style={{ fontSize: 36, marginBottom: 8 }}>{x.flag}</div>
                 <div style={{ fontSize: 14, fontWeight: 700, color: "var(--ink)", marginBottom: 4 }}>{x.name}</div>
                 <div style={{ fontSize: 22, color: "var(--gold)", fontWeight: 800, lineHeight: 1, fontVariantNumeric: "tabular-nums" }}>{x.prod}</div>
@@ -2794,14 +2794,14 @@ function NetherlandsProfilePage({ c }) {
                   { slug: "how-potatoes-are-processed", title: "How Potatoes Are Processed: Farm to Fry", desc: "Frozen fries, chips, starch — Aviko, Farm Frites, AVEBE in context." },
                   { slug: "top-potato-producing-countries", title: "Top Potato Producing Countries 2025", desc: "Netherlands #3 in EU; punches above its weight in trade." },
                 ].map((a) => (
-                  <Link key={a.slug} href={"/knowledge/" + a.slug} style={{ background: "var(--card)", border: "1px solid var(--line)", borderRadius: 10, padding: "12px 16px", textDecoration: "none", color: "inherit", transition: "border-color 0.15s" }}>
+                  <Link key={a.slug} href={"/knowledge/" + a.slug} style={{ background: "var(--card)", border: "1px solid var(--line)", borderRadius: 3, padding: "12px 16px", textDecoration: "none", color: "inherit", transition: "border-color 0.15s" }}>
                     <div style={{ fontSize: 14, fontWeight: 600, color: "var(--ink)", marginBottom: 3 }}>{a.title}</div>
                     <div style={{ fontSize: 12.5, color: "var(--mute)", lineHeight: 1.5 }}>{a.desc}</div>
                   </Link>
                 ))}
               </div>
             </div>
-            <div className="pp-sources-block" style={{ background: "var(--paper)", border: "1px solid var(--line)", borderRadius: 10, padding: "20px 22px" }}>
+            <div className="pp-sources-block" style={{ background: "var(--paper)", border: "1px solid var(--line)", borderRadius: 3, padding: "20px 22px" }}>
               <h3 style={{ fontSize: 14, fontWeight: 700, color: "var(--gold)", textTransform: "uppercase", letterSpacing: 1.5, marginBottom: 14 }}>Sources</h3>
               <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: 8 }}>
                 <li style={{ fontSize: 12, color: "var(--ink2)", lineHeight: 1.55 }}><strong>FAOSTAT 2022/2023</strong> — UN Food and Agriculture Organization production and trade data</li>
@@ -3023,7 +3023,7 @@ function UnitedStatesProfilePage({ c }) {
         @media (max-width: 480px) {
           .pp-vital-stats-grid { grid-template-columns: 1fr 1fr !important; gap: 8px !important; }
         }
-        .pp-share-bar-track { position: relative; height: 6px; background: rgba(154,114,56,0.08); border-radius: 3px; min-width: 80px; margin-top: 4px; }
+        .pp-share-bar-track { position: relative; height: 6px; background: rgba(133,96,26,0.08); border-radius: 3px; min-width: 80px; margin-top: 4px; }
         .pp-share-bar-fill { position: absolute; top: 0; left: 0; height: 100%; background: var(--accent-bg); border-radius: 3px; }
       `}</style>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
@@ -3072,18 +3072,18 @@ function UnitedStatesProfilePage({ c }) {
       {/* S2 · Vital Stats */}
       <section className="pp-vital-stats" style={{ background: "var(--panel)", padding: "40px 0", color: "#fff" }}>
         <div style={sectionWrap} className="pp-section-wrap">
-          <div data-summary="true" className="pp-vital-stats-summary" style={{ background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.1)", borderLeft: "3px solid var(--gold)", borderRadius: "0 8px 8px 0", padding: "16px 20px", marginBottom: 28, fontSize: 14, lineHeight: 1.7, color: "#E5E5E5" }}>
+          <div data-summary="true" className="pp-vital-stats-summary" style={{ background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.1)", borderLeft: "3px solid var(--gold)", borderRadius: "0 3px 3px 0", padding: "16px 20px", marginBottom: 28, fontSize: 14, lineHeight: 1.7, color: "#E5E5E5" }}>
             <strong style={{ color: "#fff" }}>The United States produced 18.94 million tonnes (417.6 million cwt) of potatoes in 2025</strong> on 903,200 acres (about 365,500 ha) at <strong>462 cwt/acre (about 51.8 t/ha) &mdash; the world&apos;s highest commercial yield</strong> (USDA NASS Potatoes 2025 Summary, Sept 2026). The crop&apos;s value of production was <strong>$4.51 billion</strong>; processors bought <strong>267 million cwt</strong> from the 13 estimating states. <strong>Idaho leads at 33.5%</strong> of national production (6.35 M t), followed by Washington at 21.8% (4.13 M t). Total potato exports reached a record <strong>$2.3 billion</strong> in July 2023 – June 2024 (+4% YoY), led by frozen French fries to Japan, Mexico, and South Korea. Russet Burbank, selected in 1876, still occupies ~40% of US acreage; Lamb Weston, Simplot, and McCain together control ~70% of the global frozen-fry market.
           </div>
           <div className="pp-vital-stats-grid" style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 16 }}>
             {stats.map((s, i) => (
-              <div key={i} className="pp-vital-stat-cell" style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 10, padding: "18px 16px" }}>
+              <div key={i} className="pp-vital-stat-cell" style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 3, padding: "18px 16px" }}>
                 <div className="pp-vital-stat-value" style={{ fontSize: 22, fontWeight: 800, color: "#fff", letterSpacing: -0.5, lineHeight: 1.15, fontVariantNumeric: "tabular-nums" }}>
                   {s.value}
-                  {s.positive && <span className="pp-delta-up" style={{ display: "inline-block", marginLeft: 8, fontSize: 9, fontWeight: 700, color: "var(--gold)", background: "rgba(154,114,56,0.12)", padding: "2px 6px", borderRadius: 3, verticalAlign: "middle" }}>RECORD</span>}
+                  {s.positive && <span className="pp-delta-up" style={{ display: "inline-block", marginLeft: 8, fontSize: 9, fontWeight: 700, color: "var(--panel-gold)", background: "rgba(133,96,26,0.12)", padding: "2px 6px", borderRadius: 3, verticalAlign: "middle" }}>RECORD</span>}
                 </div>
                 <div className="pp-vital-stat-label" style={{ fontSize: 10, fontWeight: 600, color: "rgba(255,255,255,0.55)", textTransform: "uppercase", letterSpacing: 1.2, marginTop: 8 }}>{s.label}</div>
-                <div className="pp-vital-stat-sub" style={{ fontSize: 11, color: "rgba(255,255,255,0.4)", marginTop: 4 }}>{s.sub}</div>
+                <div className="pp-vital-stat-sub" style={{ fontSize: 11, color: "#CFD2CB", marginTop: 4 }}>{s.sub}</div>
               </div>
             ))}
           </div>
@@ -3111,7 +3111,7 @@ function UnitedStatesProfilePage({ c }) {
           <h2 style={sectionTitle}>Did you know?</h2>
           <div className="pp-quickfacts-grid" style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 16 }}>
             {quickFacts.map((f, i) => (
-              <div key={i} style={{ background: "var(--card)", border: "1px solid var(--line)", borderRadius: 10, padding: "16px 18px", fontSize: 13.5, color: "var(--ink2)", lineHeight: 1.55, display: "flex", gap: 10, alignItems: "flex-start" }}>
+              <div key={i} style={{ background: "var(--card)", border: "1px solid var(--line)", borderRadius: 3, padding: "16px 18px", fontSize: 13.5, color: "var(--ink2)", lineHeight: 1.55, display: "flex", gap: 10, alignItems: "flex-start" }}>
                 <span style={{ flexShrink: 0, color: "var(--gold)", fontWeight: 800, fontSize: 16, lineHeight: 1.3 }}>&#9642;</span>
                 <span>{f}</span>
               </div>
@@ -3130,7 +3130,7 @@ function UnitedStatesProfilePage({ c }) {
               <thead><tr>{["State", "Production (M t)", "M cwt", "% of US", "Region", "Dominant Varieties"].map((h, idx) => <th key={h} style={{ ...tableTH, width: idx === 3 ? "16%" : undefined }}>{h}</th>)}</tr></thead>
               <tbody>
                 {stateRows.map((r, i) => (
-                  <tr key={r[0]} style={{ background: i < 3 ? "rgba(154,114,56,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
+                  <tr key={r[0]} style={{ background: i < 3 ? "rgba(133,96,26,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
                     <td style={{ ...tableTD, fontWeight: i < 3 ? 700 : 500, color: "var(--ink)" }}>{r[0]}</td>
                     <td style={{ ...tableTD, color: i < 3 ? "var(--gold)" : "var(--ink)", fontWeight: 600 }}>{r[1]}</td>
                     <td style={tableTD}>{r[2]}</td>
@@ -3173,7 +3173,7 @@ function UnitedStatesProfilePage({ c }) {
               <thead><tr>{["Variety", "Year / Breeder", "Type", "Key States", "Acreage Share", "Notes"].map((h) => <th key={h} style={tableTH}>{h}</th>)}</tr></thead>
               <tbody>
                 {varietyRows.map((r, i) => (
-                  <tr key={r[0]} style={{ background: i < 3 ? "rgba(154,114,56,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
+                  <tr key={r[0]} style={{ background: i < 3 ? "rgba(133,96,26,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
                     <td style={{ ...tableTD, fontWeight: 600, color: "var(--ink)" }}>{r[0]}</td>
                     <td style={tableTD}>{r[1]}</td>
                     <td style={{ ...tableTD, color: r[2].includes("Processing") || r[2].includes("Chip") ? "var(--gold)" : "var(--ink)", fontWeight: 500 }}>{r[2]}</td>
@@ -3213,7 +3213,7 @@ function UnitedStatesProfilePage({ c }) {
               <thead><tr>{["Company", "Headquarters", "Activity", "Notes"].map((h) => <th key={h} style={tableTH}>{h}</th>)}</tr></thead>
               <tbody>
                 {processorRows.map((r, i) => (
-                  <tr key={r[0]} style={{ background: i < 3 ? "rgba(154,114,56,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
+                  <tr key={r[0]} style={{ background: i < 3 ? "rgba(133,96,26,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
                     <td style={{ ...tableTD, fontWeight: 600 }}>{r[0]}</td>
                     <td style={tableTD}>{r[1]}</td>
                     <td style={{ ...tableTD, color: "var(--gold)", fontWeight: 600 }}>{r[2]}</td>
@@ -3238,7 +3238,7 @@ function UnitedStatesProfilePage({ c }) {
               <thead><tr>{["Category", "Direction", "Value / Volume", "Top Markets", "Notes"].map((h) => <th key={h} style={tableTH}>{h}</th>)}</tr></thead>
               <tbody>
                 {tradeRows.map((r, i) => (
-                  <tr key={r[0] + i} style={{ background: i < 3 ? "rgba(154,114,56,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
+                  <tr key={r[0] + i} style={{ background: i < 3 ? "rgba(133,96,26,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
                     <td style={{ ...tableTD, fontWeight: 600 }}>{r[0]}</td>
                     <td style={tableTD}>{r[1]}</td>
                     <td style={{ ...tableTD, color: "var(--gold)", fontWeight: 600 }}>{r[2]}</td>
@@ -3263,7 +3263,7 @@ function UnitedStatesProfilePage({ c }) {
               <thead><tr>{["Use Category", "Share of US Crop", "Notes"].map((h) => <th key={h} style={tableTH}>{h}</th>)}</tr></thead>
               <tbody>
                 {consumptionRows.map((r, i) => (
-                  <tr key={r[0]} style={{ background: i < 3 ? "rgba(154,114,56,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
+                  <tr key={r[0]} style={{ background: i < 3 ? "rgba(133,96,26,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
                     <td style={{ ...tableTD, fontWeight: 600 }}>{r[0]}</td>
                     <td style={{ ...tableTD, color: "var(--gold)", fontWeight: 600 }}>{r[1]}</td>
                     <td style={{ ...tableTD, fontSize: 12.5, color: "var(--mute)" }}>{r[2]}</td>
@@ -3298,7 +3298,7 @@ function UnitedStatesProfilePage({ c }) {
               <thead><tr>{["Certification Agency", "State", "Notes"].map((h) => <th key={h} style={tableTH}>{h}</th>)}</tr></thead>
               <tbody>
                 {seedSystemRows.map((r, i) => (
-                  <tr key={r[0]} style={{ background: i < 3 ? "rgba(154,114,56,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
+                  <tr key={r[0]} style={{ background: i < 3 ? "rgba(133,96,26,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
                     <td style={{ ...tableTD, fontWeight: 600 }}>{r[0]}</td>
                     <td style={tableTD}>{r[1]}</td>
                     <td style={{ ...tableTD, fontSize: 12.5, color: "var(--mute)" }}>{r[2]}</td>
@@ -3321,7 +3321,7 @@ function UnitedStatesProfilePage({ c }) {
               <thead><tr>{["Challenge", "Magnitude", "Driver / Note"].map((h) => <th key={h} style={tableTH}>{h}</th>)}</tr></thead>
               <tbody>
                 {challengeRows.map((r, i) => (
-                  <tr key={r[0]} style={{ background: i < 3 ? "rgba(154,114,56,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
+                  <tr key={r[0]} style={{ background: i < 3 ? "rgba(133,96,26,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
                     <td style={{ ...tableTD, fontWeight: 600 }}>{r[0]}</td>
                     <td style={{ ...tableTD, color: "var(--gold)", fontWeight: 600 }}>{r[1]}</td>
                     <td style={{ ...tableTD, fontSize: 12.5, color: "var(--ink2)" }}>{r[2]}</td>
@@ -3338,7 +3338,7 @@ function UnitedStatesProfilePage({ c }) {
       <section id="ai-explorer" className="pp-ai-explorer-band pp-no-print" style={{ background: "var(--panel)", color: "#fff", padding: "52px 0 36px" }}>
         <div style={sectionWrap} className="pp-section-wrap">
           <div style={{ maxWidth: 760, margin: "0 auto", textAlign: "center" }}>
-            <div style={{ fontSize: 11, fontWeight: 700, color: "var(--gold)", textTransform: "uppercase", letterSpacing: 2, marginBottom: 14 }}>Potatopedia AI &middot; United States</div>
+            <div style={{ fontSize: 11, fontWeight: 700, color: "var(--panel-gold)", textTransform: "uppercase", letterSpacing: 2, marginBottom: 14 }}>Potatopedia AI &middot; United States</div>
             <h2 style={{ fontSize: 32, fontWeight: 800, color: "#fff", margin: "0 0 12px", letterSpacing: -1, lineHeight: 1.2 }}>Ask Anything About the US Potato Industry</h2>
             <p style={{ fontSize: 15, color: "rgba(255,255,255,0.7)", margin: "0", lineHeight: 1.6 }}>
               Get data-backed answers from our 5,657 data-point knowledge base &mdash; pre-filtered for the United States.
@@ -3360,7 +3360,7 @@ function UnitedStatesProfilePage({ c }) {
           <h2 style={{ ...sectionTitle, textAlign: "left" }}>Compare with Global Peers</h2>
           <div className="pp-india-comparable-grid" style={{ display: "grid", gridTemplateColumns: "repeat(4,1fr)", gap: 16, marginTop: 8 }}>
             {COUNTRIES.filter((x) => ["canada", "china", "india", "netherlands", "belgium", "germany", "france", "russia"].includes(x.slug)).slice(0, 4).map((x) => (
-              <Link key={x.slug} href={"/country/" + x.slug} style={{ background: "var(--card)", borderRadius: 14, padding: "20px 16px", textAlign: "center", border: "1px solid var(--line)", textDecoration: "none", color: "inherit", transition: "border-color 0.15s" }}>
+              <Link key={x.slug} href={"/country/" + x.slug} style={{ background: "var(--card)", borderRadius: 3, padding: "20px 16px", textAlign: "center", border: "1px solid var(--line)", textDecoration: "none", color: "inherit", transition: "border-color 0.15s" }}>
                 <div style={{ fontSize: 36, marginBottom: 8 }}>{x.flag}</div>
                 <div style={{ fontSize: 14, fontWeight: 700, color: "var(--ink)", marginBottom: 4 }}>{x.name}</div>
                 <div style={{ fontSize: 22, color: "var(--gold)", fontWeight: 800, lineHeight: 1, fontVariantNumeric: "tabular-nums" }}>{x.prod}</div>
@@ -3386,14 +3386,14 @@ function UnitedStatesProfilePage({ c }) {
                   { slug: "top-potato-producing-countries", title: "Top Potato Producing Countries 2025", desc: "FAOSTAT 2024 rankings: USA #4 by production, among the highest yields." },
                   { slug: "global-potato-trade", title: "Global Potato Trade Statistics", desc: "$22.8B trade — USA at $2.3B record exports (frozen-fry-led)." },
                 ].map((a) => (
-                  <Link key={a.slug} href={"/knowledge/" + a.slug} style={{ background: "var(--card)", border: "1px solid var(--line)", borderRadius: 10, padding: "12px 16px", textDecoration: "none", color: "inherit", transition: "border-color 0.15s" }}>
+                  <Link key={a.slug} href={"/knowledge/" + a.slug} style={{ background: "var(--card)", border: "1px solid var(--line)", borderRadius: 3, padding: "12px 16px", textDecoration: "none", color: "inherit", transition: "border-color 0.15s" }}>
                     <div style={{ fontSize: 14, fontWeight: 600, color: "var(--ink)", marginBottom: 3 }}>{a.title}</div>
                     <div style={{ fontSize: 12.5, color: "var(--mute)", lineHeight: 1.5 }}>{a.desc}</div>
                   </Link>
                 ))}
               </div>
             </div>
-            <div className="pp-sources-block" style={{ background: "var(--paper)", border: "1px solid var(--line)", borderRadius: 10, padding: "20px 22px" }}>
+            <div className="pp-sources-block" style={{ background: "var(--paper)", border: "1px solid var(--line)", borderRadius: 3, padding: "20px 22px" }}>
               <h3 style={{ fontSize: 14, fontWeight: 700, color: "var(--gold)", textTransform: "uppercase", letterSpacing: 1.5, marginBottom: 14 }}>Sources</h3>
               <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: 8 }}>
                 <li style={{ fontSize: 12, color: "var(--ink2)", lineHeight: 1.55 }}><strong>USDA NASS</strong> &mdash; Potatoes 2024 Summary; state-level production and farm-gate value</li>
@@ -3444,10 +3444,10 @@ function KenyaProfilePage({ c }) {
   const sTh = { padding: "10px 12px", textAlign: "left", background: "var(--accent-bg)", color: "#fff", fontSize: 13, fontWeight: 700 };
   const sTd = { padding: "9px 12px", fontSize: 14, borderBottom: "1px solid var(--line)" };
   const sSource = { fontSize: 12, color: "var(--mute2)", marginTop: 8, marginBottom: 0, fontStyle: "italic" };
-  const cardWrap = { background: "var(--card)", border: "1px solid var(--line)", borderRadius: 14, padding: "26px 28px 22px", marginBottom: 18 };
+  const cardWrap = { background: "var(--card)", border: "1px solid var(--line)", borderRadius: 3, padding: "26px 28px 22px", marginBottom: 18 };
   const linkRed = { color: "var(--gold)", textDecoration: "none", fontWeight: 600 };
   const linkPlain = { color: "var(--gold)", textDecoration: "none" };
-  const qfBox = { background: "var(--paper)", border: "1px solid var(--line)", borderRadius: 10, padding: "14px 18px", marginBottom: 16 };
+  const qfBox = { background: "var(--paper)", border: "1px solid var(--line)", borderRadius: 3, padding: "14px 18px", marginBottom: 16 };
   const qfTitle = { fontSize: 10, fontWeight: 700, color: "var(--gold)", textTransform: "uppercase", letterSpacing: 1.5, marginBottom: 8 };
 
   const QuickFacts = ({ items }) => (
@@ -3461,9 +3461,9 @@ function KenyaProfilePage({ c }) {
 
   const StatCallout = ({ number, unit, context, source }) => (
     <>
-      <style>{`.pp-ke-cb{display:flex;gap:18px;align-items:flex-start;margin:22px 0}.pp-ke-cbm{display:none}@media(max-width:640px){.pp-ke-cb{display:none!important}.pp-ke-cbm{display:block!important;margin:22px 0;border-left: 4px solid var(--gold);border-radius:0 10px 10px 0;background: var(--paper);padding:16px 18px}}`}</style>
+      <style>{`.pp-ke-cb{display:flex;gap:18px;align-items:flex-start;margin:22px 0}.pp-ke-cbm{display:none}@media(max-width:640px){.pp-ke-cb{display:none!important}.pp-ke-cbm{display:block!important;margin:22px 0;border-left: 4px solid var(--gold);border-radius:0 3px 3px 0;background: var(--paper);padding:16px 18px}}`}</style>
       <div className="pp-ke-cb">
-        <div style={{ background: "var(--accent-bg)", borderRadius: 12, padding: "18px 22px", minWidth: 110, textAlign: "center", flexShrink: 0 }}>
+        <div style={{ background: "var(--accent-bg)", borderRadius: 3, padding: "18px 22px", minWidth: 110, textAlign: "center", flexShrink: 0 }}>
           <div style={{ fontSize: 24, fontWeight: 800, color: "#fff", lineHeight: 1 }}>{number}</div>
           {unit && <div style={{ fontSize: 11, color: "rgba(255,255,255,0.7)", marginTop: 4, textTransform: "uppercase" }}>{unit}</div>}
         </div>
@@ -3568,11 +3568,11 @@ function KenyaProfilePage({ c }) {
 
       {/* HERO with WPC 2026 callout */}
       <style>{`
-        .pp-ke-hero { padding: 56px 24px 40px; background: var(--paper); position: relative; overflow: hidden; border-bottom: 1px solid var(--line); background-image: repeating-linear-gradient(0deg, rgba(154,114,56,0.04) 0, rgba(154,114,56,0.04) 1px, transparent 1px, transparent 60px), repeating-linear-gradient(90deg, rgba(154,114,56,0.04) 0, rgba(154,114,56,0.04) 1px, transparent 1px, transparent 60px); }
-        .pp-ke-wpc-banner { background: var(--accent-bg); color: #fff; border-radius: 14px; padding: 18px 22px; margin-top: 20px; display: flex; gap: 16px; align-items: center; box-shadow: 0 8px 24px rgba(154,114,56,0.18); }
-        .pp-ke-wpc-banner .pp-ke-wpc-badge { background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.3); border-radius: 8px; padding: 8px 14px; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 1.6; flex-shrink: 0; }
+        .pp-ke-hero { padding: 56px 24px 40px; background: var(--paper); position: relative; overflow: hidden; border-bottom: 1px solid var(--line); background-image: repeating-linear-gradient(0deg, rgba(133,96,26,0.04) 0, rgba(133,96,26,0.04) 1px, transparent 1px, transparent 60px), repeating-linear-gradient(90deg, rgba(133,96,26,0.04) 0, rgba(133,96,26,0.04) 1px, transparent 1px, transparent 60px); }
+        .pp-ke-wpc-banner { background: var(--accent-bg); color: #fff; border-radius: 3px; padding: 18px 22px; margin-top: 20px; display: flex; gap: 16px; align-items: center; box-shadow: 0 8px 24px rgba(133,96,26,0.18); }
+        .pp-ke-wpc-banner .pp-ke-wpc-badge { background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.3); border-radius: 3px; padding: 8px 14px; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 1.6; flex-shrink: 0; }
         .pp-ke-wpc-banner .pp-ke-wpc-text { flex: 1; line-height: 1.4; }
-        .pp-ke-wpc-banner .pp-ke-wpc-cta { background: var(--card); color: var(--gold); border-radius: 10px; padding: 10px 18px; font-size: 13px; font-weight: 800; text-decoration: none; flex-shrink: 0; white-space: nowrap; }
+        .pp-ke-wpc-banner .pp-ke-wpc-cta { background: var(--card); color: var(--gold); border-radius: 3px; padding: 10px 18px; font-size: 13px; font-weight: 800; text-decoration: none; flex-shrink: 0; white-space: nowrap; }
         @media (max-width: 768px) { .pp-ke-hero { padding: 40px 20px 32px; } .pp-ke-wpc-banner { flex-direction: column; align-items: flex-start; text-align: left; } }
       `}</style>
       <section className="pp-ke-hero">
@@ -3586,7 +3586,7 @@ function KenyaProfilePage({ c }) {
             <span style={{ color: "var(--gold)", fontWeight: 700 }}>Kenya {c.flag}</span>
           </div>
           <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap", marginBottom: 14 }}>
-            <span style={{ display: "inline-block", fontSize: 10, fontWeight: 700, color: "var(--gold)", textTransform: "uppercase", letterSpacing: 1.5, background: "rgba(154,114,56,0.06)", padding: "4px 12px", borderRadius: 10 }}>Kenya · Africa &amp; Middle East</span>
+            <span style={{ display: "inline-block", fontSize: 10, fontWeight: 700, color: "var(--gold)", textTransform: "uppercase", letterSpacing: 1.5, background: "rgba(133,96,26,0.06)", padding: "4px 12px", borderRadius: 3 }}>Kenya · Africa &amp; Middle East</span>
             <span style={{ fontSize: 12, color: "var(--mute2)" }}>·</span>
             <span style={{ fontSize: 12, color: "var(--mute2)" }}>Updated {UPDATED_SHORT}</span>
             <span style={{ fontSize: 12, color: "var(--mute2)" }}>·</span>
@@ -3622,14 +3622,14 @@ function KenyaProfilePage({ c }) {
           ]} />
 
           {/* Definitive Answer */}
-          <div data-summary="true" style={{ background: "rgba(154,114,56,0.03)", border: "1px solid rgba(154,114,56,0.12)", borderLeft: "4px solid var(--gold)", borderRadius: "0 12px 12px 0", padding: "22px 28px", marginBottom: 22, fontSize: 16, color: "var(--ink2)", lineHeight: 1.75 }}>
+          <div data-summary="true" style={{ background: "rgba(133,96,26,0.03)", border: "1px solid rgba(133,96,26,0.12)", borderLeft: "4px solid var(--gold)", borderRadius: "0 3px 3px 0", padding: "22px 28px", marginBottom: 22, fontSize: 16, color: "var(--ink2)", lineHeight: 1.75 }}>
             <p style={{ margin: 0 }}>
               <strong>Kenya is East Africa&apos;s largest potato producer, with 2.19 million tonnes from 225,948 hectares (FAOSTAT 2024).</strong> Nyandarua County alone delivers ~35% of national output, anchoring Kenya&apos;s &quot;potato basket&quot; on the Aberdare slopes and Kinangop plateau. The Shangi variety dominates 50–70% of cultivated area. State-average yield of 9.68 t/ha is well below the country&apos;s 30–40 t/ha potential — driven by a severe seed crisis where only 2–5% of seed planted is formally certified. Naivasha hosts the 13th World Potato Congress in October 2026.
             </p>
           </div>
 
           {/* Key Stat Strip */}
-          <style>{`.pp-ke-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;background: var(--panel);border-radius:12px;padding:26px 22px;margin-bottom:24px}@media(max-width:768px){.pp-ke-stats{grid-template-columns:repeat(2,1fr)!important;gap:18px!important;padding:22px 18px!important}}@media(max-width:400px){.pp-ke-stats{grid-template-columns:1fr!important}}`}</style>
+          <style>{`.pp-ke-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;background: var(--panel);border-radius:3px;padding:26px 22px;margin-bottom:24px}@media(max-width:768px){.pp-ke-stats{grid-template-columns:repeat(2,1fr)!important;gap:18px!important;padding:22px 18px!important}}@media(max-width:400px){.pp-ke-stats{grid-template-columns:1fr!important}}`}</style>
           <div className="pp-ke-stats">
             {[
               { v: "2.19M t", l: "Annual production" },
@@ -3645,7 +3645,7 @@ function KenyaProfilePage({ c }) {
           </div>
 
           {/* TOC */}
-          <details style={{ background: "var(--paper)", border: "1px solid var(--line)", borderRadius: 10, padding: "12px 18px", marginBottom: 28 }}>
+          <details style={{ background: "var(--paper)", border: "1px solid var(--line)", borderRadius: 3, padding: "12px 18px", marginBottom: 28 }}>
             <summary style={{ cursor: "pointer", listStyle: "none", display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: 13, fontWeight: 600, color: "var(--mute)" }}>
               <span>In this article (11 sections)</span><span style={{ fontSize: 10, color: "var(--mute3)" }}>▾</span>
             </summary>
@@ -3691,7 +3691,7 @@ function KenyaProfilePage({ c }) {
                 <thead><tr>{["County", "Region", "Share / rank", "Key growing areas", "Top varieties"].map((h) => <th key={h} style={sTh}>{h}</th>)}</tr></thead>
                 <tbody>
                   {counties.map((r, i) => (
-                    <tr key={r[0]} style={{ background: i < 3 ? "rgba(154,114,56,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
+                    <tr key={r[0]} style={{ background: i < 3 ? "rgba(133,96,26,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
                       <td style={{ ...sTd, fontWeight: i < 3 ? 700 : 600 }}>{r[0]}</td>
                       <td style={sTd}>{r[1]}</td>
                       <td style={sTd} data-stat-type="county-share" data-stat-source="KEPHIS">{r[2]}</td>
@@ -3802,7 +3802,7 @@ function KenyaProfilePage({ c }) {
           </section>
 
           {/* Card 10 — WPC 2026 (also linked from hero) */}
-          <section id="wpc-2026" data-card="wpc-2026" style={{ ...cardWrap, background: "linear-gradient(135deg, rgba(154,114,56,0.04), rgba(154,114,56,0.01))", borderTop: "4px solid var(--gold)" }}>
+          <section id="wpc-2026" data-card="wpc-2026" style={{ ...cardWrap, background: "linear-gradient(135deg, rgba(133,96,26,0.04), rgba(133,96,26,0.01))", borderTop: "4px solid var(--gold)" }}>
             <div style={{ fontSize: 11, fontWeight: 800, color: "var(--gold)", textTransform: "uppercase", letterSpacing: 2, marginBottom: 8 }}>Host Country 2026</div>
             <h2 style={sH2}>Why is Kenya hosting the World Potato Congress 2026?</h2>
             <p style={sIntro}>Naivasha, Kenya hosts the 13th World Potato Congress at Sawela Lodges on Lake Naivasha, October 26–30, 2026 — the first time WPC has been hosted in East Africa (NPCK; FreshCrop Limited; wpc2026kenya.com). The congress is jointly organised by the National Potato Council of Kenya (NPCK) and FreshCrop Limited under the theme &quot;Global Potato Partnership for Enhanced Food Systems, Nutrition Security and Trade&quot; — a programmatic emphasis on food security, smallholder livelihoods, and South-South cooperation that distinguishes WPC 2026 from prior editions.</p>
@@ -3830,7 +3830,7 @@ function KenyaProfilePage({ c }) {
           </section>
 
           {/* Source Block */}
-          <div style={{ padding: "16px 20px", background: "var(--paper)", borderRadius: 10, marginTop: 28, marginBottom: 8 }}>
+          <div style={{ padding: "16px 20px", background: "var(--paper)", borderRadius: 3, marginTop: 28, marginBottom: 8 }}>
             <div style={qfTitle}>Sources</div>
             {[
               "FAOSTAT 2024 — production, area, yield statistics for Kenya",
@@ -3853,7 +3853,7 @@ function KenyaProfilePage({ c }) {
             <h2 style={{ fontSize: 22, fontWeight: 700, color: "var(--ink)", marginBottom: 14 }}>Frequently Asked Questions</h2>
             <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
               {faqItems.map((item, i) => (
-                <details key={i} style={{ padding: "16px 20px", borderRadius: 12, border: "1px solid var(--line)", background: "var(--paper)" }}>
+                <details key={i} style={{ padding: "16px 20px", borderRadius: 3, border: "1px solid var(--line)", background: "var(--paper)" }}>
                   <summary style={{ cursor: "pointer", listStyle: "none", display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12 }}>
                     <span style={{ fontSize: 14, fontWeight: 600, color: "var(--ink)", lineHeight: 1.4 }}>{item.q}</span>
                     <span style={{ fontSize: 16, color: "var(--gold)", flexShrink: 0 }}>+</span>
@@ -3869,7 +3869,7 @@ function KenyaProfilePage({ c }) {
             <h2 style={{ fontSize: 20, fontWeight: 700, color: "var(--ink)", marginBottom: 14 }}>Other African potato producers</h2>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px,1fr))", gap: 12 }}>
               {COUNTRIES.filter(x => ["egypt", "algeria", "south-africa"].includes(x.slug)).concat([{ slug: "ethiopia-placeholder", name: "Ethiopia", flag: "🇪🇹", prod: "1.0M (est.)", region: "Africa & ME" }]).map((s) => (
-                <a key={s.slug} href={s.slug === "ethiopia-placeholder" ? "/countries" : `/country/${s.slug}`} style={{ background: "var(--paper)", border: "1px solid var(--line)", borderRadius: 12, padding: "16px 18px", textDecoration: "none", color: "inherit", display: "block" }}>
+                <a key={s.slug} href={s.slug === "ethiopia-placeholder" ? "/countries" : `/country/${s.slug}`} style={{ background: "var(--paper)", border: "1px solid var(--line)", borderRadius: 3, padding: "16px 18px", textDecoration: "none", color: "inherit", display: "block" }}>
                   <div style={{ fontSize: 22, marginBottom: 6 }}>{s.flag}</div>
                   <div style={{ fontSize: 15, fontWeight: 700, color: "var(--ink)", marginBottom: 4 }}>{s.name}</div>
                   <div style={{ fontSize: 12, color: "var(--mute)" }}>{s.prod} tonnes · {s.region}</div>
@@ -3888,8 +3888,8 @@ function KenyaProfilePage({ c }) {
                 { href: "/knowledge/climate-change-potatoes", tag: "Climate", title: "Climate Change & Potatoes: Heat Stress, Water Scarcity", desc: "East African yield-decline projections and CIP's heat-tolerant variety pipeline." },
                 { href: "/knowledge/potato-expo-2026", tag: "Events", title: "2026 Potato Expo & World Potato Congress", desc: "How WPC 2026 in Naivasha fits into the global potato events calendar." },
               ].map((a, i) => (
-                <Link key={i} href={a.href} style={{ background: "var(--paper)", border: "1px solid var(--line)", borderRadius: 12, padding: "16px 18px", textDecoration: "none", color: "inherit", display: "block" }}>
-                  <span style={{ display: "inline-block", fontSize: 10, fontWeight: 700, color: "var(--gold)", textTransform: "uppercase", letterSpacing: 1.2, background: "rgba(154,114,56,0.06)", padding: "2px 8px", borderRadius: 6, marginBottom: 8 }}>{a.tag}</span>
+                <Link key={i} href={a.href} style={{ background: "var(--paper)", border: "1px solid var(--line)", borderRadius: 3, padding: "16px 18px", textDecoration: "none", color: "inherit", display: "block" }}>
+                  <span style={{ display: "inline-block", fontSize: 10, fontWeight: 700, color: "var(--gold)", textTransform: "uppercase", letterSpacing: 1.2, background: "rgba(133,96,26,0.06)", padding: "2px 8px", borderRadius: 3, marginBottom: 8 }}>{a.tag}</span>
                   <div style={{ fontSize: 14, fontWeight: 600, color: "var(--ink)", lineHeight: 1.4, marginBottom: 4 }}>{a.title}</div>
                   <div style={{ fontSize: 12, color: "var(--mute2)", lineHeight: 1.4 }}>{a.desc}</div>
                 </Link>
@@ -3898,7 +3898,7 @@ function KenyaProfilePage({ c }) {
           </section>
 
           {/* Further Reading — large cross-link block */}
-          <section style={{ marginTop: 40, padding: "22px 24px", background: "var(--paper)", border: "1px solid var(--line)", borderRadius: 14 }}>
+          <section style={{ marginTop: 40, padding: "22px 24px", background: "var(--paper)", border: "1px solid var(--line)", borderRadius: 3 }}>
             <h2 style={{ fontSize: 20, fontWeight: 700, color: "var(--ink)", margin: "0 0 6px" }}>Further reading</h2>
             <p style={{ fontSize: 13, color: "var(--mute)", lineHeight: 1.6, marginBottom: 16 }}>Deeper Potatopedia references on seed systems, processing, varieties, and global potato production.</p>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px,1fr))", gap: 16 }}>
@@ -3979,10 +3979,10 @@ function KenyaProfilePage({ c }) {
           </section>
 
           {/* Bottom CTA */}
-          <div style={{ marginTop: 44, padding: "28px 28px", borderRadius: 16, background: "linear-gradient(135deg, rgba(154,114,56,0.06), rgba(154,114,56,0.02))", border: "1px solid rgba(154,114,56,0.12)", textAlign: "center" }}>
+          <div style={{ marginTop: 44, padding: "28px 28px", borderRadius: 3, background: "linear-gradient(135deg, rgba(133,96,26,0.06), rgba(133,96,26,0.02))", border: "1px solid rgba(133,96,26,0.12)", textAlign: "center" }}>
             <div style={{ fontSize: 18, fontWeight: 700, color: "var(--ink)", marginBottom: 8 }}>Have a question about Kenya potato production?</div>
             <div style={{ fontSize: 14, color: "var(--mute)", marginBottom: 16 }}>Ask Potatopedia AI for instant, data-backed answers drawn from FAOSTAT, KALRO, KEPHIS, NPCK, CIP, and other authoritative sources.</div>
-            <Link href="/ask" style={{ display: "inline-block", padding: "12px 28px", borderRadius: 12, background: "var(--accent-bg)", color: "#fff", fontSize: 14, fontWeight: 700, textDecoration: "none" }}>Ask Potatopedia AI →</Link>
+            <Link href="/ask" style={{ display: "inline-block", padding: "12px 28px", borderRadius: 3, background: "var(--accent-bg)", color: "#fff", fontSize: 14, fontWeight: 700, textDecoration: "none" }}>Ask Potatopedia AI →</Link>
           </div>
 
         </div>

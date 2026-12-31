@@ -41,11 +41,11 @@ const sources = [
 ];
 
 function tagColor(tag) {
-  if (tag === "Primary") return { bg: "rgba(154,114,56,0.08)", color: "var(--gold)" };
-  if (tag === "Trade") return { bg: "rgba(21,101,192,0.08)", color: "#1565C0" };
-  if (tag === "Research") return { bg: "rgba(154,114,56,0.08)", color: "var(--gold)" };
-  if (tag === "Regional") return { bg: "rgba(239,108,0,0.08)", color: "#EF6C00" };
-  return { bg: "rgba(69,90,100,0.08)", color: "#455A64" };
+  if (tag === "Primary") return { bg: "rgba(133,96,26,0.08)", color: "var(--gold)" };
+  if (tag === "Trade") return { bg: "rgba(21,101,192,0.08)", color: "color-mix(in srgb, #1565C0 65%, var(--ink))" };
+  if (tag === "Research") return { bg: "rgba(133,96,26,0.08)", color: "var(--gold)" };
+  if (tag === "Regional") return { bg: "rgba(239,108,0,0.08)", color: "color-mix(in srgb, #A85A00 65%, var(--ink))" };
+  return { bg: "rgba(69,90,100,0.08)", color: "var(--mute)" };
 }
 
 // Full @graph: Organization + WebSite + Person (operator + editorial team) + AboutPage + FAQPage
@@ -98,10 +98,10 @@ export default async function AboutPage() {
       {/* Hero */}
       <section style={{ paddingTop: 72, paddingBottom: 40, textAlign: "center" }}>
         <div style={{ maxWidth: 700, margin: "0 auto", padding: "0 24px" }}>
-          <span style={{ display: "inline-block", fontSize: 11, fontWeight: 700, color: "var(--gold)", textTransform: "uppercase", letterSpacing: 2.5, background: "rgba(154,114,56,0.06)", padding: "6px 16px", borderRadius: 20, marginBottom: 20 }}>About Potatopedia</span>
+          <span style={{ display: "inline-block", fontSize: 11, fontWeight: 700, color: "var(--gold)", textTransform: "uppercase", letterSpacing: 2.5, background: "rgba(133,96,26,0.06)", padding: "6px 16px", borderRadius: 3, marginBottom: 20 }}>About Potatopedia</span>
           <h1 style={{ fontSize: 42, fontWeight: 800, color: "var(--ink)", letterSpacing: -1.5, lineHeight: 1.1, marginBottom: 16 }}>
             The World&apos;s AI-Powered<br />
-            <span style={{ background: "var(--accent-bg)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>Potato Knowledge Base</span>
+            <span style={{ color: "inherit" }}>Potato Knowledge Base</span>
           </h1>
           <p style={{ fontSize: 16, color: "var(--mute)", lineHeight: 1.7, maxWidth: 580, margin: "0 auto 12px" }}>
             Powered by AI with human-curated data from FAOSTAT, USDA, CIP, ICAR-CPRI, and official government agencies — the verified, citable source of truth for the global potato industry. Free to read on this website.
@@ -136,18 +136,18 @@ export default async function AboutPage() {
             {sources.map((s, i) => {
               const tc = tagColor(s.tag);
               return (
-                <div key={i} style={{ padding: 20, borderRadius: 12, border: "1px solid var(--line)", background: "var(--card)", textAlign: "left" }}>
+                <div key={i} style={{ padding: 20, borderRadius: 3, border: "1px solid var(--line)", background: "var(--card)", textAlign: "left" }}>
                   <div style={{ fontSize: 15, fontWeight: 700, color: "var(--ink)", marginBottom: 2 }}>{s.name}</div>
                   <div style={{ fontSize: 11, color: "var(--mute2)", marginBottom: 8 }}>{s.org}</div>
                   <div style={{ fontSize: 13, color: "var(--mute)", lineHeight: 1.5, marginBottom: 12 }}>{s.desc}</div>
-                  <span style={{ display: "inline-block", fontSize: 10, fontWeight: 600, padding: "3px 10px", borderRadius: 10, background: tc.bg, color: tc.color, textTransform: "uppercase", letterSpacing: 0.5 }}>{s.tag}</span>
+                  <span style={{ display: "inline-block", fontSize: 10, fontWeight: 600, padding: "3px 10px", borderRadius: 3, background: tc.bg, color: tc.color, textTransform: "uppercase", letterSpacing: 0.5 }}>{s.tag}</span>
                 </div>
               );
             })}
           </div>
 
           {/* Verification standard */}
-          <div style={{ marginTop: 36, padding: "20px 24px", borderRadius: 12, border: "1px solid rgba(154,114,56,0.15)", background: "rgba(154,114,56,0.03)", textAlign: "left" }}>
+          <div style={{ marginTop: 36, padding: "20px 24px", borderRadius: 3, border: "1px solid rgba(133,96,26,0.15)", background: "rgba(133,96,26,0.03)", textAlign: "left" }}>
             <div style={{ fontSize: 12, fontWeight: 700, color: "var(--gold)", textTransform: "uppercase", letterSpacing: 1.5, marginBottom: 8 }}>Our verification standard</div>
             <p style={{ fontSize: 13, color: "var(--mute)", lineHeight: 1.7, margin: 0 }}>
               Every data point must trace back to original methodology, primary research, or an official statistical agency. We exclude crowd-sourced encyclopaedias, news aggregators, scraped commercial databases, third-party data resellers, and content farms &mdash; any source where the underlying methodology can&apos;t be inspected. If we can&apos;t cite where a number came from and how it was measured, it doesn&apos;t enter our knowledge base.
@@ -162,7 +162,7 @@ export default async function AboutPage() {
         <h2 style={{ fontSize: 30, fontWeight: 800, color: "var(--ink)", letterSpacing: -1, marginBottom: 40 }}>Frequently Asked Questions</h2>
         <div className="pp-about-faq-grid" style={{ display: "grid", gap: 16, textAlign: "left" }}>
           {faqs.map((f, i) => (
-            <details key={i} style={{ padding: 20, borderRadius: 12, border: "1px solid var(--line)", background: "var(--card)" }}>
+            <details key={i} style={{ padding: 20, borderRadius: 3, border: "1px solid var(--line)", background: "var(--card)" }}>
               <summary style={{ fontSize: 15, fontWeight: 700, color: "var(--ink)", cursor: "pointer", listStyle: "none" }}>
                 {f.q}
               </summary>
@@ -179,13 +179,13 @@ export default async function AboutPage() {
           Researchers, breeders, agricultural extension specialists, and industry professionals: we welcome data contributions, partnership inquiries, and corrections.
         </p>
         <div style={{ display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap", marginBottom: 28 }}>
-          <a href="mailto:hello@potatopedia.com" style={{ display: "inline-block", padding: "12px 28px", borderRadius: 12, background: "var(--accent-bg)", color: "#fff", fontSize: 14, fontWeight: 700, textDecoration: "none" }}>
+          <a href="mailto:hello@potatopedia.com" style={{ display: "inline-block", padding: "12px 28px", borderRadius: 3, background: "var(--accent-bg)", color: "#fff", fontSize: 14, fontWeight: 700, textDecoration: "none" }}>
             hello@potatopedia.com
           </a>
-          <a href="/ask" style={{ display: "inline-block", padding: "12px 28px", borderRadius: 12, background: "var(--card)", color: "var(--ink)", fontSize: 14, fontWeight: 700, textDecoration: "none", border: "1px solid var(--line)" }}>
+          <a href="/ask" style={{ display: "inline-block", padding: "12px 28px", borderRadius: 3, background: "var(--card)", color: "var(--ink)", fontSize: 14, fontWeight: 700, textDecoration: "none", border: "1px solid var(--line)" }}>
             Ask the AI &rarr;
           </a>
-          <a href="https://www.linkedin.com/company/potatopedia" target="_blank" rel="noopener noreferrer" style={{ display: "inline-block", padding: "12px 28px", borderRadius: 12, background: "var(--card)", color: "var(--ink)", fontSize: 14, fontWeight: 700, textDecoration: "none", border: "1px solid var(--line)" }}>
+          <a href="https://www.linkedin.com/company/potatopedia" target="_blank" rel="noopener noreferrer" style={{ display: "inline-block", padding: "12px 28px", borderRadius: 3, background: "var(--card)", color: "var(--ink)", fontSize: 14, fontWeight: 700, textDecoration: "none", border: "1px solid var(--line)" }}>
             LinkedIn &rarr;
           </a>
         </div>

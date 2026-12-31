@@ -127,7 +127,7 @@ export default async function MagazineTitlePage({ params }) {
           <Crumbs items={crumbs} />
           <div style={{ display: "flex", flexWrap: "wrap", gap: "30px 56px", alignItems: "center", marginTop: 8 }}>
             <div style={{ flex: "1 1 500px", minWidth: 0 }}>
-              <p style={{ ...MKICK, color: n.accent, margin: "0 0 14px" }}>{seo.kicker || "Magazine · by Potatopedia"}</p>
+              <p style={{ ...MKICK, color: `color-mix(in srgb, ${n.accent} 62%, var(--ink))`, margin: "0 0 14px" }}>{seo.kicker || "Magazine · by Potatopedia"}</p>
               <h1 style={{ fontSize: "clamp(36px, 5.6vw, 62px)", lineHeight: 1.03, letterSpacing: "-.02em", fontFamily: SERIF, fontWeight: 400, color: "var(--ink)", margin: "0 0 16px" }}>{n.name}{seo.h1?.includes(": ") && <span style={{ position: "absolute", width: 1, height: 1, overflow: "hidden", clip: "rect(0 0 0 0)", whiteSpace: "nowrap" }}>: </span>}{seo.h1?.includes(": ") && <span style={{ display: "block", marginTop: 8, fontSize: "clamp(20px, 2.4vw, 28px)", lineHeight: 1.2, letterSpacing: 0, color: "var(--ink2)" }}>{seo.h1.split(": ").slice(1).join(": ")}</span>}</h1>
               <p style={{ margin: 0, fontSize: "clamp(17px, 1.7vw, 19px)", lineHeight: 1.6, color: "var(--ink2)", maxWidth: 620 }}>{seo.intro ? `${seo.intro} ` : ""}For {n.reader.charAt(0).toLowerCase() + n.reader.slice(1)}</p>
               <dl style={{ margin: "22px 0 0", display: "grid", gap: "10px 24px", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 220px), 1fr))", maxWidth: 640 }}>
@@ -137,12 +137,12 @@ export default async function MagazineTitlePage({ params }) {
               <div style={{ display: "flex", flexWrap: "wrap", gap: 10, marginTop: 26 }}>
                 {latest ? (
                   <>
-                    <Link href={magHref(latest)} style={mbtn("#C62828", "#fff")}>Read the latest edition <span aria-hidden="true">→</span></Link>
+                    <Link href={magHref(latest)} style={mbtn("var(--accent-bg)", "#fff")}>Read the latest edition <span aria-hidden="true">→</span></Link>
                     {lm?.pdf?.file && <a href="#pdf" style={mbtn("var(--ink)", "var(--bg)")}>Download latest PDF</a>}
                     {reader && <ReaderLink href={reader} title={magName(n)} style={mbtn("transparent", "var(--ink)", "1.5px solid var(--ink)")}>{FULLSCREEN_ICON}Read full screen</ReaderLink>}
                     <a href="#subscribe" style={mbtn("transparent", "var(--ink)", "1.5px solid var(--line2)")}>Subscribe free</a>
                   </>
-                ) : <a href="#subscribe" style={mbtn("#C62828", "#fff")}>Subscribe free to get the first edition</a>}
+                ) : <a href="#subscribe" style={mbtn("var(--accent-bg)", "#fff")}>Subscribe free to get the first edition</a>}
               </div>
               <div style={{ marginTop: 18 }}><MagazineShare url={url} title={magName(n)} /></div>
             </div>
@@ -166,7 +166,7 @@ export default async function MagazineTitlePage({ params }) {
             <div style={{ display: "flex", flexWrap: "wrap", gap: "26px 44px", alignItems: "flex-start" }}>
               <div style={{ flex: "1 1 440px", minWidth: 0 }}>
                 <p style={{ margin: "0 0 8px", display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}>
-                  <span style={{ background: n.accent, color: "#fff", fontSize: 12.5, fontWeight: 700, letterSpacing: ".08em", textTransform: "uppercase", padding: "5px 12px", borderRadius: 999 }}>{issueLabel(latest.issue_no)}</span>
+                  <span style={{ background: n.accent, color: "#fff", fontSize: 12.5, fontWeight: 700, letterSpacing: ".08em", textTransform: "uppercase", padding: "5px 12px", borderRadius: 3 }}>{issueLabel(latest.issue_no)}</span>
                   <span style={{ fontSize: 14, color: "var(--ink2)" }}>{fmtDate(dayStr(latest.issue_date))} · {lm.pages.length} pages</span>
                 </p>
                 <h3 style={{ margin: "6px 0 12px", fontFamily: SERIF, fontWeight: 400, fontSize: "clamp(26px, 3.4vw, 36px)", lineHeight: 1.15 }}>
@@ -175,7 +175,7 @@ export default async function MagazineTitlePage({ params }) {
                 {latest.intro && <p style={{ margin: 0, fontSize: 16.5, lineHeight: 1.65, color: "var(--ink2)" }}>{latest.intro}</p>}
                 <div style={{ display: "flex", flexWrap: "wrap", gap: 10, marginTop: 20 }}>
                   <Link href={magHref(latest)} style={mbtn("var(--ink)", "var(--bg)")}>Flip through the magazine <span aria-hidden="true">→</span></Link>
-                  {reader && <ReaderLink href={reader} title={magName(n)} issue={issueLabel(latest.issue_no)} style={mbtn("#C62828", "#fff")}>{FULLSCREEN_ICON}Read full screen</ReaderLink>}
+                  {reader && <ReaderLink href={reader} title={magName(n)} issue={issueLabel(latest.issue_no)} style={mbtn("var(--accent-bg)", "#fff")}>{FULLSCREEN_ICON}Read full screen</ReaderLink>}
                   <Link href={issueHref(latest)} style={mbtn("transparent", "var(--ink)", "1.5px solid var(--line2)")}>Read it as news</Link>
                 </div>
               </div>
@@ -187,8 +187,8 @@ export default async function MagazineTitlePage({ params }) {
             </div>
           </section>
         ) : (
-          <section aria-labelledby="soon-h" style={{ background: "var(--paper)", border: "1px dashed var(--dash)", borderRadius: 18, padding: "28px 24px" }}>
-            <p style={{ ...MKICK, color: n.accent, margin: "0 0 8px" }}>Coming soon</p>
+          <section aria-labelledby="soon-h" style={{ background: "var(--paper)", border: "1px dashed var(--dash)", borderRadius: 3, padding: "28px 24px" }}>
+            <p style={{ ...MKICK, color: `color-mix(in srgb, ${n.accent} 62%, var(--ink))`, margin: "0 0 8px" }}>Coming soon</p>
             <h2 id="soon-h" style={{ margin: "0 0 10px", fontSize: "clamp(24px, 3.2vw, 32px)", lineHeight: 1.2, color: "var(--ink)" }}>First magazine edition coming soon</h2>
             <p style={{ margin: 0, fontSize: 16, lineHeight: 1.6, color: "var(--ink2)", maxWidth: 680 }}>
               {n.name} comes out {n.cadenceLabel.charAt(0).toLowerCase() + n.cadenceLabel.slice(1)}. Its magazine edition will appear here, with a flipbook and a PDF. Subscribe and the first one reaches your inbox.
@@ -200,8 +200,8 @@ export default async function MagazineTitlePage({ params }) {
           <SectionLabel id="covers-h" accent={n.accent}>What it covers</SectionLabel>
           <ul style={{ listStyle: "none", margin: 0, padding: 0, display: "grid", gap: 12, gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 260px), 1fr))" }}>
             {n.covers.map((c, i) => (
-              <li key={c} style={{ display: "flex", gap: 12, alignItems: "baseline", background: "var(--card)", border: "1px solid var(--line)", borderRadius: 12, padding: "14px 16px" }}>
-                <span style={{ fontFamily: SERIF, fontSize: 18, color: n.accent, flex: "none" }}>{String(i + 1).padStart(2, "0")}</span>
+              <li key={c} style={{ display: "flex", gap: 12, alignItems: "baseline", background: "var(--card)", border: "1px solid var(--line)", borderRadius: 3, padding: "14px 16px" }}>
+                <span style={{ fontFamily: SERIF, fontSize: 18, color: `color-mix(in srgb, ${n.accent} 62%, var(--ink))`, flex: "none" }}>{String(i + 1).padStart(2, "0")}</span>
                 <span style={{ fontSize: 15, lineHeight: 1.45, color: "var(--ink2)" }}>{c}</span>
               </li>
             ))}
@@ -223,7 +223,7 @@ export default async function MagazineTitlePage({ params }) {
           <section id="subscribe" aria-label={`Subscribe to ${n.name}`} style={{ flex: "1.6 1 420px", minWidth: 0, scrollMarginTop: 90 }}>
             <NewsletterSignup single defaults={[n.slug]} title={`Get ${n.name} and its magazine by email`} intro="Free. One email to confirm; one-click unsubscribe in every issue." source={`magazines/${n.slug}`} />
           </section>
-          <aside aria-label="Advertise" style={{ flex: "1 1 280px", minWidth: 0, background: "var(--paper)", border: "1px solid var(--line)", borderRadius: 16, padding: "20px 20px" }}>
+          <aside aria-label="Advertise" style={{ flex: "1 1 280px", minWidth: 0, background: "var(--paper)", border: "1px solid var(--line)", borderRadius: 3, padding: "20px 20px" }}>
             <p style={{ ...MKICK, fontSize: 11, color: "var(--mute2)", margin: "0 0 8px" }}>Advertise in this title</p>
             <p style={{ margin: "0 0 12px", fontSize: 15, lineHeight: 1.55, color: "var(--ink2)" }}>Reach {n.reader.charAt(0).toLowerCase() + n.reader.slice(1).replace(/\.$/, "")}. Clearly labelled; never paid rankings or paid facts.</p>
             <p style={{ margin: 0, fontSize: 15, lineHeight: 1.7 }}>

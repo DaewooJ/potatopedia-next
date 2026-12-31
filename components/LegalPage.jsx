@@ -26,7 +26,7 @@ export const LAST_UPDATED = "May 29, 2026";
 
 const RED = "var(--gold)";
 const FONT =
-  '"Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+  "var(--hp-sans), system-ui, sans-serif";
 
 const S = {
   page: {
@@ -73,7 +73,7 @@ const S = {
     background: "var(--paper)",
     border: "1px solid var(--line)",
     borderLeft: `4px solid ${RED}`,
-    borderRadius: "0 10px 10px 0",
+    borderRadius: "0 3px 3px 0",
     padding: "16px 20px",
     margin: "0 0 18px",
     fontSize: 14.5,
@@ -83,7 +83,7 @@ const S = {
   card: {
     background: "var(--card)",
     border: "1px solid var(--line)",
-    borderRadius: 12,
+    borderRadius: 3,
     padding: "22px 24px",
     margin: "8px 0",
   },

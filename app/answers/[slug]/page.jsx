@@ -208,7 +208,7 @@ export default async function AnswerPage({ params }) {
               <section className="ask" style={{ display: "block" }} aria-labelledby="ask-follow">
                 <h2 id="ask-follow" className="ask-t" style={{ margin: "0 0 4px" }}>Ask a follow-up</h2>
                 <p className="ask-s" style={{ margin: "0 0 16px" }}>Answers grow from FAOSTAT, USDA, CIP and peer-reviewed research.</p>
-                <div style={{ background: "var(--card)", color: "var(--ink)", borderRadius: 14, padding: 16 }}>
+                <div style={{ background: "var(--card)", color: "var(--ink)", borderRadius: 3, padding: 16 }}>
                   <AnswerAI slug={slug} question={pa.question} prebakedAnswer={b.answer} skipInitialFetch={true} />
                 </div>
               </section>

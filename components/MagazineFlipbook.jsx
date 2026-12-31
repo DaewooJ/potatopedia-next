@@ -6,8 +6,8 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 // Desktop: two-page spreads, the cover opening on the right like a printed magazine. Phone (<768px): one page at a time.
 // Each leaf is a two-sided card that rotates around the spine. Turn with the buttons, a tap on either side, a swipe,
 // the arrow keys, or the page strip. Plain JS + inline styles (studied from DigiMagz's Flipbook.tsx).
-const RED = "#C62828";
-const PAPER = "#f8f3ea";
+const INK = "var(--accent-bg)";
+const PAPER = "#F7F5F0";
 
 export default function MagazineFlipbook({ pages, title }) {
   const ratio = pages[0]?.w && pages[0]?.h ? pages[0].w / pages[0].h : 1132 / 1600;
@@ -78,7 +78,7 @@ export default function MagazineFlipbook({ pages, title }) {
   const shift = single ? 0 : turned === 0 ? -25 : turned === leaves.length ? 25 : 0;
 
   const btn = (on) => ({
-    padding: "10px 18px", fontSize: 14, fontWeight: 600, fontFamily: "inherit", borderRadius: 10, cursor: on ? "pointer" : "default",
+    padding: "10px 18px", fontSize: 14, fontWeight: 600, fontFamily: "inherit", borderRadius: 3, cursor: on ? "pointer" : "default",
     border: "1px solid var(--line2)", background: "var(--card)", color: "var(--ink)", opacity: on ? 1 : 0.4,
   });
 
@@ -139,7 +139,7 @@ export default function MagazineFlipbook({ pages, title }) {
                 <Face page={pages[leaf.front]} n={leaf.front} title={title} eager={near} single={single} />
                 {leaf.back !== null
                   ? <Face page={pages[leaf.back]} n={leaf.back} title={title} back eager={near} single={single} />
-                  : <div aria-hidden="true" style={{ position: "absolute", inset: 0, backfaceVisibility: "hidden", WebkitBackfaceVisibility: "hidden", transform: "rotateY(180deg)", background: `linear-gradient(90deg, #efe7d8, ${PAPER} 30%)` }} />}
+                  : <div aria-hidden="true" style={{ position: "absolute", inset: 0, backfaceVisibility: "hidden", WebkitBackfaceVisibility: "hidden", transform: "rotateY(180deg)", background: `linear-gradient(90deg, #EBE9E3, ${PAPER} 30%)` }} />}
               </div>
             );
           })}
@@ -148,7 +148,7 @@ export default function MagazineFlipbook({ pages, title }) {
 
       <div style={{ display: "flex", flexWrap: "wrap", gap: 10, justifyContent: "center" }}>
         <button type="button" onClick={() => go(turned - 1)} disabled={turned === 0} style={btn(turned > 0)}>← Back</button>
-        <button type="button" onClick={() => go(turned + 1)} disabled={turned >= max} style={{ ...btn(turned < max), background: turned < max ? RED : "var(--card)", color: turned < max ? "#fff" : "var(--ink)", border: "none" }}>
+        <button type="button" onClick={() => go(turned + 1)} disabled={turned >= max} style={{ ...btn(turned < max), background: turned < max ? INK : "var(--card)", color: turned < max ? "#fff" : "var(--ink)", border: "none" }}>
           {turned === 0 ? "Open the magazine →" : "Turn →"}
         </button>
       </div>
@@ -159,8 +159,8 @@ export default function MagazineFlipbook({ pages, title }) {
           const on = visible.includes(i);
           return (
             <li key={p.src} style={{ flex: "0 0 auto" }}>
-              <button type="button" aria-current={on ? "page" : undefined} aria-label={`Page ${i + 1}`} onClick={() => go(leafOf)} style={{ display: "grid", gap: 4, justifyItems: "center", padding: 0, border: 0, background: "none", cursor: "pointer", color: on ? RED : "var(--mute)", fontSize: 11, fontFamily: "inherit" }}>
-                <img src={p.src} alt="" loading="lazy" width={48} height={Math.round(48 / ratio)} style={{ width: 48, height: "auto", display: "block", outline: `2px solid ${on ? RED : "transparent"}`, outlineOffset: 2, opacity: on ? 1 : 0.7 }} />
+              <button type="button" aria-current={on ? "page" : undefined} aria-label={`Page ${i + 1}`} onClick={() => go(leafOf)} style={{ display: "grid", gap: 4, justifyItems: "center", padding: 0, border: 0, background: "none", cursor: "pointer", color: on ? INK : "var(--mute)", fontSize: 11, fontFamily: "inherit" }}>
+                <img src={p.src} alt="" loading="lazy" width={48} height={Math.round(48 / ratio)} style={{ width: 48, height: "auto", display: "block", outline: `2px solid ${on ? INK : "transparent"}`, outlineOffset: 2, opacity: on ? 1 : 0.7 }} />
                 <span>{i + 1}</span>
               </button>
             </li>

@@ -123,7 +123,7 @@ export default async function NewsItemPage({ params }) {
 
         {it.image?.src && (
           <figure style={{ margin: "0 0 22px" }}>
-            <img src={it.image.src} alt={it.image.alt || ""} width={1200} height={675} style={{ width: "100%", height: "auto", borderRadius: 12, display: "block" }} />
+            <img src={it.image.src} alt={it.image.alt || ""} width={1200} height={675} style={{ width: "100%", height: "auto", borderRadius: 3, display: "block" }} />
             {/* House rule: Adobe Stock licence / own photo = no credit line (credit stored empty); CC and public-domain credits print. */}
             {it.image.credit && <figcaption style={{ fontSize: 12, color: "var(--mute2)", marginTop: 6 }}>{it.image.credit}</figcaption>}
           </figure>
@@ -151,7 +151,7 @@ export default async function NewsItemPage({ params }) {
         {keyNumbers.length > 0 && (
           <section aria-labelledby="nums-h">
             <h2 id="nums-h" style={H2}>Key numbers</h2>
-            <div style={{ overflowX: "auto", border: "1px solid var(--line)", borderRadius: 10, background: "var(--card)" }}>
+            <div style={{ overflowX: "auto", border: "1px solid var(--line)", borderRadius: 3, background: "var(--card)" }}>
               <table style={{ borderCollapse: "collapse", width: "100%", minWidth: 320 }}>
                 <thead>
                   <tr>{["Figure", "Value", "Date", "Source"].map((h) => <th key={h} scope="col" style={{ textAlign: "left", padding: "9px 12px", fontSize: 12, letterSpacing: ".08em", textTransform: "uppercase", color: "var(--mute2)", borderBottom: "1px solid var(--line2)", whiteSpace: "nowrap" }}>{h}</th>)}</tr>

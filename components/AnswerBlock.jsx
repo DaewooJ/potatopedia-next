@@ -40,17 +40,17 @@ export default function AnswerBlock({ data }) {
       {/* Confidence badge + copy */}
       {trust && (
         <div style={{ marginTop: 14, display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
-          {trust && <span style={{ fontSize: 11, fontWeight: 600, color: TONE[trust.tone].color, background: TONE[trust.tone].bg, padding: "3px 10px", borderRadius: 8 }}>{trust.label}</span>}
+          {trust && <span style={{ fontSize: 11, fontWeight: 600, color: TONE[trust.tone].color, background: TONE[trust.tone].bg, padding: "3px 10px", borderRadius: 3 }}>{trust.label}</span>}
           {trust?.detail && <span style={{ fontSize: 12, color: "var(--mute2)" }}>{trust.detail}{trust.note ? ` (${trust.note})` : ""}</span>}
           <button
             onClick={doCopy}
             style={{
               fontSize: 11, fontWeight: 500,
-              color: copied ? "var(--gold)" : "#888",
+              color: copied ? "var(--gold)" : "var(--mute2)",
               background: "none",
               border: "1px solid",
               borderColor: copied ? "var(--gold)" : "#e8e8e8",
-              borderRadius: 8, padding: "3px 10px",
+              borderRadius: 3, padding: "3px 10px",
               cursor: "pointer", fontFamily: "inherit",
               transition: "all 0.2s",
             }}
@@ -84,11 +84,11 @@ export default function AnswerBlock({ data }) {
           }}>
             <div style={{ display: "flex", flexDirection: "column", gap: 6, paddingTop: 8 }}>
               {data.sources.map((s, si) => (
-                <div key={si} style={{ padding: "7px 10px", borderRadius: 8, background: "var(--paper)", border: "1px solid var(--line)" }}>
+                <div key={si} style={{ padding: "7px 10px", borderRadius: 3, background: "var(--paper)", border: "1px solid var(--line)" }}>
                   <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 6 }}>
                     <span style={{ fontSize: 11, fontWeight: 600, color: "var(--ink2)", lineHeight: 1.3 }}>{s.title || s.source}</span>
                     {s.data_year && (
-                      <span style={{ fontSize: 9, fontWeight: 600, color: "var(--gold)", background: "rgba(154,114,56,0.06)", padding: "1px 6px", borderRadius: 4, whiteSpace: "nowrap", flexShrink: 0 }}>{s.data_year}</span>
+                      <span style={{ fontSize: 9, fontWeight: 600, color: "var(--gold)", background: "rgba(133,96,26,0.06)", padding: "1px 6px", borderRadius: 4, whiteSpace: "nowrap", flexShrink: 0 }}>{s.data_year}</span>
                     )}
                   </div>
                   {s.relevant_excerpt && (

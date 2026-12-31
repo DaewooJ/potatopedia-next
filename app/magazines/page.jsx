@@ -135,7 +135,7 @@ export default async function MagazinesHub() {
               </p>
               {latest && (
                 <div style={{ display: "flex", flexWrap: "wrap", gap: 10, marginTop: 24 }}>
-                  <Link href={magHref(latest)} style={mbtn("#C62828", "#fff")}>Read the latest edition <span aria-hidden="true">→</span></Link>
+                  <Link href={magHref(latest)} style={mbtn("var(--accent-bg)", "#fff")}>Read the latest edition <span aria-hidden="true">→</span></Link>
                   {lm?.pdf?.file && <Link href={`${magHref(latest)}#pdf`} style={mbtn("var(--ink)", "var(--bg)")}>Download the PDF</Link>}
                   <a href="#titles" style={mbtn("transparent", "var(--ink)", "1.5px solid var(--ink)")}>Browse the titles</a>
                 </div>
@@ -160,17 +160,17 @@ export default async function MagazinesHub() {
               const top = mine[0];
               const tm = top ? magazineOf(top) : null;
               return (
-                <li key={n.slug} style={{ background: "var(--card)", border: "1px solid var(--line)", borderTop: `4px solid ${n.accent}`, borderRadius: 16, padding: 20, display: "flex", gap: 18, minWidth: 0 }}>
+                <li key={n.slug} style={{ background: "var(--card)", border: "1px solid var(--line)", borderTop: `4px solid ${n.accent}`, borderRadius: 3, padding: 20, display: "flex", gap: 18, minWidth: 0 }}>
                   <Link href={magTitleHref(n.slug)} tabIndex={-1} aria-hidden="true" style={{ flex: "0 0 104px", display: "block", textDecoration: "none" }}>
                     {tm ? <img src={tm.pages[0].src} alt="" width={tm.pages[0].w} height={tm.pages[0].h} loading="lazy" style={{ width: "100%", height: "auto", display: "block", borderRadius: 3, boxShadow: "0 14px 26px -16px rgba(22,20,15,.6)" }} /> : <TitleCover n={n} compact />}
                   </Link>
                   <div style={{ minWidth: 0, display: "flex", flexDirection: "column", gap: 6 }}>
                     <h3 style={{ margin: 0, fontFamily: SERIF, fontWeight: 400, fontSize: 22, lineHeight: 1.2 }}><Link href={magTitleHref(n.slug)} style={{ color: "var(--ink)", textDecoration: "none" }}>{n.name} <span style={{ color: "var(--mute)", fontSize: 17 }}>— {ANCHOR[n.slug]}</span></Link></h3>
-                    <p style={{ margin: 0, fontSize: 13, color: n.accent, fontWeight: 600 }}>{n.cadenceLabel}</p>
+                    <p style={{ margin: 0, fontSize: 13, color: `color-mix(in srgb, ${n.accent} 62%, var(--ink))`, fontWeight: 600 }}>{n.cadenceLabel}</p>
                     <p style={{ margin: 0, fontSize: 14, lineHeight: 1.5, color: "var(--mute)" }}>{n.covers.slice(0, 3).join(" · ")}</p>
                     <p style={{ margin: "auto 0 0", paddingTop: 6, fontSize: 13.5, display: "flex", flexWrap: "wrap", gap: 8, alignItems: "center" }}>
                       <Link href={magTitleHref(n.slug)} style={LINK}>{mine.length ? `${mine.length} ${mine.length === 1 ? "edition" : "editions"} →` : "First edition coming soon →"}</Link>
-                      {tm?.pdf?.file && <Link href={`${magHref(top)}#pdf`} aria-label={`${n.name}: download the latest PDF`} style={{ fontSize: 11.5, fontWeight: 700, letterSpacing: ".08em", color: "#fff", background: n.accent, borderRadius: 999, padding: "4px 10px", textDecoration: "none" }}>PDF</Link>}
+                      {tm?.pdf?.file && <Link href={`${magHref(top)}#pdf`} aria-label={`${n.name}: download the latest PDF`} style={{ fontSize: 11.5, fontWeight: 700, letterSpacing: ".08em", color: "#fff", background: n.accent, borderRadius: 3, padding: "4px 10px", textDecoration: "none" }}>PDF</Link>}
                     </p>
                     <MagazineShare url={SITE + magTitleHref(n.slug)} title={magName(n)} label="" compact />
                   </div>
@@ -186,7 +186,7 @@ export default async function MagazinesHub() {
             {COVERS.map(([head, line, slug]) => {
               const t = bySlug(slug);
               return (
-                <li key={head} style={{ background: "var(--card)", border: "1px solid var(--line)", borderLeft: `4px solid ${t.accent}`, borderRadius: 12, padding: "14px 16px", display: "flex", flexDirection: "column", gap: 4 }}>
+                <li key={head} style={{ background: "var(--card)", border: "1px solid var(--line)", borderLeft: `4px solid ${t.accent}`, borderRadius: 3, padding: "14px 16px", display: "flex", flexDirection: "column", gap: 4 }}>
                   <span style={{ fontSize: 16, fontWeight: 600, color: "var(--ink)" }}>{head}</span>
                   <span style={{ fontSize: 14.5, lineHeight: 1.5, color: "var(--ink2)" }}>{line}</span>
                   <Link href={magTitleHref(slug)} style={{ ...LINK, fontSize: 13.5, marginTop: "auto", paddingTop: 4 }}>In {t.name} →</Link>
@@ -209,14 +209,14 @@ export default async function MagazinesHub() {
 
         <section aria-labelledby="india-h" style={{ marginTop: 64, display: "flex", flexWrap: "wrap", gap: "24px 48px" }}>
           <div style={{ flex: "1 1 420px", minWidth: 0 }}>
-            <p style={{ ...MKICK, color: "#C62828", margin: "0 0 10px" }}>India and the world</p>
+            <p style={{ ...MKICK, color: "var(--gold)", margin: "0 0 10px" }}>India and the world</p>
             <h2 id="india-h" style={{ margin: "0 0 14px", fontFamily: SERIF, fontWeight: 400, fontSize: "clamp(26px, 3.4vw, 36px)", lineHeight: 1.15, color: "var(--ink)" }}>For India&apos;s potato and agri trade</h2>
             <p style={{ margin: 0, fontSize: 16.5, lineHeight: 1.7, color: "var(--ink2)", maxWidth: 640 }}>
               Indian processors, seed growers, cold-store owners and traders get the same editions as the rest of the world, free. Each issue sets Indian plant news, seed rules and mandi prices beside the global fry, flake and export markets, so the local season and the world price sit on one page. Among agri magazines in India, these are the ones given wholly to the potato, and among the few food processing magazines in India written for the potato trade.
             </p>
             {/* sister title on indianpotato.com (Devendra, 5 Dec 2026) */}
-            <a href="https://indianpotato.com/bulletin/" style={{ marginTop: 18, display: "flex", gap: 14, alignItems: "center", background: "var(--card)", border: "1px solid var(--line)", borderRadius: 14, padding: "14px 16px", textDecoration: "none", maxWidth: 640 }}>
-              <img src="https://weekly-potato-bulletin.vercel.app/2026-12-05/og.jpg" alt="Weekly Potato Bulletin cover" width={120} height={63} loading="lazy" style={{ flex: "0 0 120px", width: 120, height: "auto", borderRadius: 8 }} />
+            <a href="https://indianpotato.com/bulletin/" style={{ marginTop: 18, display: "flex", gap: 14, alignItems: "center", background: "var(--card)", border: "1px solid var(--line)", borderRadius: 3, padding: "14px 16px", textDecoration: "none", maxWidth: 640 }}>
+              <img src="https://weekly-potato-bulletin.vercel.app/2026-12-05/og.jpg" alt="Weekly Potato Bulletin cover" width={120} height={63} loading="lazy" style={{ flex: "0 0 120px", width: 120, height: "auto", borderRadius: 3 }} />
               <span style={{ minWidth: 0 }}>
                 <span style={{ display: "block", fontSize: 16, fontWeight: 600, color: "var(--ink)" }}>Weekly Potato Bulletin <span style={{ color: "var(--mute)", fontWeight: 400 }}>— by IndianPotato</span></span>
                 <span style={{ display: "block", marginTop: 3, fontSize: 14, lineHeight: 1.5, color: "var(--mute)" }}>India&apos;s mandi prices state by state, every Saturday, free in English, Hindi, Bengali and Gujarati →</span>
@@ -227,7 +227,7 @@ export default async function MagazinesHub() {
             <h2 style={{ ...MKICK, color: "var(--mute2)", margin: "0 0 14px" }}>Who reads these magazines</h2>
             <ul style={{ listStyle: "none", margin: 0, padding: 0, display: "grid", gap: 10 }}>
               {READERS.map(([who, what]) => (
-                <li key={who} style={{ background: "var(--card)", border: "1px solid var(--line)", borderRadius: 12, padding: "12px 16px" }}>
+                <li key={who} style={{ background: "var(--card)", border: "1px solid var(--line)", borderRadius: 3, padding: "12px 16px" }}>
                   <span style={{ display: "block", fontSize: 15.5, fontWeight: 600, color: "var(--ink)" }}>{who}</span>
                   <span style={{ display: "block", marginTop: 2, fontSize: 14, lineHeight: 1.5, color: "var(--mute)" }}>{what}</span>
                 </li>
@@ -238,11 +238,11 @@ export default async function MagazinesHub() {
 
         <MagFaq id="faq-h" items={faq} />
 
-        <section aria-labelledby="ads-h" style={{ marginTop: 64, background: "var(--paper)", border: "1px solid var(--line)", borderRadius: 18, padding: "26px 24px" }}>
+        <section aria-labelledby="ads-h" style={{ marginTop: 64, background: "var(--paper)", border: "1px solid var(--line)", borderRadius: 3, padding: "26px 24px" }}>
           <h2 id="ads-h" style={{ margin: "0 0 10px", fontFamily: SERIF, fontWeight: 400, fontSize: "clamp(24px, 3vw, 32px)", lineHeight: 1.2, color: "var(--ink)" }}>Advertise in a potato magazine</h2>
           <p style={{ margin: 0, fontSize: 16, lineHeight: 1.6, color: "var(--ink2)", maxWidth: 720 }}>Ads and sponsored pages in the next edition reach processors, seed growers and traders in India and abroad. Made for food machinery and food equipment makers, packaging, cold-chain and farm machinery companies, and seed and input firms. Rates on request.</p>
           <div style={{ display: "flex", flexWrap: "wrap", gap: 10, marginTop: 18 }}>
-            <a href={ADS_MAILTO("Advertising in Potatopedia magazines")} style={mbtn("#C62828", "#fff")}>Email hi@potatopedia.com</a>
+            <a href={ADS_MAILTO("Advertising in Potatopedia magazines")} style={mbtn("var(--accent-bg)", "#fff")}>Email hi@potatopedia.com</a>
             <Link href="/advertise" style={mbtn("transparent", "var(--ink)", "1.5px solid var(--ink)")}>See ad options</Link>
           </div>
         </section>

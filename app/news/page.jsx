@@ -57,7 +57,7 @@ export default async function NewsIndex() {
           </p>
           <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 14 }}>
             {NEWSLETTERS.map((n) => (
-              <Link key={n.slug} href={`/newsletters/${n.slug}`} style={{ fontSize: 13, fontWeight: 600, color: "var(--ink2)", textDecoration: "none", border: `1px solid ${n.accent}`, borderLeft: `4px solid ${n.accent}`, borderRadius: 8, padding: "6px 10px" }}>{n.name}</Link>
+              <Link key={n.slug} href={`/newsletters/${n.slug}`} style={{ fontSize: 13, fontWeight: 600, color: "var(--ink2)", textDecoration: "none", border: `1px solid ${n.accent}`, borderLeft: `4px solid ${n.accent}`, borderRadius: 3, padding: "6px 10px" }}>{n.name}</Link>
             ))}
           </div>
           <TrustLine />

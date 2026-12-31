@@ -18,9 +18,9 @@ const httpUrl = (u) => typeof u === "string" && /^https?:\/\//i.test(u);
 const dateStr = dayStr;
 const SERIF = "var(--hp-serif), Georgia, serif";
 export const WIDE = { maxWidth: 1180, margin: "0 auto", padding: "0 16px", boxSizing: "border-box" };
-export const KICKER = { margin: 0, fontSize: 12, fontWeight: 700, letterSpacing: ".14em", textTransform: "uppercase" };
+export const KICKER = { margin: 0, fontSize: 12, fontWeight: 700, letterSpacing: ".09em", textTransform: "uppercase" };
 // .pp h1/h2 are forced serif 400 (!important) in lib/theme.js; small-caps section labels set their own font on a span.
-const SANS = { fontFamily: "var(--hp-sans), system-ui, sans-serif", fontWeight: 700, letterSpacing: ".14em" };
+const SANS = { fontFamily: "var(--hp-sans), system-ui, sans-serif", fontWeight: 700, letterSpacing: ".09em" };
 const host = (u) => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch { return "source"; } };
 const SECTION_H = { ...KICKER, color: "var(--mute2)", display: "flex", alignItems: "center", gap: 12 };
 
@@ -75,8 +75,8 @@ export function issueJsonLd(issue, items) {
 function Sponsor({ s, n }) {
   const label = s.label === "Launch partner" ? "Launch partner" : "Sponsored";
   return (
-    <aside aria-label={label} style={{ margin: "26px 0", border: "1px solid var(--line2)", borderRadius: 14, padding: "16px 18px", background: "var(--paper)", borderLeft: `4px solid ${n.accent}` }}>
-      <p style={{ margin: "0 0 6px", fontSize: 11, fontWeight: 700, letterSpacing: ".14em", textTransform: "uppercase", color: "var(--mute2)" }}>{label}{s.sponsor ? ` · ${s.sponsor}` : ""}</p>
+    <aside aria-label={label} style={{ margin: "26px 0", border: "1px solid var(--line2)", borderRadius: 3, padding: "16px 18px", background: "var(--paper)", borderLeft: `4px solid ${n.accent}` }}>
+      <p style={{ margin: "0 0 6px", fontSize: 11, fontWeight: 700, letterSpacing: ".09em", textTransform: "uppercase", color: "var(--mute2)" }}>{label}{s.sponsor ? ` · ${s.sponsor}` : ""}</p>
       {s.logo && <img src={s.logo} alt={s.sponsor ? `${s.sponsor} logo` : ""} style={{ maxHeight: 36, width: "auto", display: "block", margin: "0 0 8px" }} />}
       {s.text && <p style={{ margin: 0, fontSize: 15, lineHeight: 1.6, color: "var(--ink2)" }}>{s.text}</p>}
       {httpUrl(s.url) && <p style={{ margin: "8px 0 0", fontSize: 14 }}><a href={s.url} rel="sponsored noopener" style={LINK}>{s.sponsor ? `Visit ${s.sponsor}` : "Learn more"} →</a></p>}
@@ -101,8 +101,8 @@ export function RegionChip({ region, n, light = false }) {
   const r = regionLabel(region);
   if (!r) return null;
   return (
-    <span style={{ display: "inline-flex", alignItems: "center", gap: 6, fontSize: 11, fontWeight: 700, letterSpacing: ".1em", textTransform: "uppercase", color: light ? "#fff" : "var(--ink2)", background: light ? "rgba(0,0,0,.35)" : "var(--paper)", border: light ? "none" : "1px solid var(--line)", borderRadius: 999, padding: "4px 10px" }}>
-      <span aria-hidden="true" style={{ width: 6, height: 6, borderRadius: 99, background: light ? "#fff" : n.accent }} />
+    <span style={{ display: "inline-flex", alignItems: "center", gap: 6, fontSize: 11, fontWeight: 700, letterSpacing: ".1em", textTransform: "uppercase", color: light ? "#fff" : "var(--ink2)", background: light ? "rgba(0,0,0,.35)" : "var(--paper)", border: light ? "none" : "1px solid var(--line)", borderRadius: 3, padding: "4px 10px" }}>
+      <span aria-hidden="true" style={{ width: 6, height: 6, borderRadius: 3, background: light ? "#fff" : n.accent }} />
       {r}
     </span>
   );
@@ -111,7 +111,7 @@ export function RegionChip({ region, n, light = false }) {
 function StatTile({ k, n, big = false }) {
   const { value, unit } = kn(k);
   return (
-    <div style={{ background: "var(--card)", border: "1px solid var(--line)", borderTop: `3px solid ${n.accent}`, borderRadius: 12, padding: big ? "16px 16px 14px" : "12px 14px", minWidth: 0 }}>
+    <div style={{ background: "var(--card)", border: "1px solid var(--line)", borderTop: `3px solid ${n.accent}`, borderRadius: 3, padding: big ? "16px 16px 14px" : "12px 14px", minWidth: 0 }}>
       <p style={{ margin: 0, fontFamily: SERIF, fontSize: big ? "clamp(28px, 3.4vw, 36px)" : 26, lineHeight: 1.05, color: "var(--ink)", fontVariantNumeric: "tabular-nums", overflowWrap: "anywhere" }}>{value}</p>
       {unit && <p style={{ margin: "4px 0 0", fontSize: 12.5, color: "var(--mute)", lineHeight: 1.35 }}>{unit}</p>}
       {k.label && <p style={{ margin: "8px 0 0", fontSize: 13.5, color: "var(--ink2)", lineHeight: 1.45 }}>{k.label}</p>}
@@ -121,7 +121,7 @@ function StatTile({ k, n, big = false }) {
 
 function DataPanel({ box, n }) {
   return (
-    <section aria-labelledby="box-h" style={{ background: "var(--panel)", color: "var(--panel-ink)", borderRadius: 16, padding: "20px 20px 16px", border: "1px solid var(--panel-line)" }}>
+    <section aria-labelledby="box-h" style={{ background: "var(--panel)", color: "var(--panel-ink)", borderRadius: 3, padding: "20px 20px 16px", border: "1px solid var(--panel-line)" }}>
       <p style={{ ...KICKER, color: "var(--panel-gold)", margin: "0 0 6px" }}>Data box</p>
       <h3 id="box-h" style={{ margin: "0 0 12px", fontFamily: SERIF, fontWeight: 400, fontSize: 20, lineHeight: 1.3, color: "var(--panel-ink)" }}>{box.title || "Key figures"}</h3>
       <table style={{ borderCollapse: "collapse", width: "100%" }}>
@@ -152,7 +152,7 @@ function Lead({ it, n, preview, box }) {
       <SectionHead id="lead-h" n={n}>Lead story</SectionHead>
       {it.image?.src && (
         <figure style={{ margin: "0 0 26px", position: "relative" }}>
-          <img src={it.image.src} alt={it.image.alt || ""} style={{ width: "100%", height: "clamp(220px, 32vw, 420px)", objectFit: "cover", borderRadius: 18, display: "block" }} />
+          <img src={it.image.src} alt={it.image.alt || ""} style={{ width: "100%", height: "clamp(220px, 32vw, 420px)", objectFit: "cover", borderRadius: 3, display: "block" }} />
           <span style={{ position: "absolute", left: 16, top: 16 }}><RegionChip region={it.region} n={n} light /></span>
           {it.image.credit && <figcaption style={{ fontSize: 12, color: "var(--mute2)", marginTop: 8 }}>{it.image.credit}</figcaption>}
         </figure>
@@ -166,8 +166,8 @@ function Lead({ it, n, preview, box }) {
           {preview && !href && <p style={{ margin: "0 0 10px", fontSize: 11, fontWeight: 700, color: "var(--mute2)", textTransform: "uppercase", letterSpacing: ".1em" }}>{it.status} · page made on publish</p>}
           <p style={{ margin: 0, fontSize: "clamp(17px, 1.6vw, 19px)", lineHeight: 1.65, color: "var(--ink2)" }}>{it.summary}</p>
           {it.why_it_matters && (
-            <div style={{ margin: "20px 0 0", padding: "14px 18px", background: "var(--paper)", borderRadius: 12, borderLeft: `4px solid ${n.accent}` }}>
-              <p style={{ ...KICKER, fontSize: 11, color: n.accent, margin: "0 0 6px" }}>Why it matters</p>
+            <div style={{ margin: "20px 0 0", padding: "14px 18px", background: "var(--paper)", borderRadius: 3, borderLeft: `4px solid ${n.accent}` }}>
+              <p style={{ ...KICKER, fontSize: 11, color: `color-mix(in srgb, ${n.accent} 62%, var(--ink))`, margin: "0 0 6px" }}>Why it matters</p>
               <p style={{ margin: 0, fontSize: 15.5, lineHeight: 1.6, color: "var(--ink2)" }}>{it.why_it_matters}</p>
             </div>
           )}
@@ -179,7 +179,7 @@ function Lead({ it, n, preview, box }) {
           )}
           {href && (
             <p style={{ margin: "22px 0 0" }}>
-              <Link href={href} style={{ display: "inline-flex", alignItems: "center", gap: 8, background: "var(--ink)", color: "var(--bg)", textDecoration: "none", fontWeight: 600, fontSize: 15, padding: "12px 20px", borderRadius: 999 }}>Read the full story and sources <span aria-hidden="true">→</span></Link>
+              <Link href={href} style={{ display: "inline-flex", alignItems: "center", gap: 8, background: "var(--ink)", color: "var(--bg)", textDecoration: "none", fontWeight: 600, fontSize: 15, padding: "12px 20px", borderRadius: 3 }}>Read the full story and sources <span aria-hidden="true">→</span></Link>
             </p>
           )}
         </div>
@@ -246,7 +246,7 @@ function StatPanel({ k, n }) {
   return (
     <div style={{ height: "clamp(150px, 16vw, 200px)", background: "var(--paper)", borderBottom: "1px solid var(--line)", padding: "22px 24px", boxSizing: "border-box", display: "flex", flexDirection: "column", justifyContent: "flex-end", position: "relative", overflow: "hidden" }}>
       <span aria-hidden="true" style={{ position: "absolute", top: 0, left: 0, right: 0, height: 4, background: n.accent }} />
-      <span style={{ fontFamily: SERIF, fontSize: "clamp(46px, 6vw, 68px)", lineHeight: 0.95, color: n.accent, letterSpacing: "-.02em", fontVariantNumeric: "tabular-nums", overflowWrap: "anywhere" }}>{t.value}</span>
+      <span style={{ fontFamily: SERIF, fontSize: "clamp(46px, 6vw, 68px)", lineHeight: 0.95, color: `color-mix(in srgb, ${n.accent} 62%, var(--ink))`, letterSpacing: "-.02em", fontVariantNumeric: "tabular-nums", overflowWrap: "anywhere" }}>{t.value}</span>
       <span style={{ marginTop: 10, fontSize: 13, lineHeight: 1.4, color: "var(--ink2)" }}>{t.unit ? <span style={{ color: "var(--mute)" }}>{t.unit} · </span> : null}{k.label}</span>
     </div>
   );
@@ -261,7 +261,7 @@ function StoryCard({ it, n, idx, preview, top = false }) {
   const panel = top && !img && first;
   const stripe = !top || (!img && !first);
   return (
-    <article id={`story-${it.id}`} style={{ background: "var(--card)", border: "1px solid var(--line)", borderRadius: 16, overflow: "hidden", display: "flex", flexDirection: "column", scrollMarginTop: 90, minWidth: 0 }}>
+    <article id={`story-${it.id}`} style={{ background: "var(--card)", border: "1px solid var(--line)", borderRadius: 3, overflow: "hidden", display: "flex", flexDirection: "column", scrollMarginTop: 90, minWidth: 0 }}>
       {top && img && (
         <div style={{ position: "relative", height: "clamp(150px, 16vw, 200px)" }}>
           <img src={img.src} alt={img.alt || ""} loading="lazy" style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
@@ -279,13 +279,13 @@ function StoryCard({ it, n, idx, preview, top = false }) {
           <h3 style={{ margin: 0, fontFamily: SERIF, fontWeight: 400, fontSize: top ? "clamp(22px, 2.2vw, 26px)" : 21, lineHeight: 1.22, flex: 1, minWidth: 0 }}>
             {href ? <Link href={href} style={{ textDecoration: "none" }}>{head}</Link> : head}
           </h3>
-          {!top && img && <img src={img.src} alt={img.alt || ""} title={img.credit || undefined} loading="lazy" width={76} height={76} style={{ width: 76, height: 76, objectFit: "cover", borderRadius: 10, flex: "none" }} />}
+          {!top && img && <img src={img.src} alt={img.alt || ""} title={img.credit || undefined} loading="lazy" width={76} height={76} style={{ width: 76, height: 76, objectFit: "cover", borderRadius: 3, flex: "none" }} />}
         </div>
         {preview && !href && <p style={{ margin: 0, fontSize: 11, fontWeight: 700, color: "var(--mute2)", textTransform: "uppercase", letterSpacing: ".1em" }}>{it.status} · page made on publish</p>}
         {it.summary && <p style={{ margin: 0, fontSize: top ? 15.5 : 14.5, lineHeight: 1.6, color: "var(--mute)", display: "-webkit-box", WebkitLineClamp: top ? 4 : 3, WebkitBoxOrient: "vertical", overflow: "hidden" }}>{it.summary}</p>}
         {t && !panel && (
           <div style={{ display: "flex", gap: 12, alignItems: "baseline", padding: "12px 0 0", borderTop: "1px solid var(--line)", marginTop: "auto" }}>
-            <span style={{ fontFamily: SERIF, fontSize: 30, lineHeight: 1, color: n.accent, fontVariantNumeric: "tabular-nums", flex: "none", maxWidth: "55%", overflowWrap: "anywhere" }}>{t.value}</span>
+            <span style={{ fontFamily: SERIF, fontSize: 30, lineHeight: 1, color: `color-mix(in srgb, ${n.accent} 62%, var(--ink))`, fontVariantNumeric: "tabular-nums", flex: "none", maxWidth: "55%", overflowWrap: "anywhere" }}>{t.value}</span>
             <span style={{ fontSize: 12.5, lineHeight: 1.4, color: "var(--ink2)", minWidth: 0 }}>{t.unit ? <span style={{ color: "var(--mute)" }}>{t.unit} · </span> : null}{first.label}</span>
           </div>
         )}
@@ -314,9 +314,9 @@ function EventCard({ e, n }) {
   const place = [e.city, e.country].filter(Boolean).join(", ");
   const name = httpUrl(e.url) ? <a href={e.url} rel="noopener" style={{ color: "var(--ink)", textDecoration: "none" }}>{e.name}</a> : e.name;
   return (
-    <li style={{ display: "flex", gap: 14, alignItems: "flex-start", background: "var(--card)", border: "1px solid var(--line)", borderRadius: 14, padding: 14, minWidth: 0 }}>
+    <li style={{ display: "flex", gap: 14, alignItems: "flex-start", background: "var(--card)", border: "1px solid var(--line)", borderRadius: 3, padding: 14, minWidth: 0 }}>
       {m && (
-        <span aria-hidden="true" style={{ flex: "none", width: 58, textAlign: "center", borderRadius: 10, overflow: "hidden", border: "1px solid var(--line)" }}>
+        <span aria-hidden="true" style={{ flex: "none", width: 58, textAlign: "center", borderRadius: 3, overflow: "hidden", border: "1px solid var(--line)" }}>
           <span style={{ display: "block", background: n.accent, color: "#fff", fontSize: 11, fontWeight: 700, letterSpacing: ".1em", textTransform: "uppercase", padding: "3px 0" }}>{MON[Number(m[2]) - 1]}</span>
           <span style={{ display: "block", fontFamily: SERIF, fontSize: 26, lineHeight: 1.3, color: "var(--ink)", background: "var(--paper)" }}>{Number(m[3])}</span>
         </span>
@@ -329,7 +329,7 @@ function EventCard({ e, n }) {
   );
 }
 
-const btn = (bg, fg, border) => ({ display: "inline-flex", alignItems: "center", gap: 8, background: bg, color: fg, border: border || "none", textDecoration: "none", fontWeight: 600, fontSize: 15, padding: "12px 20px", borderRadius: 999 });
+const btn = (bg, fg, border) => ({ display: "inline-flex", alignItems: "center", gap: 8, background: bg, color: fg, border: border || "none", textDecoration: "none", fontWeight: 600, fontSize: 15, padding: "12px 20px", borderRadius: 3 });
 
 export default async function IssueView({ issue, preview = false }) {
   const n = bySlug(issue.newsletter);
@@ -358,7 +358,7 @@ export default async function IssueView({ issue, preview = false }) {
     <article style={{ paddingBottom: 72 }}>
       {!preview && <JsonLd data={issueJsonLd(issue, items)} />}
       {preview && (
-        <div role="note" style={{ background: issue.dry_run ? "#7A1F1F" : "#16140F", color: "#fff", padding: "10px 16px", textAlign: "center", fontSize: 14, fontWeight: 600, letterSpacing: ".04em" }}>
+        <div role="note" style={{ background: issue.dry_run ? "#7A1F1F" : "#11110D", color: "#fff", padding: "10px 16px", textAlign: "center", fontSize: 14, fontWeight: 600, letterSpacing: ".04em" }}>
           {issue.dry_run ? "DRY RUN · " : ""}PREVIEW · status: {issue.status} · not public, not indexed{issue.dry_run ? " · never published or sent" : ""}
         </div>
       )}
@@ -374,21 +374,21 @@ export default async function IssueView({ issue, preview = false }) {
                 {masthead(n)}
               </p>
               <p style={{ margin: "16px 0 18px", display: "flex", flexWrap: "wrap", gap: 8, alignItems: "center" }}>
-                <span style={{ background: n.accent, color: "#fff", fontSize: 12.5, fontWeight: 700, letterSpacing: ".08em", textTransform: "uppercase", padding: "5px 12px", borderRadius: 999 }}>{issueLabel(issue.issue_no)}</span>
+                <span style={{ background: n.accent, color: "#fff", fontSize: 12.5, fontWeight: 700, letterSpacing: ".08em", textTransform: "uppercase", padding: "5px 12px", borderRadius: 3 }}>{issueLabel(issue.issue_no)}</span>
                 <time dateTime={dateStr(issue.issue_date)} style={{ fontSize: 14, color: "var(--ink2)", fontWeight: 500 }}>{fmtDate(dateStr(issue.issue_date))}</time>
                 <span style={{ fontSize: 14, color: "var(--mute)" }}>{items.length} {items.length === 1 ? "story" : "stories"}{regionsCovered.length ? ` from ${regionsCovered.length} ${regionsCovered.length === 1 ? "region" : "regions"}` : ""}</span>
               </p>
               <h1 style={{ fontSize: "clamp(32px, 5vw, 58px)", lineHeight: 1.05, letterSpacing: "-.02em", fontWeight: 400, fontFamily: SERIF, color: "var(--ink)", margin: "0 0 18px" }}>{issue.subject}</h1>
               {issue.intro && <p data-summary="true" style={{ margin: 0, fontSize: "clamp(17px, 1.7vw, 20px)", lineHeight: 1.6, color: "var(--ink2)", maxWidth: 640 }}>{issue.intro}</p>}
               <div style={{ display: "flex", flexWrap: "wrap", gap: 10, marginTop: 24 }}>
-                <a href="#subscribe" style={btn("#C62828", "#fff")}>Subscribe free</a>
+                <a href="#subscribe" style={btn("var(--accent-bg)", "#fff")}>Subscribe free</a>
                 {magLink && <Link href={magLink} style={btn("transparent", "var(--ink)", "1.5px solid var(--ink)")}>Read the magazine edition <span aria-hidden="true">→</span></Link>}
               </div>
               <p style={{ margin: "12px 0 0", fontSize: 13, color: "var(--mute)" }}>{n.cadenceLabel} · free · {n.reader}</p>
             </div>
             {cover && (
               <figure style={{ flex: "0 1 420px", margin: "0 auto", minWidth: 0, maxWidth: "min(100%, 420px)" }}>
-                <img src={cover} alt={coverAlt} width={1200} height={issue.cover?.sq ? 1200 : 630} style={{ width: "100%", height: "auto", display: "block", borderRadius: 14, boxShadow: "0 30px 60px -28px rgba(22,20,15,.55), 0 0 0 1px rgba(0,0,0,.05)", transform: "rotate(-1.2deg)" }} />
+                <img src={cover} alt={coverAlt} width={1200} height={issue.cover?.sq ? 1200 : 630} style={{ width: "100%", height: "auto", display: "block", borderRadius: 3, boxShadow: "0 30px 60px -28px rgba(22,20,15,.55), 0 0 0 1px rgba(0,0,0,.05)", transform: "rotate(-1.2deg)" }} />
                 {issue.cover?.credit && <figcaption style={{ fontSize: 12, color: "var(--mute2)", marginTop: 10 }}>{issue.cover.credit}</figcaption>}
               </figure>
             )}
@@ -404,7 +404,7 @@ export default async function IssueView({ issue, preview = false }) {
             <ol style={{ listStyle: "none", margin: 0, padding: 0, display: "grid", gap: "4px 32px", gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 340px), 1fr))" }}>
               {[lead, ...rest].filter(Boolean).map((it, i) => (
                 <li key={it.id} style={{ display: "flex", gap: 12, alignItems: "baseline", padding: "8px 0", borderTop: "1px solid var(--line)" }}>
-                  <span style={{ fontFamily: SERIF, fontSize: 15, color: n.accent, flex: "none", width: 22 }}>{String(i + 1).padStart(2, "0")}</span>
+                  <span style={{ fontFamily: SERIF, fontSize: 15, color: `color-mix(in srgb, ${n.accent} 62%, var(--ink))`, flex: "none", width: 22 }}>{String(i + 1).padStart(2, "0")}</span>
                   <a href={`#story-${it.id}`} style={{ fontSize: 14.5, lineHeight: 1.4, color: "var(--ink2)", textDecoration: "none" }}>{it.headline}</a>
                 </li>
               ))}
@@ -446,8 +446,8 @@ export default async function IssueView({ issue, preview = false }) {
             {spot && spot.name && (
               <section aria-labelledby="spot-h" style={{ flex: "1 1 360px", minWidth: 0 }}>
                 <SectionHead id="spot-h" n={n}>Spotlight</SectionHead>
-                <div style={{ background: "var(--paper)", borderRadius: 18, padding: "24px 24px 22px", border: "1px solid var(--line)" }}>
-                  <p style={{ ...KICKER, fontSize: 11, color: n.accent, margin: "0 0 10px" }}>{spot.kind === "company" ? "Company spotlight" : "Expert spotlight"} · chosen by the editors, not paid</p>
+                <div style={{ background: "var(--paper)", borderRadius: 3, padding: "24px 24px 22px", border: "1px solid var(--line)" }}>
+                  <p style={{ ...KICKER, fontSize: 11, color: `color-mix(in srgb, ${n.accent} 62%, var(--ink))`, margin: "0 0 10px" }}>{spot.kind === "company" ? "Company spotlight" : "Expert spotlight"} · chosen by the editors, not paid</p>
                   <p style={{ margin: "0 0 4px", fontFamily: SERIF, fontSize: 28, lineHeight: 1.15, color: "var(--ink)" }}>{spot.name}</p>
                   {(spot.role || (spot.org && spot.org !== spot.name)) && <p style={{ margin: "0 0 10px", fontSize: 14, color: "var(--mute)" }}>{[spot.role, spot.org !== spot.name ? spot.org : null].filter(Boolean).join(", ")}</p>}
                   {spot.text && <p style={{ margin: "10px 0 0", fontSize: 16, lineHeight: 1.65, color: "var(--ink2)" }}>{spot.text}</p>}
@@ -493,7 +493,7 @@ export default async function IssueView({ issue, preview = false }) {
               <p style={{ margin: "0 0 22px", fontSize: 16.5, lineHeight: 1.6, color: "var(--panel-mute)", maxWidth: 560 }}>This issue, laid out as a magazine: turn the pages on screen, or get the PDF by email to read offline and share with your team.</p>
               {magLink && (
                 <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
-                  <Link href={magLink} style={btn("#C62828", "#fff")}>Open the magazine <span aria-hidden="true">→</span></Link>
+                  <Link href={magLink} style={btn("var(--accent-bg)", "#fff")}>Open the magazine <span aria-hidden="true">→</span></Link>
                   {mag.pdf?.file && <Link href={`${magLink}#pdf`} style={btn("transparent", "var(--panel-ink)", "1.5px solid var(--panel-line)")}>Get the PDF</Link>}
                 </div>
               )}

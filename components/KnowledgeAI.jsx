@@ -119,14 +119,14 @@ export default function KnowledgeAI({ slug, title, tag }) {
       {/* Badges */}
       <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 16, flexWrap: "wrap" }}>
         {tag && (
-          <span style={{ display: "inline-block", fontSize: 10, fontWeight: 700, color: "var(--gold)", textTransform: "uppercase", letterSpacing: 1.5, background: "rgba(154,114,56,0.06)", padding: "4px 12px", borderRadius: 10 }}>
+          <span style={{ display: "inline-block", fontSize: 10, fontWeight: 700, color: "var(--gold)", textTransform: "uppercase", letterSpacing: 1.5, background: "rgba(133,96,26,0.06)", padding: "4px 12px", borderRadius: 3 }}>
             {tag}
           </span>
         )}
-        <span style={{ fontSize: 10, fontWeight: 600, color: "var(--mute2)", background: "var(--paper)", padding: "4px 10px", borderRadius: 10 }}>
+        <span style={{ fontSize: 10, fontWeight: 600, color: "var(--mute2)", background: "var(--paper)", padding: "4px 10px", borderRadius: 3 }}>
           Updated {UPDATED_SHORT}
         </span>
-        <span style={{ fontSize: 10, fontWeight: 600, color: "var(--gold)", background: "rgba(154,114,56,0.06)", padding: "4px 10px", borderRadius: 10 }}>
+        <span style={{ fontSize: 10, fontWeight: 600, color: "var(--gold)", background: "rgba(133,96,26,0.06)", padding: "4px 10px", borderRadius: 3 }}>
           AI-Generated from Verified Sources
         </span>
       </div>
@@ -140,10 +140,10 @@ export default function KnowledgeAI({ slug, title, tag }) {
       {content && parseContent(content)}
 
       {content && (
-        <div style={{ marginTop: 56, padding: "32px 28px", borderRadius: 16, background: "linear-gradient(135deg, rgba(154,114,56,0.06), rgba(154,114,56,0.02))", border: "1px solid rgba(154,114,56,0.12)", textAlign: "center" }}>
+        <div style={{ marginTop: 56, padding: "32px 28px", borderRadius: 3, background: "linear-gradient(135deg, rgba(133,96,26,0.06), rgba(133,96,26,0.02))", border: "1px solid rgba(133,96,26,0.12)", textAlign: "center" }}>
           <div style={{ fontSize: 18, fontWeight: 700, color: "var(--ink)", marginBottom: 8 }}>Have more questions?</div>
           <div style={{ fontSize: 14, color: "var(--mute)", marginBottom: 16 }}>Ask Potatopedia AI for instant, data-backed answers.</div>
-          <Link href="/ask" style={{ display: "inline-block", padding: "12px 28px", borderRadius: 12, background: "var(--accent-bg)", color: "#fff", fontSize: 14, fontWeight: 700, textDecoration: "none" }}>
+          <Link href="/ask" style={{ display: "inline-block", padding: "12px 28px", borderRadius: 3, background: "var(--accent-bg)", color: "#fff", fontSize: 14, fontWeight: 700, textDecoration: "none" }}>
             Ask Potatopedia AI &rarr;
           </Link>
         </div>

@@ -366,7 +366,7 @@ export default async function VarietyDetailPage({ params }) {
               <p className="k" style={{ marginBottom: 10 }}>Ask about this variety</p>
               <form action="/ask" method="get" role="search" style={{ display: "flex", gap: 8 }}>
                 <label className="pp-sr" htmlFor="v-ask">Your question about {v.name}</label>
-                <input id="v-ask" name="q" required placeholder={`Is ${v.name} good for hot climates?`} style={{ flex: 1, minWidth: 0, border: "1px solid var(--line2)", borderRadius: 12, padding: "12px", font: "inherit", fontSize: 14, background: "var(--card)", color: "var(--ink)" }} />
+                <input id="v-ask" name="q" required placeholder={`Is ${v.name} good for hot climates?`} style={{ flex: 1, minWidth: 0, border: "1px solid var(--line2)", borderRadius: 3, padding: "12px", font: "inherit", fontSize: 14, background: "var(--card)", color: "var(--ink)" }} />
                 <button type="submit" className="btn-red" style={{ minHeight: 44, padding: "0 16px" }}>Ask</button>
               </form>
             </div>

@@ -158,7 +158,7 @@ export async function generateMetadata({ params }) {
 const sH2 = { fontSize: 34, lineHeight: 1.1, marginTop: 48, marginBottom: 14, color: "var(--ink)" };
 const sP = { fontSize: 17, color: "var(--ink2)", lineHeight: 1.75, marginBottom: 18 };
 const sIntro = { ...sP, fontSize: 18.5 };
-const sTh = { padding: "10px 12px 10px 0", textAlign: "left", background: "transparent", color: "var(--mute2)", fontSize: 11.5, fontWeight: 500, letterSpacing: ".12em", textTransform: "uppercase", borderBottom: "1px solid var(--line2)" };
+const sTh = { padding: "10px 12px 10px 0", textAlign: "left", background: "transparent", color: "var(--mute2)", fontSize: 11.5, fontWeight: 500, letterSpacing: ".09em", textTransform: "uppercase", borderBottom: "1px solid var(--line2)" };
 const sTd = { padding: "11px 12px 11px 0", fontSize: 14.5, borderBottom: "1px solid var(--line)", color: "var(--ink)" };
 const sSource = { fontSize: 12.5, color: "var(--mute2)", marginTop: 8, marginBottom: 24 };
 
@@ -204,7 +204,7 @@ function StatCallout({ number, unit, context, source }) {
     <div style={{ margin: "32px 0", display: "flex", gap: 22, alignItems: "baseline", borderTop: "1px solid var(--gold-line)", borderBottom: "1px solid var(--gold-line)", padding: "18px 0", flexWrap: "wrap" }}>
       <div style={{ flex: "none", minWidth: 120 }}>
         <span style={{ fontFamily: "var(--hp-serif), Georgia, serif", fontSize: 46, lineHeight: 1, color: "var(--gold)" }}>{number}</span>
-        {unit && <span style={{ display: "block", fontSize: 11.5, letterSpacing: ".14em", textTransform: "uppercase", color: "var(--mute2)", marginTop: 6 }}>{unit}</span>}
+        {unit && <span style={{ display: "block", fontSize: 11.5, letterSpacing: ".09em", textTransform: "uppercase", color: "var(--mute2)", marginTop: 6 }}>{unit}</span>}
       </div>
       <div style={{ flex: 1, minWidth: 200 }}>
         <div style={{ fontSize: 15.5, color: "var(--ink2)", lineHeight: 1.65 }}>{context}</div>
@@ -495,13 +495,13 @@ function TopProducingCountries() {
               const series = PRODUCTION_TIMESERIES[c.slug] || {};
               const trend = trendLabel(c.slug);
               const fmt = (v) => v == null ? "—" : v.toFixed(2);
-              const trendColor = trend?.dir === "rising" ? "var(--gold)" : trend?.dir === "declining" ? "var(--gold)" : "#888";
+              const trendColor = trend?.dir === "rising" ? "var(--gold)" : trend?.dir === "declining" ? "var(--gold)" : "var(--mute2)";
               return (
-                <tr key={c.slug} style={{ background: i < 3 ? "rgba(154,114,56,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
+                <tr key={c.slug} style={{ background: i < 3 ? "rgba(133,96,26,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
                   <td style={{ ...sTd, padding: "8px 6px", textAlign: "center", fontWeight: 600, color: "var(--mute2)" }}>{c.rank}</td>
                   <td style={{ ...sTd, padding: "8px 6px" }}>{c.profile ? <Link href={"/country/" + c.slug} style={{ color: "var(--ink)", textDecoration: "none", fontWeight: i < 3 ? 700 : 500 }}>{c.flag} {c.name}</Link> : <span style={{ color: "var(--ink)", fontWeight: 500 }}>{c.flag} {c.name}</span>}</td>
                   {[2018,2019,2020,2021,2022,2023,2024].map((y) => (
-                    <td key={y} style={{ ...sTd, padding: "8px 6px", textAlign: "right", fontVariantNumeric: "tabular-nums", color: y === 2024 ? "var(--gold)" : "#444", fontWeight: y === 2024 ? 700 : 400 }}>{fmt(series[y])}</td>
+                    <td key={y} style={{ ...sTd, padding: "8px 6px", textAlign: "right", fontVariantNumeric: "tabular-nums", color: y === 2024 ? "var(--gold)" : "var(--mute)", fontWeight: y === 2024 ? 700 : 400 }}>{fmt(series[y])}</td>
                   ))}
                   <td style={{ ...sTd, padding: "8px 6px", textAlign: "right", color: trendColor, fontWeight: 700, fontSize: 12 }}>
                     {trend ? `${trend.sym} ${trend.pct >= 0 ? "+" : ""}${trend.pct.toFixed(0)}%` : "—"}
@@ -515,7 +515,7 @@ function TopProducingCountries() {
       <p style={sSource}>Source: FAOSTAT (UN FAO) — Crops and Livestock Products dataset (Item 116, Potatoes). Production in million tonnes. 2024 figures are most-recently-validated; some reflect preliminary national submissions. The 7-year column shows percentage change 2018→2024.</p>
 
       {/* Long-tail producers (M2 from comprehensive SEO audit): plain-text country list for ranks 31–100 */}
-      <details style={{ marginTop: 20, background: "var(--paper)", border: "1px solid var(--line)", borderRadius: 10, padding: "14px 18px" }}>
+      <details style={{ marginTop: 20, background: "var(--paper)", border: "1px solid var(--line)", borderRadius: 3, padding: "14px 18px" }}>
         <summary style={{ cursor: "pointer", listStyle: "none", display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: 13, fontWeight: 700, color: "var(--ink)" }}>
           <span>Producers ranked 31–100 (FAOSTAT 2024)</span>
           <span style={{ fontSize: 10, color: "var(--mute3)" }}>▾</span>
@@ -591,7 +591,7 @@ function TopProducingCountries() {
         <h2 style={{ fontSize: 20, fontWeight: 700, color: "var(--ink)", marginBottom: 16 }}>Explore Country Profiles</h2>
         <div style={{ display: "flex", gap: 10, overflowX: "auto", paddingBottom: 8 }}>
           {topCountries.map((c) => (
-            <Link key={c.slug} href={"/country/" + c.slug} style={{ background: "var(--card)", border: "1px solid var(--line)", borderRadius: 10, padding: "10px 16px", textDecoration: "none", color: "inherit", display: "flex", alignItems: "center", gap: 8, flexShrink: 0, transition: "border-color 0.2s" }}>
+            <Link key={c.slug} href={"/country/" + c.slug} style={{ background: "var(--card)", border: "1px solid var(--line)", borderRadius: 3, padding: "10px 16px", textDecoration: "none", color: "inherit", display: "flex", alignItems: "center", gap: 8, flexShrink: 0, transition: "border-color 0.2s" }}>
               <span style={{ fontSize: 20 }}>{c.flag}</span>
               <div>
                 <div style={{ fontSize: 13, fontWeight: 600, color: "var(--ink)", whiteSpace: "nowrap" }}>{c.name}</div>
@@ -691,7 +691,7 @@ function PotatoNutritionFacts() {
           <thead><tr>{["Nutrient","Amount per Medium Potato","% Daily Value"].map((h) => <th key={h} style={sTh}>{h}</th>)}</tr></thead>
           <tbody>
             {nutrients.map((r, i) => (
-              <tr key={r[0]} style={{ background: i < 3 ? "rgba(154,114,56,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
+              <tr key={r[0]} style={{ background: i < 3 ? "rgba(133,96,26,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
                 <td style={sTd}>{r[0]}</td><td style={{ ...sTd, fontWeight: i < 5 ? 600 : 400 }}>{r[1]}</td><td style={sTd}>{r[2]}</td>
               </tr>
             ))}
@@ -759,7 +759,7 @@ function PotatoNutritionFacts() {
         <h2 style={{ fontSize: 20, fontWeight: 700, color: "var(--ink)", marginBottom: 16 }}>Top Potato Consuming Countries</h2>
         <div style={{ display: "flex", gap: 10, overflowX: "auto", paddingBottom: 8 }}>
           {relatedCountries.map((c) => (
-            <Link key={c.slug} href={"/country/" + c.slug} style={{ background: "var(--card)", border: "1px solid var(--line)", borderRadius: 10, padding: "10px 16px", textDecoration: "none", color: "inherit", display: "flex", alignItems: "center", gap: 8, flexShrink: 0 }}>
+            <Link key={c.slug} href={"/country/" + c.slug} style={{ background: "var(--card)", border: "1px solid var(--line)", borderRadius: 3, padding: "10px 16px", textDecoration: "none", color: "inherit", display: "flex", alignItems: "center", gap: 8, flexShrink: 0 }}>
               <span style={{ fontSize: 20 }}>{c.flag}</span>
               <div>
                 <div style={{ fontSize: 13, fontWeight: 600, color: "var(--ink)", whiteSpace: "nowrap" }}>{c.name}</div>
@@ -886,14 +886,14 @@ function PotatoVarietiesGuide() {
       <div className="pp-varieties-grid" style={{ display: "grid", gridTemplateColumns: "repeat(2, 1fr)", gap: 16, marginBottom: 32 }}>
         <style>{`@media (max-width: 640px) { .pp-varieties-grid { grid-template-columns: 1fr !important; } }`}</style>
         {varieties.map((v) => (
-          <div key={v.name} style={{ background: "var(--paper)", border: "1px solid var(--line)", borderRadius: 12, padding: "20px 18px" }}>
+          <div key={v.name} style={{ background: "var(--paper)", border: "1px solid var(--line)", borderRadius: 3, padding: "20px 18px" }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 6 }}>
               <div style={{ fontWeight: 700, fontSize: 16, color: "var(--ink)" }}>{v.name}</div>
               <span style={{ fontSize: 10, color: "var(--mute2)" }}>{v.origin}</span>
             </div>
             <div style={{ display: "flex", gap: 6, marginBottom: 8, flexWrap: "wrap" }}>
-              <span style={{ display: "inline-block", fontSize: 10, fontWeight: 700, color: "var(--gold)", textTransform: "uppercase", letterSpacing: 1, background: "rgba(154,114,56,0.06)", padding: "2px 8px", borderRadius: 8 }}>{v.type}</span>
-              <span style={{ fontSize: 10, fontWeight: 600, color: "var(--mute)", background: "var(--paper)", padding: "2px 8px", borderRadius: 8 }}>Best for: {v.best}</span>
+              <span style={{ display: "inline-block", fontSize: 10, fontWeight: 700, color: "var(--gold)", textTransform: "uppercase", letterSpacing: 1, background: "rgba(133,96,26,0.06)", padding: "2px 8px", borderRadius: 3 }}>{v.type}</span>
+              <span style={{ fontSize: 10, fontWeight: 600, color: "var(--mute)", background: "var(--paper)", padding: "2px 8px", borderRadius: 3 }}>Best for: {v.best}</span>
             </div>
             <p style={{ fontSize: 13, color: "var(--mute)", lineHeight: 1.6, margin: 0 }}>{v.desc}</p>
           </div>
@@ -918,7 +918,7 @@ function PotatoVarietiesGuide() {
         <h2 style={{ fontSize: 20, fontWeight: 700, color: "var(--ink)", marginBottom: 16 }}>Explore Country Profiles</h2>
         <div style={{ display: "flex", gap: 10, overflowX: "auto", paddingBottom: 8 }}>
           {relatedCountries.map((c) => (
-            <Link key={c.slug} href={"/country/" + c.slug} style={{ background: "var(--card)", border: "1px solid var(--line)", borderRadius: 10, padding: "10px 16px", textDecoration: "none", color: "inherit", display: "flex", alignItems: "center", gap: 8, flexShrink: 0 }}>
+            <Link key={c.slug} href={"/country/" + c.slug} style={{ background: "var(--card)", border: "1px solid var(--line)", borderRadius: 3, padding: "10px 16px", textDecoration: "none", color: "inherit", display: "flex", alignItems: "center", gap: 8, flexShrink: 0 }}>
               <span style={{ fontSize: 20 }}>{c.flag}</span>
               <div>
                 <div style={{ fontSize: 13, fontWeight: 600, color: "var(--ink)", whiteSpace: "nowrap" }}>{c.name}</div>
@@ -1014,7 +1014,7 @@ function GlobalPotatoTrade() {
           <thead><tr>{["Rank","Country","Export Value","Global Share"].map((h) => <th key={h} style={sTh}>{h}</th>)}</tr></thead>
           <tbody>
             {fryExporters.map((r, i) => (
-              <tr key={r[1]} style={{ background: i < 2 ? "rgba(154,114,56,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
+              <tr key={r[1]} style={{ background: i < 2 ? "rgba(133,96,26,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
                 <td style={sTd}>{r[0]}</td><td style={{ ...sTd, fontWeight: i < 2 ? 600 : 400 }}>{r[1]}</td><td style={sTd}>{r[2]}</td><td style={{ ...sTd, color: "var(--gold)", fontWeight: 600 }}>{r[3]}</td>
               </tr>
             ))}
@@ -1061,10 +1061,10 @@ function GlobalPotatoTrade() {
               const t = TRADE_TIMESERIES[slug];
               if (!t) return null;
               return (
-                <tr key={slug} style={{ background: i < 3 ? "rgba(154,114,56,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
+                <tr key={slug} style={{ background: i < 3 ? "rgba(133,96,26,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
                   <td style={{ ...sTd, padding: "8px 6px", fontWeight: i < 3 ? 700 : 500 }}><Link href={"/country/" + slug} style={{ color: "var(--ink)", textDecoration: "none" }}>{name}</Link></td>
                   {[2018,2019,2020,2021,2022,2023,2024].map((y) => (
-                    <td key={y} style={{ ...sTd, padding: "8px 6px", textAlign: "right", fontVariantNumeric: "tabular-nums", color: y === 2024 ? "var(--gold)" : "#444", fontWeight: y === 2024 ? 700 : 400 }}>{t.export_val[y] != null ? `$${t.export_val[y].toFixed(0)}M` : "—"}</td>
+                    <td key={y} style={{ ...sTd, padding: "8px 6px", textAlign: "right", fontVariantNumeric: "tabular-nums", color: y === 2024 ? "var(--gold)" : "var(--mute)", fontWeight: y === 2024 ? 700 : 400 }}>{t.export_val[y] != null ? `$${t.export_val[y].toFixed(0)}M` : "—"}</td>
                   ))}
                 </tr>
               );
@@ -1110,7 +1110,7 @@ function GlobalPotatoTrade() {
         <h2 style={{ fontSize: 20, fontWeight: 700, color: "var(--ink)", marginBottom: 16 }}>Major Potato Trading Nations</h2>
         <div style={{ display: "flex", gap: 10, overflowX: "auto", paddingBottom: 8 }}>
           {tradeCountries.map((c) => (
-            <Link key={c.slug} href={"/country/" + c.slug} style={{ background: "var(--card)", border: "1px solid var(--line)", borderRadius: 10, padding: "10px 16px", textDecoration: "none", color: "inherit", display: "flex", alignItems: "center", gap: 8, flexShrink: 0 }}>
+            <Link key={c.slug} href={"/country/" + c.slug} style={{ background: "var(--card)", border: "1px solid var(--line)", borderRadius: 3, padding: "10px 16px", textDecoration: "none", color: "inherit", display: "flex", alignItems: "center", gap: 8, flexShrink: 0 }}>
               <span style={{ fontSize: 20 }}>{c.flag}</span>
               <div>
                 <div style={{ fontSize: 13, fontWeight: 600, color: "var(--ink)", whiteSpace: "nowrap" }}>{c.name}</div>
@@ -1221,7 +1221,7 @@ function HowPotatoesAreProcessed() {
           <thead><tr>{["Company","Country","Revenue","Products","Notes"].map((h) => <th key={h} style={sTh}>{h}</th>)}</tr></thead>
           <tbody>
             {processors.map((r, i) => (
-              <tr key={r[0]} style={{ background: i < 3 ? "rgba(154,114,56,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
+              <tr key={r[0]} style={{ background: i < 3 ? "rgba(133,96,26,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
                 <td style={{ ...sTd, fontWeight: 600 }}>{r[0]}</td><td style={sTd}>{r[1]}</td><td style={sTd}>{r[2]}</td><td style={sTd}>{r[3]}</td><td style={{ ...sTd, color: "var(--mute2)", fontSize: 12 }}>{r[4]}</td>
               </tr>
             ))}
@@ -1263,7 +1263,7 @@ function HowPotatoesAreProcessed() {
         <h2 style={{ fontSize: 20, fontWeight: 700, color: "var(--ink)", marginBottom: 16 }}>Major Processing Nations</h2>
         <div style={{ display: "flex", gap: 10, overflowX: "auto", paddingBottom: 8 }}>
           {processingCountries.map((c) => (
-            <Link key={c.slug} href={"/country/" + c.slug} style={{ background: "var(--card)", border: "1px solid var(--line)", borderRadius: 10, padding: "10px 16px", textDecoration: "none", color: "inherit", display: "flex", alignItems: "center", gap: 8, flexShrink: 0 }}>
+            <Link key={c.slug} href={"/country/" + c.slug} style={{ background: "var(--card)", border: "1px solid var(--line)", borderRadius: 3, padding: "10px 16px", textDecoration: "none", color: "inherit", display: "flex", alignItems: "center", gap: 8, flexShrink: 0 }}>
               <span style={{ fontSize: 20 }}>{c.flag}</span>
               <div>
                 <div style={{ fontSize: 13, fontWeight: 600, color: "var(--ink)", whiteSpace: "nowrap" }}>{c.name}</div>
@@ -1372,7 +1372,7 @@ function PotatoConsumptionPerCapita() {
               const slug = countrySlugMap[r[2]];
               const nameCell = slug ? <Link href={"/country/" + slug} style={{ color: "var(--ink)", textDecoration: "none", fontWeight: i < 3 ? 600 : 400 }}>{r[1]} {r[2]}</Link> : <span>{r[1]} {r[2]}</span>;
               return (
-                <tr key={r[0]} style={{ background: i < 3 ? "rgba(154,114,56,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
+                <tr key={r[0]} style={{ background: i < 3 ? "rgba(133,96,26,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
                   <td style={sTd}>{r[0]}</td>
                   <td style={sTd}>{nameCell}</td>
                   <td style={{ ...sTd, fontWeight: 600, color: "var(--gold)" }}>{r[3]}</td>
@@ -1427,7 +1427,7 @@ function PotatoConsumptionPerCapita() {
         <h2 style={{ fontSize: 20, fontWeight: 700, color: "var(--ink)", marginBottom: 16 }}>Explore Country Profiles</h2>
         <div style={{ display: "flex", gap: 10, overflowX: "auto", paddingBottom: 8 }}>
           {consumptionCountries.map((c) => (
-            <Link key={c.slug} href={"/country/" + c.slug} style={{ background: "var(--card)", border: "1px solid var(--line)", borderRadius: 10, padding: "10px 16px", textDecoration: "none", color: "inherit", display: "flex", alignItems: "center", gap: 8, flexShrink: 0 }}>
+            <Link key={c.slug} href={"/country/" + c.slug} style={{ background: "var(--card)", border: "1px solid var(--line)", borderRadius: 3, padding: "10px 16px", textDecoration: "none", color: "inherit", display: "flex", alignItems: "center", gap: 8, flexShrink: 0 }}>
               <span style={{ fontSize: 20 }}>{c.flag}</span>
               <div>
                 <div style={{ fontSize: 13, fontWeight: 600, color: "var(--ink)", whiteSpace: "nowrap" }}>{c.name}</div>
@@ -1595,9 +1595,9 @@ function CompleteGrowingGuide() {
           { n: "Ignoring late blight", d: "Blight can destroy an entire crop in days. Monitor weather (cool + wet = high risk) and spray preventively. See our late blight guide." },
           { n: "Skipping curing", d: "Uncured potatoes have fragile skin that bruises and stores poorly. The 10–14 day curing period at 10–15°C is essential for storage." },
         ].map((m, i) => (
-          <div key={i} style={{ padding: "14px 18px", borderRadius: 12, border: "1px solid var(--line)", background: i % 2 === 0 ? "var(--paper)" : "white" }}>
+          <div key={i} style={{ padding: "14px 18px", borderRadius: 3, border: "1px solid var(--line)", background: i % 2 === 0 ? "var(--paper)" : "white" }}>
             <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 4 }}>
-              <span style={{ fontSize: 11, fontWeight: 700, color: "var(--gold)", background: "rgba(154,114,56,0.06)", padding: "2px 8px", borderRadius: 6 }}>#{i + 1}</span>
+              <span style={{ fontSize: 11, fontWeight: 700, color: "var(--gold)", background: "rgba(133,96,26,0.06)", padding: "2px 8px", borderRadius: 3 }}>#{i + 1}</span>
               <span style={{ fontSize: 14, fontWeight: 700, color: "var(--ink)" }}>{m.n}</span>
             </div>
             <p style={{ fontSize: 13, color: "var(--mute)", lineHeight: 1.6, margin: 0 }}>{m.d}</p>
@@ -1621,7 +1621,7 @@ function CompleteGrowingGuide() {
         <h2 style={{ fontSize: 20, fontWeight: 700, color: "var(--ink)", marginBottom: 16 }}>Explore Growing Regions</h2>
         <div style={{ display: "flex", gap: 10, overflowX: "auto", paddingBottom: 8 }}>
           {growingCountries.map((c) => (
-            <Link key={c.slug} href={"/country/" + c.slug} style={{ background: "var(--card)", border: "1px solid var(--line)", borderRadius: 10, padding: "10px 16px", textDecoration: "none", color: "inherit", display: "flex", alignItems: "center", gap: 8, flexShrink: 0 }}>
+            <Link key={c.slug} href={"/country/" + c.slug} style={{ background: "var(--card)", border: "1px solid var(--line)", borderRadius: 3, padding: "10px 16px", textDecoration: "none", color: "inherit", display: "flex", alignItems: "center", gap: 8, flexShrink: 0 }}>
               <span style={{ fontSize: 20 }}>{c.flag}</span>
               <div>
                 <div style={{ fontSize: 13, fontWeight: 600, color: "var(--ink)", whiteSpace: "nowrap" }}>{c.name}</div>
@@ -1796,7 +1796,7 @@ function PotatoStorageColdChain() {
         <h2 style={{ fontSize: 20, fontWeight: 700, color: "var(--ink)", marginBottom: 16 }}>Explore Country Profiles</h2>
         <div style={{ display: "flex", gap: 10, overflowX: "auto", paddingBottom: 8 }}>
           {relatedCountries.map((c) => (
-            <Link key={c.slug} href={"/country/" + c.slug} style={{ background: "var(--card)", border: "1px solid var(--line)", borderRadius: 10, padding: "10px 16px", textDecoration: "none", color: "inherit", display: "flex", alignItems: "center", gap: 8, flexShrink: 0, transition: "border-color 0.2s" }}>
+            <Link key={c.slug} href={"/country/" + c.slug} style={{ background: "var(--card)", border: "1px solid var(--line)", borderRadius: 3, padding: "10px 16px", textDecoration: "none", color: "inherit", display: "flex", alignItems: "center", gap: 8, flexShrink: 0, transition: "border-color 0.2s" }}>
               <span style={{ fontSize: 20 }}>{c.flag}</span>
               <div>
                 <div style={{ fontSize: 13, fontWeight: 600, color: "var(--ink)", whiteSpace: "nowrap" }}>{c.name}</div>
@@ -1905,7 +1905,7 @@ function McDonaldsPotatoVarieties() {
           <thead><tr>{["Variety","Specific Gravity","Tuber Shape","Fry Color","Season","Origin"].map((h) => <th key={h} style={sTh}>{h}</th>)}</tr></thead>
           <tbody>
             {varietyTable.map((r, i) => (
-              <tr key={r[0]} style={{ background: i < 3 ? "rgba(154,114,56,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
+              <tr key={r[0]} style={{ background: i < 3 ? "rgba(133,96,26,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
                 <td style={{ ...sTd, fontWeight: i < 3 ? 600 : 400 }}>{r[0]}</td>
                 <td style={{ ...sTd, color: "var(--gold)", fontWeight: 600 }}>{r[1]}</td>
                 <td style={sTd}>{r[2]}</td>
@@ -1939,7 +1939,7 @@ function McDonaldsPotatoVarieties() {
           <thead><tr>{["Processing Requirement","Ideal Value","What Goes Wrong if Off-Spec"].map((h) => <th key={h} style={sTh}>{h}</th>)}</tr></thead>
           <tbody>
             {processingTable.map((r, i) => (
-              <tr key={r[0]} style={{ background: i < 3 ? "rgba(154,114,56,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
+              <tr key={r[0]} style={{ background: i < 3 ? "rgba(133,96,26,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
                 <td style={{ ...sTd, fontWeight: 600 }}>{r[0]}</td>
                 <td style={{ ...sTd, color: "var(--gold)", fontWeight: 600 }}>{r[1]}</td>
                 <td style={sTd}>{r[2]}</td>
@@ -1984,7 +1984,7 @@ function McDonaldsPotatoVarieties() {
         <h2 style={{ fontSize: 20, fontWeight: 700, color: "var(--ink)", marginBottom: 16 }}>Explore Country Profiles</h2>
         <div style={{ display: "flex", gap: 10, overflowX: "auto", paddingBottom: 8 }}>
           {relatedCountries.map((c) => (
-            <Link key={c.slug} href={"/country/" + c.slug} style={{ background: "var(--card)", border: "1px solid var(--line)", borderRadius: 10, padding: "10px 16px", textDecoration: "none", color: "inherit", display: "flex", alignItems: "center", gap: 8, flexShrink: 0 }}>
+            <Link key={c.slug} href={"/country/" + c.slug} style={{ background: "var(--card)", border: "1px solid var(--line)", borderRadius: 3, padding: "10px 16px", textDecoration: "none", color: "inherit", display: "flex", alignItems: "center", gap: 8, flexShrink: 0 }}>
               <span style={{ fontSize: 20 }}>{c.flag}</span>
               <div>
                 <div style={{ fontSize: 13, fontWeight: 600, color: "var(--ink)", whiteSpace: "nowrap" }}>{c.name}</div>
@@ -2115,7 +2115,7 @@ function RussetBurbankHistory() {
           <thead><tr>{["Characteristic","Russet Burbank Detail"].map((h) => <th key={h} style={sTh}>{h}</th>)}</tr></thead>
           <tbody>
             {characteristics.map((r, i) => (
-              <tr key={r[0]} style={{ background: i < 3 ? "rgba(154,114,56,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
+              <tr key={r[0]} style={{ background: i < 3 ? "rgba(133,96,26,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
                 <td style={{ ...sTd, fontWeight: 600 }}>{r[0]}</td>
                 <td style={sTd}>{r[1]}</td>
               </tr>
@@ -2153,7 +2153,7 @@ function RussetBurbankHistory() {
           <thead><tr>{["Variety","Yield vs Burbank","Processing Quality / Key Trait","Released"].map((h) => <th key={h} style={sTh}>{h}</th>)}</tr></thead>
           <tbody>
             {successors.map((r, i) => (
-              <tr key={r[0]} style={{ background: i < 3 ? "rgba(154,114,56,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
+              <tr key={r[0]} style={{ background: i < 3 ? "rgba(133,96,26,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
                 <td style={{ ...sTd, fontWeight: 600 }}>{r[0]}</td>
                 <td style={{ ...sTd, color: "var(--gold)", fontWeight: 600 }}>{r[1]}</td>
                 <td style={sTd}>{r[2]}</td>
@@ -2215,7 +2215,7 @@ function RussetBurbankHistory() {
         <h2 style={{ fontSize: 20, fontWeight: 700, color: "var(--ink)", marginBottom: 16 }}>Explore Country Profiles</h2>
         <div style={{ display: "flex", gap: 10, overflowX: "auto", paddingBottom: 8 }}>
           {relatedCountries.map((c) => (
-            <Link key={c.slug} href={"/country/" + c.slug} style={{ background: "var(--card)", border: "1px solid var(--line)", borderRadius: 10, padding: "10px 16px", textDecoration: "none", color: "inherit", display: "flex", alignItems: "center", gap: 8, flexShrink: 0 }}>
+            <Link key={c.slug} href={"/country/" + c.slug} style={{ background: "var(--card)", border: "1px solid var(--line)", borderRadius: 3, padding: "10px 16px", textDecoration: "none", color: "inherit", display: "flex", alignItems: "center", gap: 8, flexShrink: 0 }}>
               <span style={{ fontSize: 20 }}>{c.flag}</span>
               <div>
                 <div style={{ fontSize: 13, fontWeight: 600, color: "var(--ink)", whiteSpace: "nowrap" }}>{c.name}</div>
@@ -2338,7 +2338,7 @@ function PotatoesAndBloodSugar() {
           <thead><tr>{["Potato Type / Method","GI","Classification","GL per Serving","Notes"].map((h) => <th key={h} style={sTh}>{h}</th>)}</tr></thead>
           <tbody>
             {giTable.map((r, i) => (
-              <tr key={r[0]} style={{ background: i < 3 ? "rgba(154,114,56,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
+              <tr key={r[0]} style={{ background: i < 3 ? "rgba(133,96,26,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
                 <td style={{ ...sTd, fontWeight: i < 3 ? 600 : 400 }}>{r[0]}</td>
                 <td style={{ ...sTd, color: "var(--gold)", fontWeight: 600 }}>{r[1]}</td>
                 <td style={sTd}>{r[2]}</td>
@@ -2360,7 +2360,7 @@ function PotatoesAndBloodSugar() {
           <thead><tr>{["Method","Effect on GI","Mechanism"].map((h) => <th key={h} style={sTh}>{h}</th>)}</tr></thead>
           <tbody>
             {cookingTable.map((r, i) => (
-              <tr key={r[0]} style={{ background: i < 3 ? "rgba(154,114,56,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
+              <tr key={r[0]} style={{ background: i < 3 ? "rgba(133,96,26,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
                 <td style={{ ...sTd, fontWeight: 600 }}>{r[0]}</td>
                 <td style={{ ...sTd, color: "var(--gold)", fontWeight: 600 }}>{r[1]}</td>
                 <td style={sTd}>{r[2]}</td>
@@ -2390,7 +2390,7 @@ function PotatoesAndBloodSugar() {
           <thead><tr>{["Variety","Cooking Type","GI (boiled)","Best For"].map((h) => <th key={h} style={sTh}>{h}</th>)}</tr></thead>
           <tbody>
             {varietyTable.map((r, i) => (
-              <tr key={r[0]} style={{ background: i < 3 ? "rgba(154,114,56,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
+              <tr key={r[0]} style={{ background: i < 3 ? "rgba(133,96,26,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
                 <td style={{ ...sTd, fontWeight: 600 }}>{r[0]}</td>
                 <td style={sTd}>{r[1]}</td>
                 <td style={{ ...sTd, color: "var(--gold)", fontWeight: 600 }}>{r[2]}</td>
@@ -2439,7 +2439,7 @@ function PotatoesAndBloodSugar() {
         <h2 style={{ fontSize: 20, fontWeight: 700, color: "var(--ink)", marginBottom: 16 }}>Explore Country Profiles</h2>
         <div style={{ display: "flex", gap: 10, overflowX: "auto", paddingBottom: 8 }}>
           {relatedCountries.map((c) => (
-            <Link key={c.slug} href={"/country/" + c.slug} style={{ background: "var(--card)", border: "1px solid var(--line)", borderRadius: 10, padding: "10px 16px", textDecoration: "none", color: "inherit", display: "flex", alignItems: "center", gap: 8, flexShrink: 0 }}>
+            <Link key={c.slug} href={"/country/" + c.slug} style={{ background: "var(--card)", border: "1px solid var(--line)", borderRadius: 3, padding: "10px 16px", textDecoration: "none", color: "inherit", display: "flex", alignItems: "center", gap: 8, flexShrink: 0 }}>
               <span style={{ fontSize: 20 }}>{c.flag}</span>
               <div>
                 <div style={{ fontSize: 13, fontWeight: 600, color: "var(--ink)", whiteSpace: "nowrap" }}>{c.name}</div>
@@ -2558,7 +2558,7 @@ function CommonPotatoGrowingMistakes() {
           <thead><tr>{["Nutrient","Rate","When to Apply","What Goes Wrong if Too Much"].map((h) => <th key={h} style={sTh}>{h}</th>)}</tr></thead>
           <tbody>
             {nutrientTable.map((r, i) => (
-              <tr key={r[0]} style={{ background: i < 3 ? "rgba(154,114,56,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
+              <tr key={r[0]} style={{ background: i < 3 ? "rgba(133,96,26,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
                 <td style={{ ...sTd, fontWeight: 600 }}>{r[0]}</td>
                 <td style={{ ...sTd, color: "var(--gold)", fontWeight: 600 }}>{r[1]}</td>
                 <td style={sTd}>{r[2]}</td>
@@ -2599,7 +2599,7 @@ function CommonPotatoGrowingMistakes() {
           <thead><tr>{["End Use","Storage Temp","Humidity","Why"].map((h) => <th key={h} style={sTh}>{h}</th>)}</tr></thead>
           <tbody>
             {storageTable.map((r, i) => (
-              <tr key={r[0]} style={{ background: i < 3 ? "rgba(154,114,56,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
+              <tr key={r[0]} style={{ background: i < 3 ? "rgba(133,96,26,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
                 <td style={{ ...sTd, fontWeight: 600 }}>{r[0]}</td>
                 <td style={{ ...sTd, color: "var(--gold)", fontWeight: 600 }}>{r[1]}</td>
                 <td style={sTd}>{r[2]}</td>
@@ -2652,7 +2652,7 @@ function CommonPotatoGrowingMistakes() {
         <h2 style={{ fontSize: 20, fontWeight: 700, color: "var(--ink)", marginBottom: 16 }}>Explore Country Profiles</h2>
         <div style={{ display: "flex", gap: 10, overflowX: "auto", paddingBottom: 8 }}>
           {relatedCountries.map((c) => (
-            <Link key={c.slug} href={"/country/" + c.slug} style={{ background: "var(--card)", border: "1px solid var(--line)", borderRadius: 10, padding: "10px 16px", textDecoration: "none", color: "inherit", display: "flex", alignItems: "center", gap: 8, flexShrink: 0 }}>
+            <Link key={c.slug} href={"/country/" + c.slug} style={{ background: "var(--card)", border: "1px solid var(--line)", borderRadius: 3, padding: "10px 16px", textDecoration: "none", color: "inherit", display: "flex", alignItems: "center", gap: 8, flexShrink: 0 }}>
               <span style={{ fontSize: 20 }}>{c.flag}</span>
               <div>
                 <div style={{ fontSize: 13, fontWeight: 600, color: "var(--ink)", whiteSpace: "nowrap" }}>{c.name}</div>
@@ -2769,7 +2769,7 @@ function GrowingPotatoesInContainers() {
           <thead><tr>{["Container Size","Seed Pieces","Expected Yield","Best For"].map((h) => <th key={h} style={sTh}>{h}</th>)}</tr></thead>
           <tbody>
             {sizeTable.map((r, i) => (
-              <tr key={r[0]} style={{ background: i < 3 ? "rgba(154,114,56,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
+              <tr key={r[0]} style={{ background: i < 3 ? "rgba(133,96,26,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
                 <td style={{ ...sTd, fontWeight: 600 }}>{r[0]}</td>
                 <td style={sTd}>{r[1]}</td>
                 <td style={{ ...sTd, color: "var(--gold)", fontWeight: 600 }}>{r[2]}</td>
@@ -2793,7 +2793,7 @@ function GrowingPotatoesInContainers() {
           <thead><tr>{["Variety","Maturity","Skin / Flesh","Container Suitability","Notes"].map((h) => <th key={h} style={sTh}>{h}</th>)}</tr></thead>
           <tbody>
             {varietyTable.map((r, i) => (
-              <tr key={r[0]} style={{ background: i < 3 ? "rgba(154,114,56,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
+              <tr key={r[0]} style={{ background: i < 3 ? "rgba(133,96,26,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
                 <td style={{ ...sTd, fontWeight: 600 }}>{r[0]}</td>
                 <td style={sTd}>{r[1]}</td>
                 <td style={sTd}>{r[2]}</td>
@@ -2842,7 +2842,7 @@ function GrowingPotatoesInContainers() {
           <thead><tr>{["Method","Cost","Yield","Ease","Portability","Best For"].map((h) => <th key={h} style={sTh}>{h}</th>)}</tr></thead>
           <tbody>
             {methodTable.map((r, i) => (
-              <tr key={r[0]} style={{ background: i < 3 ? "rgba(154,114,56,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
+              <tr key={r[0]} style={{ background: i < 3 ? "rgba(133,96,26,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
                 <td style={{ ...sTd, fontWeight: 600 }}>{r[0]}</td>
                 <td style={sTd}>{r[1]}</td>
                 <td style={{ ...sTd, color: "var(--gold)", fontWeight: 600 }}>{r[2]}</td>
@@ -2883,7 +2883,7 @@ function GrowingPotatoesInContainers() {
         <h2 style={{ fontSize: 20, fontWeight: 700, color: "var(--ink)", marginBottom: 16 }}>Explore Country Profiles</h2>
         <div style={{ display: "flex", gap: 10, overflowX: "auto", paddingBottom: 8 }}>
           {relatedCountries.map((c) => (
-            <Link key={c.slug} href={"/country/" + c.slug} style={{ background: "var(--card)", border: "1px solid var(--line)", borderRadius: 10, padding: "10px 16px", textDecoration: "none", color: "inherit", display: "flex", alignItems: "center", gap: 8, flexShrink: 0 }}>
+            <Link key={c.slug} href={"/country/" + c.slug} style={{ background: "var(--card)", border: "1px solid var(--line)", borderRadius: 3, padding: "10px 16px", textDecoration: "none", color: "inherit", display: "flex", alignItems: "center", gap: 8, flexShrink: 0 }}>
               <span style={{ fontSize: 20 }}>{c.flag}</span>
               <div>
                 <div style={{ fontSize: 13, fontWeight: 600, color: "var(--ink)", whiteSpace: "nowrap" }}>{c.name}</div>
@@ -3021,7 +3021,7 @@ function KufriPotatoVarietiesIndia() {
           <thead><tr>{["Variety","Year","Maturity","Yield","Skin / Flesh","Best States","Notes"].map((h) => <th key={h} style={sTh}>{h}</th>)}</tr></thead>
           <tbody>
             {tableVarieties.map((r, i) => (
-              <tr key={r[0]} style={{ background: i < 3 ? "rgba(154,114,56,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
+              <tr key={r[0]} style={{ background: i < 3 ? "rgba(133,96,26,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
                 <td style={{ ...sTd, fontWeight: 600 }}>{r[0]}</td>
                 <td style={sTd}>{r[1]}</td>
                 <td style={sTd}>{r[2]}</td>
@@ -3049,7 +3049,7 @@ function KufriPotatoVarietiesIndia() {
           <thead><tr>{["Variety","Year","Maturity","Yield","Dry Matter","Reducing Sugars","Notes"].map((h) => <th key={h} style={sTh}>{h}</th>)}</tr></thead>
           <tbody>
             {processingVarieties.map((r, i) => (
-              <tr key={r[0]} style={{ background: i < 3 ? "rgba(154,114,56,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
+              <tr key={r[0]} style={{ background: i < 3 ? "rgba(133,96,26,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
                 <td style={{ ...sTd, fontWeight: 600 }}>{r[0]}</td>
                 <td style={sTd}>{r[1]}</td>
                 <td style={sTd}>{r[2]}</td>
@@ -3076,7 +3076,7 @@ function KufriPotatoVarietiesIndia() {
           <thead><tr>{["Variety","Year","Type","Yield","Key Feature"].map((h) => <th key={h} style={sTh}>{h}</th>)}</tr></thead>
           <tbody>
             {newVarieties.map((r, i) => (
-              <tr key={r[0]} style={{ background: i < 3 ? "rgba(154,114,56,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
+              <tr key={r[0]} style={{ background: i < 3 ? "rgba(133,96,26,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
                 <td style={{ ...sTd, fontWeight: 600 }}>{r[0]}</td>
                 <td style={sTd}>{r[1]}</td>
                 <td style={sTd}>{r[2]}</td>
@@ -3106,7 +3106,7 @@ function KufriPotatoVarietiesIndia() {
           <thead><tr>{["State / Region","Recommended Varieties","Season","Key Consideration"].map((h) => <th key={h} style={sTh}>{h}</th>)}</tr></thead>
           <tbody>
             {stateTable.map((r, i) => (
-              <tr key={r[0]} style={{ background: i < 3 ? "rgba(154,114,56,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
+              <tr key={r[0]} style={{ background: i < 3 ? "rgba(133,96,26,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
                 <td style={{ ...sTd, fontWeight: 600 }}>{r[0]}</td>
                 <td style={{ ...sTd, color: "var(--gold)", fontWeight: 600 }}>{r[1]}</td>
                 <td style={sTd}>{r[2]}</td>
@@ -3144,7 +3144,7 @@ function KufriPotatoVarietiesIndia() {
         <h2 style={{ fontSize: 20, fontWeight: 700, color: "var(--ink)", marginBottom: 16 }}>Explore Country Profiles</h2>
         <div style={{ display: "flex", gap: 10, overflowX: "auto", paddingBottom: 8 }}>
           {relatedCountries.map((c) => (
-            <Link key={c.slug} href={"/country/" + c.slug} style={{ background: "var(--card)", border: "1px solid var(--line)", borderRadius: 10, padding: "10px 16px", textDecoration: "none", color: "inherit", display: "flex", alignItems: "center", gap: 8, flexShrink: 0 }}>
+            <Link key={c.slug} href={"/country/" + c.slug} style={{ background: "var(--card)", border: "1px solid var(--line)", borderRadius: 3, padding: "10px 16px", textDecoration: "none", color: "inherit", display: "flex", alignItems: "center", gap: 8, flexShrink: 0 }}>
               <span style={{ fontSize: 20 }}>{c.flag}</span>
               <div>
                 <div style={{ fontSize: 13, fontWeight: 600, color: "var(--ink)", whiteSpace: "nowrap" }}>{c.name}</div>
@@ -3256,7 +3256,7 @@ function WhyPotatoesIllegalInFrance() {
           <thead><tr>{["Year","Country / Event","What Happened"].map((h) => <th key={h} style={sTh}>{h}</th>)}</tr></thead>
           <tbody>
             {timelineRows.map((r, i) => (
-              <tr key={r[0]} style={{ background: i < 3 ? "rgba(154,114,56,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
+              <tr key={r[0]} style={{ background: i < 3 ? "rgba(133,96,26,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
                 <td style={{ ...sTd, fontWeight: 600 }}>{r[0]}</td>
                 <td style={{ ...sTd, color: "var(--gold)", fontWeight: 600 }}>{r[1]}</td>
                 <td style={sTd}>{r[2]}</td>
@@ -3316,7 +3316,7 @@ function WhyPotatoesIllegalInFrance() {
         <h2 style={{ fontSize: 20, fontWeight: 700, color: "var(--ink)", marginBottom: 16 }}>Explore Country Profiles</h2>
         <div style={{ display: "flex", gap: 10, overflowX: "auto", paddingBottom: 8 }}>
           {relatedCountries.map((c) => (
-            <Link key={c.slug} href={"/country/" + c.slug} style={{ background: "var(--card)", border: "1px solid var(--line)", borderRadius: 10, padding: "10px 16px", textDecoration: "none", color: "inherit", display: "flex", alignItems: "center", gap: 8, flexShrink: 0 }}>
+            <Link key={c.slug} href={"/country/" + c.slug} style={{ background: "var(--card)", border: "1px solid var(--line)", borderRadius: 3, padding: "10px 16px", textDecoration: "none", color: "inherit", display: "flex", alignItems: "center", gap: 8, flexShrink: 0 }}>
               <span style={{ fontSize: 20 }}>{c.flag}</span>
               <div>
                 <div style={{ fontSize: 13, fontWeight: 600, color: "var(--ink)", whiteSpace: "nowrap" }}>{c.name}</div>
@@ -3505,7 +3505,7 @@ function PotatoHistoryOrigin() {
         <h2 style={{ fontSize: 20, fontWeight: 700, color: "var(--ink)", marginBottom: 16 }}>Explore Country Profiles</h2>
         <div style={{ display: "flex", gap: 10, overflowX: "auto", paddingBottom: 8 }}>
           {relatedCountries.map((c) => (
-            <Link key={c.slug} href={"/country/" + c.slug} style={{ background: "var(--card)", border: "1px solid var(--line)", borderRadius: 10, padding: "10px 16px", textDecoration: "none", color: "inherit", display: "flex", alignItems: "center", gap: 10, flexShrink: 0 }}>
+            <Link key={c.slug} href={"/country/" + c.slug} style={{ background: "var(--card)", border: "1px solid var(--line)", borderRadius: 3, padding: "10px 16px", textDecoration: "none", color: "inherit", display: "flex", alignItems: "center", gap: 10, flexShrink: 0 }}>
               <span style={{ fontSize: 20 }}>{c.flag}</span>
               <div>
                 <div style={{ fontSize: 13, fontWeight: 600, color: "var(--ink)", whiteSpace: "nowrap" }}>{c.name}</div>
@@ -3700,7 +3700,7 @@ function PotatoYieldCalculator() {
           <thead><tr>{["Spacing","Plant Population","@ 3 lbs/plant","@ 5 lbs/plant","Use Case"].map((h) => <th key={h} style={sTh}>{h}</th>)}</tr></thead>
           <tbody>
             {spacingTable.map((r, i) => (
-              <tr key={r[0]} style={{ background: i < 3 ? "rgba(154,114,56,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
+              <tr key={r[0]} style={{ background: i < 3 ? "rgba(133,96,26,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
                 <td style={{ ...sTd, fontWeight: 600 }}>{r[0]}</td>
                 <td style={sTd}>{r[1]}</td>
                 <td style={{ ...sTd, color: "var(--gold)", fontWeight: 600 }}>{r[2]}</td>
@@ -3723,7 +3723,7 @@ function PotatoYieldCalculator() {
           <thead><tr>{["Country / Region","Yield (t/ha)","Yield (cwt/acre)","Notes"].map((h) => <th key={h} style={sTh}>{h}</th>)}</tr></thead>
           <tbody>
             {countryYieldTable.map((r, i) => (
-              <tr key={r[0]} style={{ background: i < 3 ? "rgba(154,114,56,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
+              <tr key={r[0]} style={{ background: i < 3 ? "rgba(133,96,26,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
                 <td style={{ ...sTd, fontWeight: 600 }}>{r[0]}</td>
                 <td style={{ ...sTd, color: "var(--gold)", fontWeight: 600 }}>{r[1]}</td>
                 <td style={sTd}>{r[2]}</td>
@@ -3745,7 +3745,7 @@ function PotatoYieldCalculator() {
           <thead><tr>{["Factor","Low-Yield Scenario","High-Yield Scenario","Yield Impact"].map((h) => <th key={h} style={sTh}>{h}</th>)}</tr></thead>
           <tbody>
             {factorTable.map((r, i) => (
-              <tr key={r[0]} style={{ background: i < 3 ? "rgba(154,114,56,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
+              <tr key={r[0]} style={{ background: i < 3 ? "rgba(133,96,26,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
                 <td style={{ ...sTd, fontWeight: 600 }}>{r[0]}</td>
                 <td style={sTd}>{r[1]}</td>
                 <td style={sTd}>{r[2]}</td>
@@ -3769,7 +3769,7 @@ function PotatoYieldCalculator() {
           <thead><tr>{["Variety","Origin","Maturity","Yield (t/ha)","Use / Notes"].map((h) => <th key={h} style={sTh}>{h}</th>)}</tr></thead>
           <tbody>
             {varietyYieldTable.map((r, i) => (
-              <tr key={r[0]} style={{ background: i < 3 ? "rgba(154,114,56,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
+              <tr key={r[0]} style={{ background: i < 3 ? "rgba(133,96,26,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
                 <td style={{ ...sTd, fontWeight: 600 }}>{r[0]}</td>
                 <td style={sTd}>{r[1]}</td>
                 <td style={sTd}>{r[2]}</td>
@@ -3813,7 +3813,7 @@ function PotatoYieldCalculator() {
           <thead><tr>{["Unit","Equals","Used In"].map((h) => <th key={h} style={sTh}>{h}</th>)}</tr></thead>
           <tbody>
             {unitTable.map((r, i) => (
-              <tr key={r[0]} style={{ background: i < 3 ? "rgba(154,114,56,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
+              <tr key={r[0]} style={{ background: i < 3 ? "rgba(133,96,26,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
                 <td style={{ ...sTd, fontWeight: 600 }}>{r[0]}</td>
                 <td style={{ ...sTd, color: "var(--gold)", fontWeight: 600 }}>{r[1]}</td>
                 <td style={sTd}>{r[2]}</td>
@@ -3850,7 +3850,7 @@ function PotatoYieldCalculator() {
         <h2 style={{ fontSize: 20, fontWeight: 700, color: "var(--ink)", marginBottom: 16 }}>Explore Country Profiles</h2>
         <div style={{ display: "flex", gap: 10, overflowX: "auto", paddingBottom: 8 }}>
           {relatedCountries.map((c) => (
-            <Link key={c.slug} href={"/country/" + c.slug} style={{ background: "var(--card)", border: "1px solid var(--line)", borderRadius: 10, padding: "10px 16px", textDecoration: "none", color: "inherit", display: "flex", alignItems: "center", gap: 8, flexShrink: 0 }}>
+            <Link key={c.slug} href={"/country/" + c.slug} style={{ background: "var(--card)", border: "1px solid var(--line)", borderRadius: 3, padding: "10px 16px", textDecoration: "none", color: "inherit", display: "flex", alignItems: "center", gap: 8, flexShrink: 0 }}>
               <span style={{ fontSize: 20 }}>{c.flag}</span>
               <div>
                 <div style={{ fontSize: 13, fontWeight: 600, color: "var(--ink)", whiteSpace: "nowrap" }}>{c.name}</div>
@@ -3956,7 +3956,7 @@ function DiabeticsAndFrenchFries() {
           <thead><tr>{["Preparation","GI","GL (typical serving)","Serving size","Total carbs"].map((h) => <th key={h} style={sTh}>{h}</th>)}</tr></thead>
           <tbody>
             {giTable.map((r, i) => (
-              <tr key={r[0]} style={{ background: i < 3 ? "rgba(154,114,56,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
+              <tr key={r[0]} style={{ background: i < 3 ? "rgba(133,96,26,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
                 <td style={{ ...sTd, fontWeight: 600 }}>{r[0]}</td>
                 <td style={{ ...sTd, color: "var(--gold)", fontWeight: 600 }}>{r[1]}</td>
                 <td style={sTd}>{r[2]}</td>
@@ -3995,7 +3995,7 @@ function DiabeticsAndFrenchFries() {
           <thead><tr>{["Method","Calories / 100 g","Fat","GI","Acrylamide risk","Best for diabetics?"].map((h) => <th key={h} style={sTh}>{h}</th>)}</tr></thead>
           <tbody>
             {cookingTable.map((r, i) => (
-              <tr key={r[0]} style={{ background: i < 3 ? "rgba(154,114,56,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
+              <tr key={r[0]} style={{ background: i < 3 ? "rgba(133,96,26,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
                 <td style={{ ...sTd, fontWeight: 600 }}>{r[0]}</td>
                 <td style={{ ...sTd, color: "var(--gold)", fontWeight: 600 }}>{r[1]}</td>
                 <td style={sTd}>{r[2]}</td>
@@ -4052,7 +4052,7 @@ function DiabeticsAndFrenchFries() {
         <h2 style={{ fontSize: 20, fontWeight: 700, color: "var(--ink)", marginBottom: 16 }}>Explore Country Profiles</h2>
         <div style={{ display: "flex", gap: 10, overflowX: "auto", paddingBottom: 8 }}>
           {relatedCountries.map((c) => (
-            <Link key={c.slug} href={"/country/" + c.slug} style={{ background: "var(--card)", border: "1px solid var(--line)", borderRadius: 10, padding: "10px 16px", textDecoration: "none", color: "inherit", display: "flex", alignItems: "center", gap: 8, flexShrink: 0 }}>
+            <Link key={c.slug} href={"/country/" + c.slug} style={{ background: "var(--card)", border: "1px solid var(--line)", borderRadius: 3, padding: "10px 16px", textDecoration: "none", color: "inherit", display: "flex", alignItems: "center", gap: 8, flexShrink: 0 }}>
               <span style={{ fontSize: 20 }}>{c.flag}</span>
               <div>
                 <div style={{ fontSize: 13, fontWeight: 600, color: "var(--ink)", whiteSpace: "nowrap" }}>{c.name}</div>
@@ -4160,7 +4160,7 @@ function UnhealthiestPotatoChips() {
           <thead><tr>{["Product","Cal/100g","Fat","Sodium","Fiber","Vit C","GI"].map((h) => <th key={h} style={sTh}>{h}</th>)}</tr></thead>
           <tbody>
             {productTable.map((r, i) => (
-              <tr key={r[0]} style={{ background: i < 3 ? "rgba(154,114,56,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
+              <tr key={r[0]} style={{ background: i < 3 ? "rgba(133,96,26,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
                 <td style={{ ...sTd, fontWeight: 600 }}>{r[0]}</td>
                 <td style={{ ...sTd, color: "var(--gold)", fontWeight: 600 }}>{r[1]}</td>
                 <td style={sTd}>{r[2]}</td>
@@ -4213,7 +4213,7 @@ function UnhealthiestPotatoChips() {
           <thead><tr>{["Country","Per Capita / Year","Market Size","Notable Brands / Culture"].map((h) => <th key={h} style={sTh}>{h}</th>)}</tr></thead>
           <tbody>
             {consumptionTable.map((r, i) => (
-              <tr key={r[0]} style={{ background: i < 3 ? "rgba(154,114,56,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
+              <tr key={r[0]} style={{ background: i < 3 ? "rgba(133,96,26,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
                 <td style={{ ...sTd, fontWeight: 600 }}>{r[0]}</td>
                 <td style={{ ...sTd, color: "var(--gold)", fontWeight: 600 }}>{r[1]}</td>
                 <td style={sTd}>{r[2]}</td>
@@ -4263,7 +4263,7 @@ function UnhealthiestPotatoChips() {
         <h2 style={{ fontSize: 20, fontWeight: 700, color: "var(--ink)", marginBottom: 16 }}>Explore Country Profiles</h2>
         <div style={{ display: "flex", gap: 10, overflowX: "auto", paddingBottom: 8 }}>
           {relatedCountries.map((c) => (
-            <Link key={c.slug} href={"/country/" + c.slug} style={{ background: "var(--card)", border: "1px solid var(--line)", borderRadius: 10, padding: "10px 16px", textDecoration: "none", color: "inherit", display: "flex", alignItems: "center", gap: 8, flexShrink: 0 }}>
+            <Link key={c.slug} href={"/country/" + c.slug} style={{ background: "var(--card)", border: "1px solid var(--line)", borderRadius: 3, padding: "10px 16px", textDecoration: "none", color: "inherit", display: "flex", alignItems: "center", gap: 8, flexShrink: 0 }}>
               <span style={{ fontSize: 20 }}>{c.flag}</span>
               <div>
                 <div style={{ fontSize: 13, fontWeight: 600, color: "var(--ink)", whiteSpace: "nowrap" }}>{c.name}</div>
@@ -4380,7 +4380,7 @@ function PotatoesAndHeartHealth() {
 
       <CollapsibleTOC items={tocItems} />
 
-      <div style={{ background: "#FFF8E1", border: "1px solid #FFE082", borderLeft: "3px solid #FFB300", borderRadius: "0 8px 8px 0", padding: "12px 16px", margin: "0 0 28px", fontSize: 13, color: "var(--mute)", lineHeight: 1.6 }}>
+      <div style={{ background: "var(--paper)", border: "1px solid var(--line)", borderLeft: "3px solid #C8993E", borderRadius: "0 3px 3px 0", padding: "12px 16px", margin: "0 0 28px", fontSize: 13, color: "var(--mute)", lineHeight: 1.6 }}>
         <strong>Disclaimer:</strong> This article is for informational purposes only and does not substitute personalised medical advice. If you have hypertension, kidney disease, diabetes, or established cardiovascular disease, discuss potato intake with your doctor or registered dietitian &mdash; particularly regarding potassium intake on chronic kidney disease, where potassium restriction may be required.
       </div>
 
@@ -4393,7 +4393,7 @@ function PotatoesAndHeartHealth() {
           <thead><tr>{["Nutrient","Per Medium Potato","% Daily Value","Cardiovascular Relevance"].map((h) => <th key={h} style={sTh}>{h}</th>)}</tr></thead>
           <tbody>
             {nutrientTable.map((r, i) => (
-              <tr key={r[0]} style={{ background: i < 3 ? "rgba(154,114,56,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
+              <tr key={r[0]} style={{ background: i < 3 ? "rgba(133,96,26,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
                 <td style={{ ...sTd, fontWeight: 600 }}>{r[0]}</td>
                 <td style={{ ...sTd, color: "var(--gold)", fontWeight: 600 }}>{r[1]}</td>
                 <td style={sTd}>{r[2]}</td>
@@ -4441,7 +4441,7 @@ function PotatoesAndHeartHealth() {
           <thead><tr>{["Food","Potassium per Serving","% WHO Daily Target (4,700 mg)"].map((h) => <th key={h} style={sTh}>{h}</th>)}</tr></thead>
           <tbody>
             {potassiumTable.map((r, i) => (
-              <tr key={r[0]} style={{ background: i < 3 ? "rgba(154,114,56,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
+              <tr key={r[0]} style={{ background: i < 3 ? "rgba(133,96,26,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
                 <td style={{ ...sTd, fontWeight: i < 3 ? 600 : 400 }}>{r[0]}</td>
                 <td style={{ ...sTd, color: "var(--gold)", fontWeight: 600 }}>{r[1]}</td>
                 <td style={sTd}>{r[2]}</td>
@@ -4485,7 +4485,7 @@ function PotatoesAndHeartHealth() {
           <thead><tr>{["Preparation","Cal/100g","Fat","Sodium","Potassium Retained","Heart-Health Rating"].map((h) => <th key={h} style={sTh}>{h}</th>)}</tr></thead>
           <tbody>
             {preparationTable.map((r, i) => (
-              <tr key={r[0]} style={{ background: i < 3 ? "rgba(154,114,56,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
+              <tr key={r[0]} style={{ background: i < 3 ? "rgba(133,96,26,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
                 <td style={{ ...sTd, fontWeight: 600 }}>{r[0]}</td>
                 <td style={{ ...sTd, color: "var(--gold)", fontWeight: 600 }}>{r[1]}</td>
                 <td style={sTd}>{r[2]}</td>
@@ -4523,7 +4523,7 @@ function PotatoesAndHeartHealth() {
         <h2 style={{ fontSize: 20, fontWeight: 700, color: "var(--ink)", marginBottom: 16 }}>Explore Country Profiles</h2>
         <div style={{ display: "flex", gap: 10, overflowX: "auto", paddingBottom: 8 }}>
           {relatedCountries.map((c) => (
-            <Link key={c.slug} href={"/country/" + c.slug} style={{ background: "var(--card)", border: "1px solid var(--line)", borderRadius: 10, padding: "10px 16px", textDecoration: "none", color: "inherit", display: "flex", alignItems: "center", gap: 8, flexShrink: 0 }}>
+            <Link key={c.slug} href={"/country/" + c.slug} style={{ background: "var(--card)", border: "1px solid var(--line)", borderRadius: 3, padding: "10px 16px", textDecoration: "none", color: "inherit", display: "flex", alignItems: "center", gap: 8, flexShrink: 0 }}>
               <span style={{ fontSize: 20 }}>{c.flag}</span>
               <div>
                 <div style={{ fontSize: 13, fontWeight: 600, color: "var(--ink)", whiteSpace: "nowrap" }}>{c.name}</div>
@@ -4650,7 +4650,7 @@ function PotatoStorageShelfLife() {
           <thead><tr>{["Location","Temperature","Shelf life","Notes"].map((h) => <th key={h} style={sTh}>{h}</th>)}</tr></thead>
           <tbody>
             {shelfLifeTable.map((r, i) => (
-              <tr key={r[0]} style={{ background: i < 4 ? "rgba(154,114,56,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
+              <tr key={r[0]} style={{ background: i < 4 ? "rgba(133,96,26,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
                 <td style={{ ...sTd, fontWeight: 600 }}>{r[0]}</td>
                 <td style={{ ...sTd, color: "var(--gold)", fontWeight: 600 }}>{r[1]}</td>
                 <td style={sTd}>{r[2]}</td>
@@ -4692,7 +4692,7 @@ function PotatoStorageShelfLife() {
           <thead><tr>{["End use","Optimal temperature","Why this temperature","Risk if wrong"].map((h) => <th key={h} style={sTh}>{h}</th>)}</tr></thead>
           <tbody>
             {tempEndUseTable.map((r, i) => (
-              <tr key={r[0]} style={{ background: i < 2 ? "rgba(154,114,56,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
+              <tr key={r[0]} style={{ background: i < 2 ? "rgba(133,96,26,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
                 <td style={{ ...sTd, fontWeight: 600 }}>{r[0]}</td>
                 <td style={{ ...sTd, color: "var(--gold)", fontWeight: 600 }}>{r[1]}</td>
                 <td style={{ ...sTd, fontSize: 13 }}>{r[2]}</td>
@@ -4764,7 +4764,7 @@ function PotatoStorageShelfLife() {
         <h2 style={{ fontSize: 20, fontWeight: 700, color: "var(--ink)", marginBottom: 16 }}>Explore Country Profiles</h2>
         <div style={{ display: "flex", gap: 10, overflowX: "auto", paddingBottom: 8 }}>
           {relatedCountries.map((c) => (
-            <Link key={c.slug} href={"/country/" + c.slug} style={{ background: "var(--card)", border: "1px solid var(--line)", borderRadius: 10, padding: "10px 16px", textDecoration: "none", color: "inherit", display: "flex", alignItems: "center", gap: 8, flexShrink: 0 }}>
+            <Link key={c.slug} href={"/country/" + c.slug} style={{ background: "var(--card)", border: "1px solid var(--line)", borderRadius: 3, padding: "10px 16px", textDecoration: "none", color: "inherit", display: "flex", alignItems: "center", gap: 8, flexShrink: 0 }}>
               <span style={{ fontSize: 20 }}>{c.flag}</span>
               <div>
                 <div style={{ fontSize: 13, fontWeight: 600, color: "var(--ink)", whiteSpace: "nowrap" }}>{c.name}</div>
@@ -4879,7 +4879,7 @@ function WhenToHarvestPotatoes() {
           <thead><tr>{["Indicator","How to check","What it means"].map((h) => <th key={h} style={sTh}>{h}</th>)}</tr></thead>
           <tbody>
             {indicatorTable.map((r, i) => (
-              <tr key={r[0]} style={{ background: i < 4 ? "rgba(154,114,56,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
+              <tr key={r[0]} style={{ background: i < 4 ? "rgba(133,96,26,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
                 <td style={{ ...sTd, fontWeight: 600 }}>{r[0]}</td>
                 <td style={{ ...sTd, color: "var(--gold)", fontWeight: 600 }}>{r[1]}</td>
                 <td style={{ ...sTd, fontSize: 13, color: "var(--mute)" }}>{r[2]}</td>
@@ -4934,7 +4934,7 @@ function WhenToHarvestPotatoes() {
           <thead><tr>{["Class","Days to maturity","Harvest window","Examples"].map((h) => <th key={h} style={sTh}>{h}</th>)}</tr></thead>
           <tbody>
             {varietyTable.map((r, i) => (
-              <tr key={r[0]} style={{ background: i < 3 ? "rgba(154,114,56,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
+              <tr key={r[0]} style={{ background: i < 3 ? "rgba(133,96,26,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
                 <td style={{ ...sTd, fontWeight: 600 }}>{r[0]}</td>
                 <td style={{ ...sTd, color: "var(--gold)", fontWeight: 600 }}>{r[1]}</td>
                 <td style={sTd}>{r[2]}</td>
@@ -4995,7 +4995,7 @@ function WhenToHarvestPotatoes() {
         <h2 style={{ fontSize: 20, fontWeight: 700, color: "var(--ink)", marginBottom: 16 }}>Explore Country Profiles</h2>
         <div style={{ display: "flex", gap: 10, overflowX: "auto", paddingBottom: 8 }}>
           {relatedCountries.map((c) => (
-            <Link key={c.slug} href={"/country/" + c.slug} style={{ background: "var(--card)", border: "1px solid var(--line)", borderRadius: 10, padding: "10px 16px", textDecoration: "none", color: "inherit", display: "flex", alignItems: "center", gap: 8, flexShrink: 0 }}>
+            <Link key={c.slug} href={"/country/" + c.slug} style={{ background: "var(--card)", border: "1px solid var(--line)", borderRadius: 3, padding: "10px 16px", textDecoration: "none", color: "inherit", display: "flex", alignItems: "center", gap: 8, flexShrink: 0 }}>
               <span style={{ fontSize: 20 }}>{c.flag}</span>
               <div>
                 <div style={{ fontSize: 13, fontWeight: 600, color: "var(--ink)", whiteSpace: "nowrap" }}>{c.name}</div>
@@ -5116,7 +5116,7 @@ function IsPotatoABadCarb() {
           <thead><tr>{["Food","Cal","Carbs","Fibre","GI","GI band","GL","K+","Vit C"].map((h) => <th key={h} style={sTh}>{h}</th>)}</tr></thead>
           <tbody>
             {carbCompareTable.map((r, i) => (
-              <tr key={r[0]} style={{ background: i < 3 || i === 9 ? "rgba(154,114,56,0.04)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
+              <tr key={r[0]} style={{ background: i < 3 || i === 9 ? "rgba(133,96,26,0.04)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
                 <td style={{ ...sTd, fontWeight: 600 }}>{r[0]}</td>
                 <td style={{ ...sTd, color: "var(--gold)", fontWeight: 600 }}>{r[1]}</td>
                 <td style={sTd}>{r[2]}</td>
@@ -5202,7 +5202,7 @@ function IsPotatoABadCarb() {
         <h2 style={{ fontSize: 20, fontWeight: 700, color: "var(--ink)", marginBottom: 16 }}>Explore Country Profiles</h2>
         <div style={{ display: "flex", gap: 10, overflowX: "auto", paddingBottom: 8 }}>
           {relatedCountries.map((c) => (
-            <Link key={c.slug} href={"/country/" + c.slug} style={{ background: "var(--card)", border: "1px solid var(--line)", borderRadius: 10, padding: "10px 16px", textDecoration: "none", color: "inherit", display: "flex", alignItems: "center", gap: 8, flexShrink: 0 }}>
+            <Link key={c.slug} href={"/country/" + c.slug} style={{ background: "var(--card)", border: "1px solid var(--line)", borderRadius: 3, padding: "10px 16px", textDecoration: "none", color: "inherit", display: "flex", alignItems: "center", gap: 8, flexShrink: 0 }}>
               <span style={{ fontSize: 20 }}>{c.flag}</span>
               <div>
                 <div style={{ fontSize: 13, fontWeight: 600, color: "var(--ink)", whiteSpace: "nowrap" }}>{c.name}</div>
@@ -5299,7 +5299,7 @@ function PotatoesAndKidneyHealth() {
 
       <CollapsibleTOC items={tocItems} />
 
-      <div style={{ background: "#FFF8E1", border: "1px solid #FFE082", borderLeft: "3px solid #FFB300", borderRadius: "0 8px 8px 0", padding: "12px 16px", margin: "0 0 28px", fontSize: 13, color: "var(--mute)", lineHeight: 1.6 }}>
+      <div style={{ background: "var(--paper)", border: "1px solid var(--line)", borderLeft: "3px solid #C8993E", borderRadius: "0 3px 3px 0", padding: "12px 16px", margin: "0 0 28px", fontSize: 13, color: "var(--mute)", lineHeight: 1.6 }}>
         <strong>Medical disclaimer:</strong> This article is informational and does not substitute personalised medical advice. Renal-diet potassium targets are individual to each patient&apos;s CKD stage, dialysis status, residual kidney function, current labs (serum potassium, eGFR, BUN), other medications (ACE inhibitors, diuretics), and dietary context. Always consult your nephrologist or registered renal dietitian before making dietary changes. Hyperkalaemia is a medical emergency.
       </div>
 
@@ -5341,7 +5341,7 @@ function PotatoesAndKidneyHealth() {
           <thead><tr>{["Preparation","K per 100g","Reduction","Notes"].map((h) => <th key={h} style={sTh}>{h}</th>)}</tr></thead>
           <tbody>
             {prepKReductionTable.map((r, i) => (
-              <tr key={r[0]} style={{ background: i >= 6 ? "rgba(154,114,56,0.06)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
+              <tr key={r[0]} style={{ background: i >= 6 ? "rgba(133,96,26,0.06)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
                 <td style={{ ...sTd, fontWeight: 600 }}>{r[0]}</td>
                 <td style={{ ...sTd, color: "var(--gold)", fontWeight: 600 }}>{r[1]}</td>
                 <td style={sTd}>{r[2]}</td>
@@ -5360,7 +5360,7 @@ function PotatoesAndKidneyHealth() {
           <thead><tr>{["CKD stage","Potassium guidance","Practical implication for potatoes"].map((h) => <th key={h} style={sTh}>{h}</th>)}</tr></thead>
           <tbody>
             {ckdStageTable.map((r, i) => (
-              <tr key={r[0]} style={{ background: i >= 3 ? "rgba(154,114,56,0.04)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
+              <tr key={r[0]} style={{ background: i >= 3 ? "rgba(133,96,26,0.04)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
                 <td style={{ ...sTd, fontWeight: 600 }}>{r[0]}</td>
                 <td style={{ ...sTd, color: "var(--gold)", fontWeight: 600 }}>{r[1]}</td>
                 <td style={{ ...sTd, fontSize: 13, color: "var(--mute)" }}>{r[2]}</td>
@@ -5405,7 +5405,7 @@ function PotatoesAndKidneyHealth() {
         <h2 style={{ fontSize: 20, fontWeight: 700, color: "var(--ink)", marginBottom: 16 }}>Explore Country Profiles</h2>
         <div style={{ display: "flex", gap: 10, overflowX: "auto", paddingBottom: 8 }}>
           {relatedCountries.map((c) => (
-            <Link key={c.slug} href={"/country/" + c.slug} style={{ background: "var(--card)", border: "1px solid var(--line)", borderRadius: 10, padding: "10px 16px", textDecoration: "none", color: "inherit", display: "flex", alignItems: "center", gap: 8, flexShrink: 0 }}>
+            <Link key={c.slug} href={"/country/" + c.slug} style={{ background: "var(--card)", border: "1px solid var(--line)", borderRadius: 3, padding: "10px 16px", textDecoration: "none", color: "inherit", display: "flex", alignItems: "center", gap: 8, flexShrink: 0 }}>
               <span style={{ fontSize: 20 }}>{c.flag}</span>
               <div>
                 <div style={{ fontSize: 13, fontWeight: 600, color: "var(--ink)", whiteSpace: "nowrap" }}>{c.name}</div>
@@ -5511,7 +5511,7 @@ function LargestPotatoFarmsUS() {
           <thead><tr>{["Operation","HQ","States","Approx. potato acreage","Notes"].map((h) => <th key={h} style={sTh}>{h}</th>)}</tr></thead>
           <tbody>
             {farmTable.map((r, i) => (
-              <tr key={r[0]} style={{ background: i === 0 ? "rgba(154,114,56,0.06)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
+              <tr key={r[0]} style={{ background: i === 0 ? "rgba(133,96,26,0.06)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
                 <td style={{ ...sTd, fontWeight: 600 }}>{r[0]}</td>
                 <td style={sTd}>{r[1]}</td>
                 <td style={{ ...sTd, fontSize: 12 }}>{r[2]}</td>
@@ -5600,7 +5600,7 @@ function LargestPotatoFarmsUS() {
         <h2 style={{ fontSize: 20, fontWeight: 700, color: "var(--ink)", marginBottom: 16 }}>Explore Country Profiles</h2>
         <div style={{ display: "flex", gap: 10, overflowX: "auto", paddingBottom: 8 }}>
           {relatedCountries.map((c) => (
-            <Link key={c.slug} href={"/country/" + c.slug} style={{ background: "var(--card)", border: "1px solid var(--line)", borderRadius: 10, padding: "10px 16px", textDecoration: "none", color: "inherit", display: "flex", alignItems: "center", gap: 8, flexShrink: 0 }}>
+            <Link key={c.slug} href={"/country/" + c.slug} style={{ background: "var(--card)", border: "1px solid var(--line)", borderRadius: 3, padding: "10px 16px", textDecoration: "none", color: "inherit", display: "flex", alignItems: "center", gap: 8, flexShrink: 0 }}>
               <span style={{ fontSize: 20 }}>{c.flag}</span>
               <div>
                 <div style={{ fontSize: 13, fontWeight: 600, color: "var(--ink)", whiteSpace: "nowrap" }}>{c.name}</div>
@@ -5734,7 +5734,7 @@ function PotatoExpo2026() {
           <thead><tr>{["Event","Frequency","Location / 2026 details","Scale","Focus"].map((h) => <th key={h} style={sTh}>{h}</th>)}</tr></thead>
           <tbody>
             {eventTable.map((r, i) => (
-              <tr key={r[0]} style={{ background: i < 2 ? "rgba(154,114,56,0.04)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
+              <tr key={r[0]} style={{ background: i < 2 ? "rgba(133,96,26,0.04)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
                 <td style={{ ...sTd, fontWeight: 600 }}>{r[0]}</td>
                 <td style={sTd}>{r[1]}</td>
                 <td style={{ ...sTd, fontSize: 12 }}>{r[2]}</td>
@@ -5771,7 +5771,7 @@ function PotatoExpo2026() {
         <h2 style={{ fontSize: 20, fontWeight: 700, color: "var(--ink)", marginBottom: 16 }}>Explore Country Profiles</h2>
         <div style={{ display: "flex", gap: 10, overflowX: "auto", paddingBottom: 8 }}>
           {relatedCountries.map((c) => (
-            <Link key={c.slug} href={"/country/" + c.slug} style={{ background: "var(--card)", border: "1px solid var(--line)", borderRadius: 10, padding: "10px 16px", textDecoration: "none", color: "inherit", display: "flex", alignItems: "center", gap: 8, flexShrink: 0 }}>
+            <Link key={c.slug} href={"/country/" + c.slug} style={{ background: "var(--card)", border: "1px solid var(--line)", borderRadius: 3, padding: "10px 16px", textDecoration: "none", color: "inherit", display: "flex", alignItems: "center", gap: 8, flexShrink: 0 }}>
               <span style={{ fontSize: 20 }}>{c.flag}</span>
               <div>
                 <div style={{ fontSize: 13, fontWeight: 600, color: "var(--ink)", whiteSpace: "nowrap" }}>{c.name}</div>
@@ -5966,7 +5966,7 @@ function PotatoDiseasesPests() {
         <h2 style={{ fontSize: 20, fontWeight: 700, color: "var(--ink)", marginBottom: 16 }}>Explore Country Profiles</h2>
         <div style={{ display: "flex", gap: 10, overflowX: "auto", paddingBottom: 8 }}>
           {relatedCountries.map((c) => (
-            <Link key={c.slug} href={"/country/" + c.slug} style={{ background: "var(--card)", border: "1px solid var(--line)", borderRadius: 10, padding: "10px 16px", textDecoration: "none", color: "inherit", display: "flex", alignItems: "center", gap: 8, flexShrink: 0 }}>
+            <Link key={c.slug} href={"/country/" + c.slug} style={{ background: "var(--card)", border: "1px solid var(--line)", borderRadius: 3, padding: "10px 16px", textDecoration: "none", color: "inherit", display: "flex", alignItems: "center", gap: 8, flexShrink: 0 }}>
               <span style={{ fontSize: 20 }}>{c.flag}</span>
               <div>
                 <div style={{ fontSize: 13, fontWeight: 600, color: "var(--ink)", whiteSpace: "nowrap" }}>{c.name}</div>
@@ -6160,7 +6160,7 @@ function SeedPotatoSystems() {
         <h2 style={{ fontSize: 20, fontWeight: 700, color: "var(--ink)", marginBottom: 16 }}>Explore Country Profiles</h2>
         <div style={{ display: "flex", gap: 10, overflowX: "auto", paddingBottom: 8 }}>
           {relatedCountries.map((c) => (
-            <Link key={c.slug} href={"/country/" + c.slug} style={{ background: "var(--card)", border: "1px solid var(--line)", borderRadius: 10, padding: "10px 16px", textDecoration: "none", color: "inherit", display: "flex", alignItems: "center", gap: 8, flexShrink: 0 }}>
+            <Link key={c.slug} href={"/country/" + c.slug} style={{ background: "var(--card)", border: "1px solid var(--line)", borderRadius: 3, padding: "10px 16px", textDecoration: "none", color: "inherit", display: "flex", alignItems: "center", gap: 8, flexShrink: 0 }}>
               <span style={{ fontSize: 20 }}>{c.flag}</span>
               <div>
                 <div style={{ fontSize: 13, fontWeight: 600, color: "var(--ink)", whiteSpace: "nowrap" }}>{c.name}</div>
@@ -6324,7 +6324,7 @@ function ClimateChangePotatoes() {
         <h2 style={{ fontSize: 20, fontWeight: 700, color: "var(--ink)", marginBottom: 16 }}>Explore Country Profiles</h2>
         <div style={{ display: "flex", gap: 10, overflowX: "auto", paddingBottom: 8 }}>
           {relatedCountries.map((c) => (
-            <Link key={c.slug} href={"/country/" + c.slug} style={{ background: "var(--card)", border: "1px solid var(--line)", borderRadius: 10, padding: "10px 16px", textDecoration: "none", color: "inherit", display: "flex", alignItems: "center", gap: 8, flexShrink: 0 }}>
+            <Link key={c.slug} href={"/country/" + c.slug} style={{ background: "var(--card)", border: "1px solid var(--line)", borderRadius: 3, padding: "10px 16px", textDecoration: "none", color: "inherit", display: "flex", alignItems: "center", gap: 8, flexShrink: 0 }}>
               <span style={{ fontSize: 20 }}>{c.flag}</span>
               <div>
                 <div style={{ fontSize: 13, fontWeight: 600, color: "var(--ink)", whiteSpace: "nowrap" }}>{c.name}</div>
@@ -6514,7 +6514,7 @@ function PotatoProcessingIndustry() {
         <h2 style={{ fontSize: 20, fontWeight: 700, color: "var(--ink)", marginBottom: 16 }}>Explore Country Profiles</h2>
         <div style={{ display: "flex", gap: 10, overflowX: "auto", paddingBottom: 8 }}>
           {relatedCountries.map((c) => (
-            <Link key={c.slug} href={"/country/" + c.slug} style={{ background: "var(--card)", border: "1px solid var(--line)", borderRadius: 10, padding: "10px 16px", textDecoration: "none", color: "inherit", display: "flex", alignItems: "center", gap: 8, flexShrink: 0 }}>
+            <Link key={c.slug} href={"/country/" + c.slug} style={{ background: "var(--card)", border: "1px solid var(--line)", borderRadius: 3, padding: "10px 16px", textDecoration: "none", color: "inherit", display: "flex", alignItems: "center", gap: 8, flexShrink: 0 }}>
               <span style={{ fontSize: 20 }}>{c.flag}</span>
               <div>
                 <div style={{ fontSize: 13, fontWeight: 600, color: "var(--ink)", whiteSpace: "nowrap" }}>{c.name}</div>

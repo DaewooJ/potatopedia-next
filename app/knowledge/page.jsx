@@ -72,7 +72,7 @@ export default function KnowledgeHubPage() {
       <style dangerouslySetInnerHTML={{ __html: ppCSS }} />
       <div style={{ padding: "0 24px" }}>
         {/* Hero (premium system, 7 Nov 2026) */}
-      <section className="ix-hero" style={{ padding: "16px 8px 32px" }}>
+      <section className="ix-hero" style={{ padding: "44px 8px 32px" }}>
         <p className="eyebrow rise">Knowledge Hub</p>
         <div className="ix-row">
           <h1 className="ix-h1 rise">Potato intelligence, <em>backed by data.</em></h1>

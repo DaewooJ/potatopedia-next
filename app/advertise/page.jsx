@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { getSiteStats } from "../../lib/site-stats";
 import AI from "../../lib/ai-citations.json";
-import { serif, sans } from "../../lib/fonts";
+import { sans } from "../../lib/fonts";
 import { VARIETIES } from "../../lib/varieties-data";
 import { COUNTRIES, BLOG_POSTS } from "../../lib/data";
 import ANSWERS from "../../lib/answers-baked.json";
@@ -71,10 +71,9 @@ export default async function AdvertisePage() {
   ].filter(Boolean);
 
   return (
-    <div className={`sp ${serif.variable} ${sans.variable}`}>
+    <div className={`sp ${sans.variable}`}>
       <style>{CSS}</style>
       <section className="sp-hero">
-        <div className="sp-glow" aria-hidden="true" />
         <div className="sp-wrap">
           <p className="sp-eyebrow">Advertise with Potatopedia</p>
           <h1 className="sp-h1">Be the name inside <em>the answer.</em></h1>
@@ -126,12 +125,12 @@ export default async function AdvertisePage() {
           <p className="sp-rate-note" style={{ margin: "-14px 0 18px", maxWidth: 760 }}>
             Three titles, each with its own readers: {NEWSLETTERS.map((n, i) => <span key={n.slug}>{i > 0 && (i === NEWSLETTERS.length - 1 ? " and " : ", ")}<Link href={`/newsletters/${n.slug}`}>{n.name}</Link> ({n.cadenceLabel.charAt(0).toLowerCase() + n.cadenceLabel.slice(1)})</span>)}, plus {MAGAZINE.name}. {TRUST_LINE}
           </p>
-          <div style={{ overflowX: "auto", border: "1px solid var(--line)", borderRadius: 16, background: "#FFFFFF" }}>
+          <div style={{ overflowX: "auto", border: "1px solid var(--line)", borderRadius: 3, background: "var(--card)" }}>
             <table style={{ borderCollapse: "collapse", width: "100%", minWidth: 560 }}>
               <thead>
                 <tr>
                   {["Placement", "What you get", "Unit", "Price (US$)"].map((h) => (
-                    <th key={h} scope="col" style={{ textAlign: "left", padding: "12px 14px", fontSize: 12, letterSpacing: ".12em", textTransform: "uppercase", color: "var(--mute)", borderBottom: "1px solid var(--line)", whiteSpace: "nowrap" }}>{h}</th>
+                    <th key={h} scope="col" style={{ textAlign: "left", padding: "12px 14px", fontSize: 12, letterSpacing: ".09em", textTransform: "uppercase", color: "var(--mute)", borderBottom: "1px solid var(--line)", whiteSpace: "nowrap" }}>{h}</th>
                   ))}
                 </tr>
               </thead>
@@ -147,7 +146,7 @@ export default async function AdvertisePage() {
               </tbody>
             </table>
           </div>
-          <div style={{ marginTop: 18, padding: "16px 18px", borderRadius: 14, background: "#F2EADC", fontSize: 15, lineHeight: 1.6 }}>
+          <div style={{ marginTop: 18, padding: "16px 18px", borderRadius: 3, background: "var(--paper)", fontSize: 15, lineHeight: 1.6 }}>
             <strong>Launch partners first.</strong> We do not sell a newsletter placement until that title has 1,000 confirmed subscribers, or three issues each opened by at least 35% of its readers (unique opens). Until then a small number of well-known companies run free placements labelled &ldquo;Launch partner&rdquo;. Every paid placement says &ldquo;Sponsored&rdquo; or &ldquo;Published with us&rdquo;, its links carry rel=&quot;sponsored&quot;, and sponsors never touch the news. See the <Link href="/editorial-standards">editorial standards</Link>.
           </div>
           <div id="book-newsletter" className="sp-split" style={{ marginTop: 36, scrollMarginTop: 80 }}>
@@ -156,7 +155,7 @@ export default async function AdvertisePage() {
               <p style={{ margin: "0 0 12px", fontSize: 16, lineHeight: 1.65, color: "var(--mute)" }}>Tell us which title and when. We reply within one working day with dates, audience numbers by title and, once a title is open for sale, the price.</p>
               <p style={{ margin: 0, fontSize: 15, color: "var(--mute)" }}>Prefer email? <a href="mailto:hi@potatopedia.com">hi@potatopedia.com</a></p>
             </div>
-            <div style={{ background: "#FFFFFF", border: "1px solid var(--line)", borderRadius: 18, padding: 22 }}>
+            <div style={{ background: "var(--card)", border: "1px solid var(--line)", borderRadius: 3, padding: 22 }}>
               <LeadForm
                 type="advertise_newsletter"
                 submitLabel="Book a sponsorship"
@@ -186,7 +185,7 @@ export default async function AdvertisePage() {
       <section id="book" className="sp-book">
         <div className="sp-wrap sp-split">
           <div>
-            <h2 className="sp-h2" style={{ color: "#F4F1EC" }}>Book a 15-minute call</h2>
+            <h2 className="sp-h2" style={{ color: "#FFFFFF" }}>Book a 15-minute call</h2>
             <p className="sp-book-s">Tell us who you want to reach. We reply within one working day.</p>
             <p className="sp-book-s">Prefer email? <a href="mailto:hi@potatopedia.com">hi@potatopedia.com</a></p>
           </div>
@@ -210,48 +209,47 @@ export default async function AdvertisePage() {
 }
 
 const CSS = `
-.sp { --ink:#16140F; --mute:#5E584D; --gold:#9A7238; --line:#E6DCCB; font-family: var(--hp-sans), system-ui, sans-serif; background:#FBF8F2; color: var(--ink); overflow-x: hidden; }
+.sp { font-family: var(--hp-sans), system-ui, sans-serif; background: var(--bg); color: var(--ink); overflow-x: hidden; }
 .sp a { color: var(--gold); }
 .sp-wrap { max-width: 1160px; margin: 0 auto; padding: 0 32px; box-sizing: border-box; }
-.sp-hero { position: relative; overflow: hidden; background:#0A0A0D; color:#F4F1EC; padding: 96px 0 88px; }
-.sp-glow { position: absolute; left: 50%; top: -260px; width: 1100px; height: 700px; transform: translateX(-50%); background: radial-gradient(closest-side, rgba(214,168,91,.22), transparent 70%); pointer-events: none; }
+.sp-hero { position: relative; overflow: hidden; background:#11110D; color:#FFFFFF; padding: 96px 0 88px; }
 .sp-hero .sp-wrap { position: relative; }
-.sp-eyebrow { margin: 0 0 20px; font-size: 12.5px; letter-spacing: .22em; text-transform: uppercase; color: #E2C08D; }
+.sp-eyebrow { margin: 0 0 20px; font-size: 12.5px; letter-spacing: .09em; text-transform: uppercase; color: #C8993E; }
 .sp-h1 { margin: 0; font-family: var(--hp-serif), Georgia, serif; font-weight: 400; font-size: clamp(48px, 7vw, 92px); line-height: .98; letter-spacing: -.02em; max-width: 900px; }
-.sp-h1 em { color: #E2C08D; }
-.sp-lede { margin: 24px 0 0; max-width: 640px; font-size: 18px; line-height: 1.65; color: #B7B2AA; font-weight: 300; }
+.sp-h1 em { color: #C8993E; }
+.sp-lede { margin: 24px 0 0; max-width: 640px; font-size: 18px; line-height: 1.65; color: #CFD2CB; font-weight: 300; }
 .sp-ctas { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 12px; }
-.sp-btn { display: inline-block; background:#F4F1EC; color:#0A0A0D !important; text-decoration: none; font-weight: 500; padding: 14px 22px; border-radius: 999px; }
-.sp-btn-ghost { background: transparent; color:#F4F1EC !important; border: 1px solid rgba(255,255,255,.25); }
+.sp-btn { display: inline-block; background:#FFFFFF; color:#11110D !important; text-decoration: none; font-weight: 500; padding: 14px 22px; border-radius: 3px; }
+.sp-btn-ghost { background: transparent; color:#FFFFFF !important; border: 1px solid rgba(255,255,255,.25); }
 .sp-facts { border-bottom: 1px solid var(--line); padding: 32px 0 20px; }
 .sp-facts-in { display: flex; flex-wrap: wrap; gap: 18px 48px; }
 .sp-fact-n { display: block; font-family: var(--hp-serif), Georgia, serif; font-size: 40px; }
-.sp-fact-l { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--mute); }
-.sp-ai { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; margin-top: 26px; padding-top: 20px; padding-bottom: 20px; border: 1px solid rgba(226,192,141,.3); border-radius: 14px; font-size: 15px; line-height: 1.5; }
-.sp-ai-n { font-family: var(--hp-serif), Georgia, serif; font-size: 40px; line-height: 1; color: #E2C08D; }
+.sp-fact-l { font-size: 12px; letter-spacing: .09em; text-transform: uppercase; color: var(--mute); }
+.sp-ai { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; margin-top: 26px; padding-top: 20px; padding-bottom: 20px; border: 1px solid rgba(200,153,62,.3); border-radius: 3px; font-size: 15px; line-height: 1.5; }
+.sp-ai-n { font-family: var(--hp-serif), Georgia, serif; font-size: 40px; line-height: 1; color: var(--gold); }
 .sp-ai-s { font-size: 12.5px; opacity: .7; }
 .sp-note { margin: 18px auto 0; font-size: 13px; color: var(--mute); }
 .sp-sec { padding: 72px 0; }
 .sp-h2 { margin: 0 0 28px; font-family: var(--hp-serif), Georgia, serif; font-weight: 400; font-size: clamp(36px, 4.5vw, 54px); line-height: 1; letter-spacing: -.015em; }
 .sp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
-.sp-card { background:#FFFFFF; border: 1px solid var(--line); border-radius: 18px; padding: 24px; }
-.sp-n { font-family: var(--hp-serif), Georgia, serif; font-size: 20px; color: #B79A6B; }
+.sp-card { background: var(--card); border: 1px solid var(--line); border-radius: 3px; padding: 24px; }
+.sp-n { font-family: var(--hp-serif), Georgia, serif; font-size: 20px; color: var(--gold); }
 .sp-card-t { margin: 8px 0 4px; font-family: var(--hp-serif), Georgia, serif; font-weight: 400; font-size: 28px; line-height: 1.1; }
-.sp-who { margin: 0 0 10px; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
+.sp-who { margin: 0 0 10px; font-size: 12px; letter-spacing: .09em; text-transform: uppercase; color: var(--gold); }
 .sp-what { margin: 0; font-size: 15px; line-height: 1.6; color: var(--mute); }
 .sp-price { margin: 16px 0 0; padding-top: 14px; border-top: 1px solid var(--line); }
 .sp-price-n { font-family: var(--hp-serif), Georgia, serif; font-size: 30px; color: var(--ink); }
 .sp-price-u { font-size: 13px; color: var(--mute); }
 .sp-rate-note { margin: -14px 0 24px; font-size: 14px; color: var(--mute); }
-.sp-rules { background:#F2EADC; }
+.sp-rules { background: var(--paper); }
 .sp-split { display: flex; gap: 56px; align-items: flex-start; }
 .sp-split > * { flex: 1; min-width: 0; }
 .sp-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 14px; font-size: 17px; line-height: 1.5; }
-.sp-list li { border-top: 1px solid #DCD0BB; padding-top: 14px; }
-.sp-book { background:#0A0A0D; color:#F4F1EC; padding: 88px 0; }
-.sp-book-s { margin: 0 0 12px; font-size: 16px; line-height: 1.65; color: #B7B2AA; }
-.sp-book a { color: #E2C08D; }
-.sp-form { border-radius: 22px; padding: 28px; background: linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.03)); border: 1px solid rgba(255,255,255,.12); }
+.sp-list li { border-top: 1px solid var(--line2); padding-top: 14px; }
+.sp-book { background:#11110D; color:#FFFFFF; padding: 88px 0; }
+.sp-book-s { margin: 0 0 12px; font-size: 16px; line-height: 1.65; color: #CFD2CB; }
+.sp-book a { color: #C8993E; }
+.sp-form { border-radius: 3px; padding: 28px; background: #1B1B16; border: 1px solid #33322D; }
 .sp-foot { padding-top: 28px; padding-bottom: 40px; font-size: 14px; color: var(--mute); }
 @media (max-width: 800px) { .sp-split { flex-direction: column; gap: 24px; } .sp-hero { padding: 64px 0; } .sp-sec { padding: 52px 0; } .sp-wrap { padding: 0 20px; } }
 `;

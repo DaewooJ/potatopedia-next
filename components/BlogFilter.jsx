@@ -28,8 +28,8 @@ export default function BlogFilter({ posts }) {
       {/* Filter bar */}
       <div style={{ maxWidth: 1000, margin: "0 auto", padding: "0 48px 24px" }}>
         <div style={{ display: "flex", alignItems: "center", gap: 16, flexWrap: "wrap", marginBottom: 16 }}>
-          <div style={{ flex: 1, minWidth: 200, display: "flex", alignItems: "center", gap: 10, background: "var(--card)", borderRadius: 12, border: "1.5px solid var(--line)", padding: "0 14px" }}>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#bbb" strokeWidth="2"><circle cx="11" cy="11" r="8" /><line x1="21" y1="21" x2="16.65" y2="16.65" /></svg>
+          <div style={{ flex: 1, minWidth: 200, display: "flex", alignItems: "center", gap: 10, background: "var(--card)", borderRadius: 3, border: "1.5px solid var(--line)", padding: "0 14px" }}>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--mute2)" strokeWidth="2"><circle cx="11" cy="11" r="8" /><line x1="21" y1="21" x2="16.65" y2="16.65" /></svg>
             <input
               value={search}
               onChange={(e) => setSearch(e.target.value)}
@@ -48,10 +48,10 @@ export default function BlogFilter({ posts }) {
               className="pp-pill"
               onClick={() => setCategory(c)}
               style={{
-                padding: "6px 16px", borderRadius: 20, border: "1px solid",
-                borderColor: category === c ? "var(--gold)" : "#e0e0e0",
-                background: category === c ? "var(--gold)" : "white",
-                color: category === c ? "white" : "#666",
+                padding: "6px 16px", borderRadius: 3, border: "1px solid",
+                borderColor: category === c ? "var(--accent-bg)" : "var(--line2)",
+                background: category === c ? "var(--accent-bg)" : "var(--card)",
+                color: category === c ? "white" : "var(--mute)",
                 fontSize: 12, fontWeight: 600, cursor: "pointer", fontFamily: "inherit",
               }}
             >{c}</button>
@@ -70,7 +70,7 @@ export default function BlogFilter({ posts }) {
               className="pp-blog-card"
               style={{
                 textDecoration: "none", color: "inherit", background: "var(--card)",
-                borderRadius: 12, padding: "20px 22px",
+                borderRadius: 3, padding: "20px 22px",
                 border: "1px solid var(--line)",
                 display: visible ? "flex" : "none",
                 flexDirection: "column",
@@ -94,7 +94,7 @@ export default function BlogFilter({ posts }) {
         .pp-blog-card:hover {
           transform: translateY(-2px);
           box-shadow: 0 12px 28px rgba(0,0,0,0.05);
-          border-color: rgba(154,114,56,0.25) !important;
+          border-color: rgba(133,96,26,0.25) !important;
         }
         .pp-blog-card:hover h3 { color: var(--gold) !important; }
       `}</style>

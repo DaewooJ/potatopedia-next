@@ -10,13 +10,13 @@ const crumbs = [{ name: "Home", href: "/" }, { name: "Events", href: PATH }];
 const SITE = "https://www.potatopedia.com";
 
 const badge = (st) => ({
-  display: "inline-block", fontSize: 11, fontWeight: 700, letterSpacing: 1, textTransform: "uppercase", padding: "3px 9px", borderRadius: 999,
+  display: "inline-block", fontSize: 11, fontWeight: 700, letterSpacing: 1, textTransform: "uppercase", padding: "3px 9px", borderRadius: 3,
   background: st === "past" ? "var(--paper)" : "var(--accent-bg)", color: st === "past" ? "var(--mute)" : "#fff", border: "1px solid var(--line)",
 });
 
 function EventCard({ e, st }) {
   return (
-    <div style={{ background: "var(--card)", border: "1px solid var(--line)", borderRadius: 12, padding: "16px 18px", marginBottom: 12, opacity: st === "past" ? 0.85 : 1 }}>
+    <div style={{ background: "var(--card)", border: "1px solid var(--line)", borderRadius: 3, padding: "16px 18px", marginBottom: 12, opacity: st === "past" ? 0.85 : 1 }}>
       <div style={{ display: "flex", flexWrap: "wrap", gap: 10, alignItems: "center", marginBottom: 6 }}>
         <span style={badge(st)}>{st === "past" ? "Past" : st === "now" ? "Happening now" : "Upcoming"}</span>
         <span style={{ fontSize: 13, color: "var(--mute)" }}>{fmtRange(e)}</span>
@@ -92,7 +92,7 @@ export default function Page() {
           {CHECKED_NOT_LISTED.map((c) => <li key={c.name} style={{ fontSize: 15, color: "var(--ink2)", lineHeight: 1.65, marginBottom: 6 }}><strong>{c.name}.</strong> {c.detail}</li>)}
           {NOT_SOURCED.map((t) => <li key={t} style={{ fontSize: 15, color: "var(--ink2)", lineHeight: 1.65, marginBottom: 6 }}>{t}</li>)}
         </ul>
-        <div style={{ background: "var(--paper)", border: "1px solid var(--line)", borderLeft: "4px solid var(--gold)", borderRadius: 10, padding: "14px 16px", margin: "24px 0 0" }}>
+        <div style={{ background: "var(--paper)", border: "1px solid var(--line)", borderLeft: "4px solid var(--gold)", borderRadius: 3, padding: "14px 16px", margin: "24px 0 0" }}>
           <p style={{ margin: 0, fontSize: 14.5, color: "var(--ink2)", lineHeight: 1.65 }}>
             Organisers: list your event. Send the dates, city, organiser and official link through the <Link href="/contact" style={{ color: "var(--gold)", fontWeight: 600 }}>contact page</Link>. We list events only from the organiser's own website.
           </p>

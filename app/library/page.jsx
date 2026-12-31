@@ -33,17 +33,17 @@ export default function LibraryPage() {
             <p style={{ fontSize: 48, marginBottom: 16 }}>{"\uD83D\uDCDA"}</p>
             <p style={{ fontSize: 16, color: "var(--mute2)", marginBottom: 8 }}>No saved answers yet</p>
             <p style={{ fontSize: 13, color: "var(--mute3)", marginBottom: 24 }}>Click the {"\uD83D\uDD16"} Save button on any AI answer to add it here</p>
-            <Link href="/ask" style={{ display: "inline-block", padding: "12px 28px", borderRadius: 12, background: "var(--accent-bg)", color: "white", fontSize: 14, fontWeight: 600, textDecoration: "none" }}>Ask Potatopedia &rarr;</Link>
+            <Link href="/ask" style={{ display: "inline-block", padding: "12px 28px", borderRadius: 3, background: "var(--accent-bg)", color: "white", fontSize: 14, fontWeight: 600, textDecoration: "none" }}>Ask Potatopedia &rarr;</Link>
           </div>
         ) : (
           <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
             {bookmarks.map((bm) => (
-              <div key={bm.id} style={{ padding: "20px 24px", borderRadius: 16, border: "1px solid var(--line)", background: "var(--paper)" }}>
+              <div key={bm.id} style={{ padding: "20px 24px", borderRadius: 3, border: "1px solid var(--line)", background: "var(--paper)" }}>
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 12, marginBottom: 12 }}>
                   <p style={{ fontSize: 15, fontWeight: 600, color: "var(--ink)", lineHeight: 1.4 }}>{bm.question}</p>
                   <button
                     onClick={() => deleteBookmark(bm.id)}
-                    style={{ flexShrink: 0, width: 30, height: 30, borderRadius: 8, border: "1px solid var(--line)", background: "var(--card)", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 14, color: "var(--mute3)", fontFamily: "inherit" }}
+                    style={{ flexShrink: 0, width: 30, height: 30, borderRadius: 3, border: "1px solid var(--line)", background: "var(--card)", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 14, color: "var(--mute3)", fontFamily: "inherit" }}
                     title="Delete"
                   >{"\u2715"}</button>
                 </div>
@@ -58,7 +58,7 @@ export default function LibraryPage() {
                   </span>
                   <button
                     onClick={() => navigator.clipboard.writeText(bm.answer)}
-                    style={{ fontSize: 11, color: "var(--mute2)", background: "none", border: "1px solid var(--line)", borderRadius: 8, padding: "3px 10px", cursor: "pointer", fontFamily: "inherit" }}
+                    style={{ fontSize: 11, color: "var(--mute2)", background: "none", border: "1px solid var(--line)", borderRadius: 3, padding: "3px 10px", cursor: "pointer", fontFamily: "inherit" }}
                   >{"\uD83D\uDCCB"} Copy</button>
                 </div>
               </div>

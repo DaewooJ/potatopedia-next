@@ -298,29 +298,29 @@ const CSS = `
 .cv-body { padding-top: 8px; padding-bottom: 72px; }
 .cv-crumb { margin: 0 0 14px; font-size: 13px; color: var(--mute2); }
 .cv-crumb a { text-decoration: none; }
-.cv-k { margin: 0 0 10px; font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); display: block; }
+.cv-k { margin: 0 0 10px; font-size: 12px; letter-spacing: .09em; text-transform: uppercase; color: var(--gold); display: block; }
 .cv-h1 { margin: 0; font-family: var(--hp-serif), Georgia, serif; font-weight: 400; font-size: clamp(42px, 6.5vw, 80px); line-height: .98; letter-spacing: -.02em; }
 .cv-sub { margin: 14px 0 0; font-size: 19px; color: var(--mute); font-weight: 300; }
-.cv-answer { margin: 26px 0 0; background: var(--card); border: 1px solid var(--line); border-left: 4px solid #C62828; border-radius: 16px; padding: 22px 24px; }
+.cv-answer { margin: 26px 0 0; background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--gold); border-radius: 3px; padding: 22px 24px; }
 .cv-answer p { margin: 0; font-size: 18px; line-height: 1.65; color: var(--ink2); }
 .cv-h2 { margin: 52px 0 14px; font-family: var(--hp-serif), Georgia, serif; font-weight: 400; font-size: clamp(28px, 4vw, 36px); line-height: 1.1; }
 .cv-p { margin: 0 0 12px; font-size: 16.5px; line-height: 1.7; color: var(--ink2); max-width: 74ch; }
 .cv-note { margin: 10px 0 0; font-size: 13.5px; color: var(--mute2); line-height: 1.55; }
 .cv-ol, .cv-ul { margin: 0 0 14px; padding-left: 22px; font-size: 16.5px; line-height: 1.7; color: var(--ink2); }
 .cv-fig { margin: 34px 0 0; }
-.cv-fig img { width: 100%; height: auto; display: block; border-radius: 16px; }
+.cv-fig img { width: 100%; height: auto; display: block; border-radius: 3px; }
 .cv-fig figcaption { margin-top: 8px; font-size: 13px; color: var(--mute2); }
-.cv-tw { overflow-x: auto; border: 1px solid var(--line); border-radius: 16px; background: var(--card); }
+.cv-tw { overflow-x: auto; border: 1px solid var(--line); border-radius: 3px; background: var(--card); }
 .cv-t { width: 100%; border-collapse: collapse; font-size: 14.5px; }
-.cv-t thead th { text-align: left; font-weight: 500; font-size: 11.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--mute2); padding: 12px 14px; border-bottom: 1px solid var(--line); }
+.cv-t thead th { text-align: left; font-weight: 500; font-size: 11.5px; letter-spacing: .09em; text-transform: uppercase; color: var(--mute2); padding: 12px 14px; border-bottom: 1px solid var(--line); }
 .cv-t tbody th { text-align: left; font-weight: 600; color: var(--ink); padding: 12px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
 .cv-t td { padding: 12px 14px; border-bottom: 1px solid var(--line); vertical-align: top; line-height: 1.5; color: var(--ink2); }
 .cv-t tr:last-child th, .cv-t tr:last-child td { border-bottom: 0; }
 .cv-specs td:last-child { color: var(--mute2); font-size: 13px; }
 .cv-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
-.cv-card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px; }
+.cv-card { background: var(--card); border: 1px solid var(--line); border-radius: 3px; padding: 20px; }
 .cv-card .cv-p { margin: 0; font-size: 15.5px; }
-.cv-form { margin: 52px 0 0; background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 26px; }
+.cv-form { margin: 52px 0 0; background: var(--card); border: 1px solid var(--line); border-radius: 3px; padding: 26px; }
 .cv-faq details { border-top: 1px solid var(--line); padding: 14px 0; }
 .cv-faq summary { cursor: pointer; font-family: var(--hp-serif), Georgia, serif; font-size: 20px; color: var(--ink); }
 .cv-faq p { margin: 10px 0 0; font-size: 16px; line-height: 1.65; color: var(--ink2); }
@@ -332,7 +332,7 @@ const CSS = `
   .cv-t tr { display: block; padding: 12px 16px; border-bottom: 1px solid var(--line); }
   .cv-t tr:last-child { border-bottom: 0; }
   .cv-t tbody th, .cv-t td { display: block; padding: 2px 0; border: 0; }
-  .cv-t td[data-l]:not([data-l=""])::before { content: attr(data-l) " · "; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--mute2); }
+  .cv-t td[data-l]:not([data-l=""])::before { content: attr(data-l) " · "; font-size: 11px; letter-spacing: .09em; text-transform: uppercase; color: var(--mute2); }
   .cv-form { padding: 20px; }
 }
 `;

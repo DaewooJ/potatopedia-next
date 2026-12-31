@@ -5,7 +5,7 @@ import { REPLY_PROMISE } from "@/lib/leads";
 
 // One reusable lead form. `type` is a key of LEAD_TYPES; `extra` adds type-specific fields:
 // [{ name: "capacity_tph", label: "Capacity (t/h)", options?: [...] }]. Posts to /api/lead.
-const RED = "#C62828";
+const INK = "var(--accent-bg)";
 
 const field = {
   width: "100%",
@@ -14,7 +14,7 @@ const field = {
   fontSize: 15,
   fontFamily: "inherit",
   border: "1px solid var(--line2)",
-  borderRadius: 10,
+  borderRadius: 3,
   background: "var(--card)",
   color: "var(--ink)",
 };
@@ -35,8 +35,8 @@ export default function LeadForm({
   dark = false,
   hidden = null,
 }) {
-  const F = dark ? { ...field, background: "rgba(0,0,0,.25)", border: "1px solid rgba(255,255,255,.16)", color: "#F4F1EC" } : field;
-  const L = dark ? { ...label, color: "#A9A49C", fontWeight: 500, letterSpacing: ".08em", textTransform: "uppercase", fontSize: 11.5 } : label;
+  const F = dark ? { ...field, background: "rgba(0,0,0,.25)", border: "1px solid rgba(255,255,255,.16)", color: "#FFFFFF" } : field;
+  const L = dark ? { ...label, color: "#CFD2CB", fontWeight: 500, letterSpacing: ".08em", textTransform: "uppercase", fontSize: 11.5 } : label;
   const [state, setState] = useState("idle"); // idle | sending | done | error
   const [error, setError] = useState("");
   const [ref, setRef] = useState("");
@@ -70,11 +70,11 @@ export default function LeadForm({
 
   if (state === "done") {
     return (
-      <div role="status" style={{ padding: compact ? 16 : 24, border: dark ? "1px solid rgba(255,255,255,.14)" : "1px solid var(--line)", borderRadius: 14, background: dark ? "rgba(255,255,255,.04)" : "var(--paper)" }}>
-        <p style={{ margin: 0, fontSize: 16, fontWeight: 600, color: dark ? "#F4F1EC" : "var(--ink)" }}>
+      <div role="status" style={{ padding: compact ? 16 : 24, border: dark ? "1px solid rgba(255,255,255,.14)" : "1px solid var(--line)", borderRadius: 3, background: dark ? "rgba(255,255,255,.04)" : "var(--paper)" }}>
+        <p style={{ margin: 0, fontSize: 16, fontWeight: 600, color: dark ? "#FFFFFF" : "var(--ink)" }}>
           {type === "newsletter" ? "Check your inbox to confirm your signup." : "Thank you, we have your request."}
         </p>
-        <p style={{ margin: "8px 0 0", fontSize: 14, color: dark ? "#B7B2AA" : "var(--mute)" }}>
+        <p style={{ margin: "8px 0 0", fontSize: 14, color: dark ? "#CFD2CB" : "var(--mute)" }}>
           {type === "newsletter" ? "One click in that mail and you're in." : `${REPLY_PROMISE} Your reference: ${ref}`}
         </p>
       </div>
@@ -85,8 +85,8 @@ export default function LeadForm({
 
   return (
     <form onSubmit={onSubmit} style={{ display: "grid", gap: 14 }} noValidate>
-      {title && <h3 style={{ margin: 0, fontSize: compact ? 22 : 26, color: dark ? "#F4F1EC" : "var(--ink)", fontFamily: "var(--hp-serif), Georgia, serif", fontWeight: 400, ...(dark ? { fontSize: 30 } : {}) }}>{title}</h3>}
-      {intro && <p style={{ margin: 0, fontSize: 15, color: dark ? "#A9A49C" : "var(--mute)", lineHeight: 1.5 }}>{intro}</p>}
+      {title && <h3 style={{ margin: 0, fontSize: compact ? 22 : 26, color: dark ? "#FFFFFF" : "var(--ink)", fontFamily: "var(--hp-serif), Georgia, serif", fontWeight: 400, ...(dark ? { fontSize: 30 } : {}) }}>{title}</h3>}
+      {intro && <p style={{ margin: 0, fontSize: 15, color: dark ? "#CFD2CB" : "var(--mute)", lineHeight: 1.5 }}>{intro}</p>}
 
       {hidden && Object.entries(hidden).map(([k, v]) => <input key={k} type="hidden" name={k} value={v || ""} />)}
 
@@ -145,7 +145,7 @@ export default function LeadForm({
       )}
 
       {error && (
-        <p role="alert" style={{ margin: 0, fontSize: 14, color: RED }}>{error}</p>
+        <p role="alert" style={{ margin: 0, fontSize: 14, color: "var(--red)" }}>{error}</p>
       )}
 
       <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 12 }}>
@@ -157,17 +157,17 @@ export default function LeadForm({
             fontSize: 15,
             fontWeight: 600,
             fontFamily: "inherit",
-            background: dark ? "#F4F1EC" : RED,
-            color: dark ? "#0A0A0D" : "#fff",
+            background: dark ? "#FFFFFF" : INK,
+            color: dark ? "#11110D" : "#fff",
             border: "none",
-            borderRadius: 10,
+            borderRadius: 3,
             cursor: state === "sending" ? "wait" : "pointer",
             opacity: state === "sending" ? 0.7 : 1,
           }}
         >
           {state === "sending" ? "Sending…" : submitLabel}
         </button>
-        {type !== "newsletter" && <span style={{ fontSize: 13, color: dark ? "#8E8A83" : "var(--mute2)" }}>{REPLY_PROMISE}</span>}
+        {type !== "newsletter" && <span style={{ fontSize: 13, color: dark ? "#A9ABA3" : "var(--mute2)" }}>{REPLY_PROMISE}</span>}
       </div>
     </form>
   );

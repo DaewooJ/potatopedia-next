@@ -38,7 +38,7 @@ const CTA_CSS = `.rp-cta .pp-pdf-button{white-space:normal !important;text-align
 
 function Cta({ id, name, pages }) {
   return (
-    <div className="rp-cta" id={id} style={{ background: "var(--card)", border: "1px solid var(--gold-line)", borderRadius: 14, padding: "18px 18px 16px" }}>
+    <div className="rp-cta" id={id} style={{ background: "var(--card)", border: "1px solid var(--gold-line)", borderRadius: 3, padding: "18px 18px 16px" }}>
       <p style={{ margin: "0 0 12px", fontSize: 15, lineHeight: 1.55, color: "var(--ink2)" }}>
         <strong>Get the full {pages}-page {name} report.</strong> Free. Register your email and we send a secure download link (valid 7 days).
       </p>
@@ -172,8 +172,8 @@ export default async function ReportPage({ params }) {
           <h2 id="figs" style={h2s}>Key figures</h2>
           <div className="rp-fig">
             {r.keyFigures.map((k) => (
-              <div key={k.l} style={{ background: "var(--card)", border: "1px solid var(--line)", borderRadius: 12, padding: "16px 18px", minWidth: 0 }}>
-                <div style={{ fontSize: 11, letterSpacing: ".16em", textTransform: "uppercase", color: "var(--gold)", fontWeight: 600 }}>{k.l}</div>
+              <div key={k.l} style={{ background: "var(--card)", border: "1px solid var(--line)", borderRadius: 3, padding: "16px 18px", minWidth: 0 }}>
+                <div style={{ fontSize: 11, letterSpacing: ".09em", textTransform: "uppercase", color: "var(--gold)", fontWeight: 600 }}>{k.l}</div>
                 <div style={{ fontFamily: "var(--hp-serif), Georgia, serif", fontSize: 44, lineHeight: 1.05, color: "var(--ink)", margin: "6px 0 2px", overflowWrap: "anywhere" }}>{k.v}</div>
                 <div style={{ fontSize: 13.5, color: "var(--gold-h)" }}>{k.u}</div>
                 <div style={{ fontSize: 11.5, color: "var(--mute2)", marginTop: 8 }}>Source: {k.s}</div>
@@ -185,7 +185,7 @@ export default async function ReportPage({ params }) {
 
         <section style={{ marginTop: 40 }} aria-labelledby="chart">
           <h2 id="chart" style={h2s}>{r.name} potato production, {r.FY}–{r.LY}</h2>
-          <div style={{ background: "var(--card)", border: "1px solid var(--line)", borderRadius: 12, padding: "16px 14px 12px" }}>
+          <div style={{ background: "var(--card)", border: "1px solid var(--line)", borderRadius: 3, padding: "16px 14px 12px" }}>
             <ReportChart name={r.name} series={r.series} source={`${FAO}, ${r.FY}–${r.LY}`} />
           </div>
           {r.national && <p style={{ fontSize: 13, color: "var(--mute)", margin: "10px 0 0" }}>Indian crop years run July–June and are not plotted on this calendar-year series. The headline {r.head.v} million tonnes ({r.head.short}) is the latest national estimate.</p>}
@@ -193,7 +193,7 @@ export default async function ReportPage({ params }) {
 
         <section style={{ marginTop: 40 }} aria-labelledby="inside">
           <h2 id="inside" style={h2s}>What&apos;s inside the {r.name} report</h2>
-          <ol style={{ listStyle: "none", margin: 0, padding: 0, background: "var(--card)", border: "1px solid var(--line)", borderRadius: 12 }}>
+          <ol style={{ listStyle: "none", margin: 0, padding: 0, background: "var(--card)", border: "1px solid var(--line)", borderRadius: 3 }}>
             {r.toc.map(([t, sub, p], i) => (
               <li key={t} style={{ display: "flex", gap: 14, alignItems: "baseline", padding: "13px 16px", borderTop: i ? "1px solid var(--line)" : "none" }}>
                 <span style={{ fontFamily: "var(--hp-serif), Georgia, serif", fontSize: 22, color: "var(--gold)", flex: "0 0 30px" }}>{String(i + 1).padStart(2, "0")}</span>
@@ -212,7 +212,7 @@ export default async function ReportPage({ params }) {
           <h2 id="faq" style={h2s}>Frequently asked questions</h2>
           <div style={{ display: "grid", gap: 10 }}>
             {r.faq.map((f) => (
-              <div key={f.q} style={{ background: "var(--card)", border: "1px solid var(--line)", borderRadius: 12, padding: "14px 16px" }}>
+              <div key={f.q} style={{ background: "var(--card)", border: "1px solid var(--line)", borderRadius: 3, padding: "14px 16px" }}>
                 <h3 style={{ margin: "0 0 6px", fontSize: 16.5, fontWeight: 600, color: "var(--ink)", lineHeight: 1.35 }}>{f.q}</h3>
                 <p style={{ margin: 0, fontSize: 15, lineHeight: 1.65, color: "var(--ink2)" }}>{f.a}</p>
               </div>

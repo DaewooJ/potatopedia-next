@@ -54,7 +54,7 @@ export default function ReportsHub() {
         <h2 style={h2s}>Available now</h2>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 300px), 1fr))", gap: 18 }}>
           {reports.map((r) => (
-            <Link key={r.slug} href={`/reports/${r.slug}`} style={{ display: "flex", gap: 16, textDecoration: "none", background: "var(--card)", border: "1px solid var(--line)", borderRadius: 14, padding: 16, alignItems: "flex-start" }}>
+            <Link key={r.slug} href={`/reports/${r.slug}`} style={{ display: "flex", gap: 16, textDecoration: "none", background: "var(--card)", border: "1px solid var(--line)", borderRadius: 3, padding: 16, alignItems: "flex-start" }}>
               <div style={{ flex: "0 0 112px", width: 112 }}>
                 <ReportCover name={r.name} headlineValue={r.head.v.toFixed(r.head.v >= 10 ? 1 : 2)} headlineLabel={r.head.year} edition={r.edition.month} maxWidth={112} />
               </div>
@@ -100,9 +100,9 @@ export default function ReportsHub() {
             {soon.map(([s, n]) => (
               <li key={s}>
                 {known.has(s) ? (
-                  <Link href={`/country/${s}`} style={{ display: "inline-block", border: "1px solid var(--line2)", borderRadius: 999, padding: "8px 16px", fontSize: 14, color: "var(--ink2)", textDecoration: "none" }}>{n}</Link>
+                  <Link href={`/country/${s}`} style={{ display: "inline-block", border: "1px solid var(--line2)", borderRadius: 3, padding: "8px 16px", fontSize: 14, color: "var(--ink2)", textDecoration: "none" }}>{n}</Link>
                 ) : (
-                  <span style={{ display: "inline-block", border: "1px solid var(--line2)", borderRadius: 999, padding: "8px 16px", fontSize: 14, color: "var(--ink2)" }}>{n}</span>
+                  <span style={{ display: "inline-block", border: "1px solid var(--line2)", borderRadius: 3, padding: "8px 16px", fontSize: 14, color: "var(--ink2)" }}>{n}</span>
                 )}
               </li>
             ))}

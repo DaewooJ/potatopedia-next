@@ -102,7 +102,7 @@ export default function AnswerAI({ slug, question, prebakedAnswer, skipInitialFe
       {/* Main answer (hidden in follow-up-only mode where the page already SSR'd the baked answer) */}
       {!skipInitialFetch && (
       <div style={{
-        padding: "28px", borderRadius: 16,
+        padding: "28px", borderRadius: 3,
         border: "1px solid var(--line)", background: "var(--paper)",
         marginBottom: 32,
       }}>
@@ -122,14 +122,14 @@ export default function AnswerAI({ slug, question, prebakedAnswer, skipInitialFe
                       setTimeout(() => followUpResultRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }), 150);
                     }}
                     style={{
-                      padding: "8px 14px", borderRadius: 20,
+                      padding: "8px 14px", borderRadius: 3,
                       border: "1px solid var(--line)", background: "var(--card)",
                       fontSize: 12, color: "var(--mute)", cursor: "pointer",
                       fontFamily: "inherit", lineHeight: 1.3,
                       transition: "all 0.2s",
                     }}
                     onMouseEnter={(e) => { e.target.style.background = "var(--gold)"; e.target.style.color = "white"; e.target.style.borderColor = "var(--gold)"; }}
-                    onMouseLeave={(e) => { e.target.style.background = "white"; e.target.style.color = "#555"; e.target.style.borderColor = "#e0e0e0"; }}
+                    onMouseLeave={(e) => { e.target.style.background = "white"; e.target.style.color = "var(--mute)"; e.target.style.borderColor = "#e0e0e0"; }}
                   >{rq}</button>
                 ))}
               </div>
@@ -153,7 +153,7 @@ export default function AnswerAI({ slug, question, prebakedAnswer, skipInitialFe
         }}>Ask a Follow-up</h2>
         )}
         <div className="pp-search-wrap pp-search-bar" style={{
-          display: "flex", background: "var(--card)", borderRadius: 16,
+          display: "flex", background: "var(--card)", borderRadius: 3,
           border: "2px solid var(--line)", padding: 6,
           boxShadow: "0 4px 24px rgba(0,0,0,0.04)",
           transition: "all 0.3s",
@@ -180,7 +180,7 @@ export default function AnswerAI({ slug, question, prebakedAnswer, skipInitialFe
             onClick={() => doFollowUp()}
             disabled={!askInput.trim() || followUpLoading}
             style={{
-              padding: "12px 28px", borderRadius: "0 10px 10px 0",
+              padding: "12px 28px", borderRadius: "0 3px 3px 0",
               border: "none", background: "var(--accent-bg)",
               color: "white", fontSize: 14, fontWeight: 600,
               cursor: "pointer", fontFamily: "inherit",
@@ -198,7 +198,7 @@ export default function AnswerAI({ slug, question, prebakedAnswer, skipInitialFe
         )}
         {followUp && (
           <div style={{
-            marginTop: 20, padding: "24px", borderRadius: 16,
+            marginTop: 20, padding: "24px", borderRadius: 3,
             border: "1px solid var(--line)", background: "var(--paper)",
             animation: "ppFadeUp 0.4s ease-out both",
           }}>
@@ -214,13 +214,13 @@ export default function AnswerAI({ slug, question, prebakedAnswer, skipInitialFe
                       setTimeout(() => followUpResultRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }), 150);
                     }}
                     style={{
-                      padding: "7px 12px", borderRadius: 20,
+                      padding: "7px 12px", borderRadius: 3,
                       border: "1px solid var(--line)", background: "var(--card)",
                       fontSize: 11, color: "var(--mute)", cursor: "pointer",
                       fontFamily: "inherit", transition: "all 0.2s",
                     }}
                     onMouseEnter={(e) => { e.target.style.background = "var(--gold)"; e.target.style.color = "white"; }}
-                    onMouseLeave={(e) => { e.target.style.background = "white"; e.target.style.color = "#555"; }}
+                    onMouseLeave={(e) => { e.target.style.background = "white"; e.target.style.color = "var(--mute)"; }}
                   >{rq}</button>
                 ))}
               </div>

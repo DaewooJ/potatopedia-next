@@ -46,7 +46,7 @@ export default function BakedAnswerBlock({ data }) {
 
       {trust && (
         <p style={{ margin: "6px 0 0", fontSize: 13, color: "var(--mute2)", display: "flex", gap: 10, alignItems: "center", flexWrap: "wrap" }}>
-          <span style={{ color: TONE[trust.tone].color, background: TONE[trust.tone].bg, borderRadius: 999, padding: "3px 10px", fontSize: 11.5, fontWeight: 600 }}>{trust.label}</span>
+          <span style={{ color: TONE[trust.tone].color, background: TONE[trust.tone].bg, borderRadius: 3, padding: "3px 10px", fontSize: 11.5, fontWeight: 600 }}>{trust.label}</span>
           {trust.detail && <span>{trust.detail}</span>}
           {trust.note && <span style={{ fontStyle: "italic" }}>({trust.note})</span>}
         </p>

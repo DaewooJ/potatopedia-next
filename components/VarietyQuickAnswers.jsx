@@ -13,7 +13,7 @@ export default function VarietyQuickAnswers({ answers }) {
               key={use}
               href={`/varieties?use=${encodeURIComponent(use)}#archive`}
               className="pp-qa-card"
-              style={{ display: "block", background: "var(--card)", border: "1px solid var(--line)", borderRadius: 12, padding: "16px 14px", textAlign: "center", textDecoration: "none", color: "inherit", transition: "transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease" }}
+              style={{ display: "block", background: "var(--card)", border: "1px solid var(--line)", borderRadius: 3, padding: "16px 14px", textAlign: "center", textDecoration: "none", color: "inherit", transition: "transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease" }}
             >
               <div style={{ fontSize: 10.5, fontWeight: 700, color: "var(--mute2)", textTransform: "uppercase", letterSpacing: 0.8, marginBottom: 6 }}>Best for {use.split(" / ")[0].toLowerCase()}</div>
               <div style={{ fontSize: 14.5, fontWeight: 700, color: "var(--ink)" }}>{variety.name}</div>

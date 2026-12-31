@@ -25,11 +25,11 @@ export default function NewsletterExit({ text = "", dark = false }) {
     <p style={{ margin: "18px 0 0", fontSize: 14.5, lineHeight: 1.5 }}>
       <a
         href={`/newsletters?title=${n.slug}#signup`}
-        style={{ color: dark ? "#E2C08D" : "var(--gold)", fontWeight: 600, textDecoration: "none", borderBottom: `2px solid ${n.accent}`, paddingBottom: 1 }}
+        style={{ color: dark ? "#C8993E" : "var(--gold)", fontWeight: 600, textDecoration: "none", borderBottom: `2px solid ${n.accent}`, paddingBottom: 1 }}
       >
         Get {n.name} →
       </a>
-      <span style={{ color: dark ? "#B7B2AA" : "var(--mute2)", fontSize: 13 }}> · free, {n.cadence}</span>
+      <span style={{ color: dark ? "#CFD2CB" : "var(--mute2)", fontSize: 13 }}> · free, {n.cadence}</span>
     </p>
   );
 }

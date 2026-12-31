@@ -19,7 +19,7 @@ export default function EngagingLoader({ title }) {
     <div>
       <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 20 }}>
         <div style={{
-          width: 36, height: 36, borderRadius: 10,
+          width: 36, height: 36, borderRadius: 3,
           background: "var(--accent-bg)",
           color: "white", fontSize: 16, fontWeight: 800,
           display: "flex", alignItems: "center", justifyContent: "center",
@@ -30,15 +30,15 @@ export default function EngagingLoader({ title }) {
         </div>
       </div>
       <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-        <div className="pp-shimmer" style={{ height: 22, width: "55%", borderRadius: 6 }} />
-        <div className="pp-shimmer" style={{ height: 16, width: "100%", borderRadius: 6 }} />
-        <div className="pp-shimmer" style={{ height: 16, width: "92%", borderRadius: 6 }} />
-        <div className="pp-shimmer" style={{ height: 16, width: "88%", borderRadius: 6 }} />
+        <div className="pp-shimmer" style={{ height: 22, width: "55%", borderRadius: 3 }} />
+        <div className="pp-shimmer" style={{ height: 16, width: "100%", borderRadius: 3 }} />
+        <div className="pp-shimmer" style={{ height: 16, width: "92%", borderRadius: 3 }} />
+        <div className="pp-shimmer" style={{ height: 16, width: "88%", borderRadius: 3 }} />
         <div style={{ height: 8 }} />
-        <div className="pp-shimmer" style={{ height: 16, width: "96%", borderRadius: 6 }} />
-        <div className="pp-shimmer" style={{ height: 16, width: "78%", borderRadius: 6 }} />
-        <div className="pp-shimmer" style={{ height: 16, width: "84%", borderRadius: 6 }} />
-        <div className="pp-shimmer" style={{ height: 16, width: "65%", borderRadius: 6 }} />
+        <div className="pp-shimmer" style={{ height: 16, width: "96%", borderRadius: 3 }} />
+        <div className="pp-shimmer" style={{ height: 16, width: "78%", borderRadius: 3 }} />
+        <div className="pp-shimmer" style={{ height: 16, width: "84%", borderRadius: 3 }} />
+        <div className="pp-shimmer" style={{ height: 16, width: "65%", borderRadius: 3 }} />
       </div>
     </div>
   );

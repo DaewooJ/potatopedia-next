@@ -6,10 +6,10 @@ import { magHref, magTitleHref, magazineOf } from "@/lib/magazine";
 // Server components, inline styles only (no ad-/banner/sponsor/promo names).
 
 export const SERIF = "var(--hp-serif), Georgia, serif";
-export const SANS = { fontFamily: "var(--hp-sans), system-ui, sans-serif", fontWeight: 700, letterSpacing: ".14em" };
+export const SANS = { fontFamily: "var(--hp-sans), system-ui, sans-serif", fontWeight: 700, letterSpacing: ".09em" };
 export const MWRAP = { maxWidth: 1180, margin: "0 auto", padding: "0 16px", boxSizing: "border-box" };
-export const MKICK = { margin: 0, fontSize: 12, fontWeight: 700, letterSpacing: ".14em", textTransform: "uppercase" };
-export const mbtn = (bg, fg, border) => ({ display: "inline-flex", alignItems: "center", gap: 8, background: bg, color: fg, border: border || "none", textDecoration: "none", fontWeight: 600, fontSize: 15, padding: "12px 20px", borderRadius: 999 });
+export const MKICK = { margin: 0, fontSize: 12, fontWeight: 700, letterSpacing: ".09em", textTransform: "uppercase" };
+export const mbtn = (bg, fg, border) => ({ display: "inline-flex", alignItems: "center", gap: 8, background: bg, color: fg, border: border || "none", textDecoration: "none", fontWeight: 600, fontSize: 15, padding: "12px 20px", borderRadius: 3 });
 
 export const magPeriodicalId = (slug) => `${SITE}/magazines/${slug}#periodical`;
 export const magIssueId = (issue) => `${SITE}${magHref(issue)}#magazine`;
@@ -54,7 +54,7 @@ export function MagCard({ issue, showTitle = false, size = "md" }) {
   return (
     <li style={{ listStyle: "none", minWidth: 0 }}>
       <Link href={href} style={{ display: "block", textDecoration: "none", color: "inherit" }}>
-        <span style={{ display: "block", background: "var(--paper)", borderRadius: 14, padding: size === "lg" ? "26px 26px 22px" : "18px 18px 14px", border: "1px solid var(--line)" }}>
+        <span style={{ display: "block", background: "var(--paper)", borderRadius: 3, padding: size === "lg" ? "26px 26px 22px" : "18px 18px 14px", border: "1px solid var(--line)" }}>
           <img src={p.src} alt={`${magName(n)}, ${issueLabel(issue.issue_no)}, front cover`} width={p.w} height={p.h} loading="lazy" style={{ width: "100%", height: "auto", display: "block", borderRadius: 3, boxShadow: "0 22px 40px -22px rgba(22,20,15,.6), 0 0 0 1px rgba(0,0,0,.06)" }} />
         </span>
         <span style={{ display: "block", padding: "12px 2px 0" }}>
@@ -72,7 +72,7 @@ export function TitleCover({ n, compact = false }) {
   // Placeholder face for a title with no magazine edition yet: typographic, no stock image.
   return (
     <div aria-hidden="true" style={{ aspectRatio: "1132 / 1600", width: "100%", borderRadius: 3, background: n.accent, color: "#fff", display: "flex", flexDirection: "column", justifyContent: "space-between", padding: compact ? "10px 9px" : "10% 9%", boxSizing: "border-box", boxShadow: "0 22px 40px -22px rgba(22,20,15,.6)", overflow: "hidden", textDecoration: "none" }}>
-      <span style={{ fontSize: compact ? 7 : 11, fontWeight: 700, letterSpacing: ".18em", textTransform: "uppercase", opacity: 0.85 }}>Potatopedia</span>
+      <span style={{ fontSize: compact ? 7 : 11, fontWeight: 700, letterSpacing: ".09em", textTransform: "uppercase", opacity: 0.85 }}>Potatopedia</span>
       <span style={{ fontFamily: SERIF, fontSize: compact ? 16 : "clamp(24px, 3vw, 34px)", lineHeight: 1.05 }}>{n.name}</span>
       <span style={{ fontSize: compact ? 7 : 12, fontWeight: 600, letterSpacing: ".08em", textTransform: "uppercase", opacity: 0.9, lineHeight: 1.3 }}>{compact ? "Coming soon" : "Magazine edition · coming soon"}</span>
     </div>
@@ -93,7 +93,7 @@ export function MagFaq({ id, items, accent, title = "Questions" }) {
       <SectionLabel id={id} accent={accent}>{title}</SectionLabel>
       <div style={{ display: "grid", gap: 10, maxWidth: 860 }}>
         {items.map((f) => (
-          <details key={f.q} style={{ background: "var(--card)", border: "1px solid var(--line)", borderRadius: 12, padding: "0 18px" }}>
+          <details key={f.q} style={{ background: "var(--card)", border: "1px solid var(--line)", borderRadius: 3, padding: "0 18px" }}>
             <summary style={{ cursor: "pointer", padding: "15px 0", fontSize: 16.5, fontWeight: 600, color: "var(--ink)", lineHeight: 1.4, minHeight: 44, boxSizing: "border-box" }}>{f.q}</summary>
             <p style={{ margin: "0 0 16px", fontSize: 15.5, lineHeight: 1.65, color: "var(--ink2)" }}>{f.node || f.a}</p>
           </details>

@@ -85,7 +85,7 @@ export default async function MagazineIssuePage({ params }) {
             </h1>
             <div style={{ display: "flex", flexWrap: "wrap", gap: "8px 14px", alignItems: "center" }}>
               <p style={{ margin: 0, fontSize: 14, color: "var(--mute)" }}>{fmtDate(dayStr(issue.issue_date))} · {m.pages.length} pages · tap, swipe or use the arrow keys</p>
-              {reader && <ReaderLink href={reader} title={magName(n)} issue={issueLabel(issue.issue_no)} style={mbtn("#C62828", "#fff")}>{FULLSCREEN_ICON}Read full screen</ReaderLink>}
+              {reader && <ReaderLink href={reader} title={magName(n)} issue={issueLabel(issue.issue_no)} style={mbtn("var(--accent-bg)", "#fff")}>{FULLSCREEN_ICON}Read full screen</ReaderLink>}
             </div>
           </div>
         </div>
@@ -93,7 +93,7 @@ export default async function MagazineIssuePage({ params }) {
           <MagazineFlipbook pages={m.pages} title={title} />
         </div>
         <div style={{ ...MWRAP, marginTop: 20, display: "flex", flexWrap: "wrap", gap: "14px 20px", alignItems: "center", justifyContent: "center" }}>
-          {m.pdf?.file && <a href="#pdf" style={mbtn("#C62828", "#fff")}>Download the PDF (free)</a>}
+          {m.pdf?.file && <a href="#pdf" style={mbtn("var(--accent-bg)", "#fff")}>Download the PDF (free)</a>}
           <MagazineShare url={url} title={magName(n)} issue={issueLabel(issue.issue_no)} />
         </div>
       </section>
@@ -101,11 +101,11 @@ export default async function MagazineIssuePage({ params }) {
       <div style={{ ...MWRAP, paddingTop: 48 }}>
         <div style={{ display: "flex", flexWrap: "wrap", gap: "36px 48px", alignItems: "flex-start" }}>
           <div style={{ flex: "1 1 520px", minWidth: 0 }}>
-            <p style={{ ...MKICK, color: n.accent, margin: "0 0 10px" }}>In this edition</p>
+            <p style={{ ...MKICK, color: `color-mix(in srgb, ${n.accent} 62%, var(--ink))`, margin: "0 0 10px" }}>In this edition</p>
             <h2 style={{ margin: "0 0 14px", fontSize: "clamp(26px, 3.6vw, 40px)", lineHeight: 1.12, color: "var(--ink)" }}>{issue.subject}</h2>
             {issue.intro && <p style={{ margin: 0, fontSize: 17, lineHeight: 1.65, color: "var(--ink2)" }}>{issue.intro}</p>}
             <div style={{ display: "flex", flexWrap: "wrap", gap: 10, marginTop: 22 }}>
-              {reader && <ReaderLink href={reader} title={magName(n)} issue={issueLabel(issue.issue_no)} style={mbtn("#C62828", "#fff")}>{FULLSCREEN_ICON}Read full screen</ReaderLink>}
+              {reader && <ReaderLink href={reader} title={magName(n)} issue={issueLabel(issue.issue_no)} style={mbtn("var(--accent-bg)", "#fff")}>{FULLSCREEN_ICON}Read full screen</ReaderLink>}
               <Link href={issueHref(issue)} style={mbtn("var(--ink)", "var(--bg)")}>Read this issue as news, with sources <span aria-hidden="true">→</span></Link>
             </div>
 
@@ -117,7 +117,7 @@ export default async function MagazineIssuePage({ params }) {
                     const href = it.status === "published" && it.pub_year ? newsHref(it) : null;
                     return (
                       <li key={it.id} style={{ display: "flex", gap: 14, alignItems: "baseline", padding: "12px 0", borderTop: "1px solid var(--line)" }}>
-                        <span style={{ fontFamily: SERIF, fontSize: 17, color: n.accent, flex: "none", width: 26 }}>{String(i + 1).padStart(2, "0")}</span>
+                        <span style={{ fontFamily: SERIF, fontSize: 17, color: `color-mix(in srgb, ${n.accent} 62%, var(--ink))`, flex: "none", width: 26 }}>{String(i + 1).padStart(2, "0")}</span>
                         <span style={{ minWidth: 0 }}>
                           {href ? <Link href={href} style={{ fontSize: 16, lineHeight: 1.4, color: "var(--ink)", textDecoration: "none", fontWeight: i === 0 ? 600 : 500 }}>{it.headline}</Link> : <span style={{ fontSize: 16, color: "var(--ink)" }}>{it.headline}</span>}
                           <span style={{ display: "block", marginTop: 3, fontSize: 12.5, color: "var(--mute2)" }}>{[i === 0 ? "Lead story" : null, regionLabel(it.region)].filter(Boolean).join(" · ")}</span>
@@ -127,7 +127,7 @@ export default async function MagazineIssuePage({ params }) {
                   })}
                   {issue.number_of_week?.value && (
                     <li style={{ display: "flex", gap: 14, alignItems: "baseline", padding: "12px 0", borderTop: "1px solid var(--line)" }}>
-                      <span style={{ fontFamily: SERIF, fontSize: 17, color: n.accent, flex: "none", width: 26 }}>#</span>
+                      <span style={{ fontFamily: SERIF, fontSize: 17, color: `color-mix(in srgb, ${n.accent} 62%, var(--ink))`, flex: "none", width: 26 }}>#</span>
                       <span style={{ fontSize: 16, color: "var(--ink2)" }}>Number of the week, data box, spotlight and events</span>
                     </li>
                   )}

@@ -126,7 +126,7 @@ const sIntro = { fontSize: 16, color: "var(--ink)", lineHeight: 1.8, marginBotto
 const sTh = { padding: "10px 12px", textAlign: "left", background: "var(--accent-bg)", color: "#fff", fontSize: 13, fontWeight: 700 };
 const sTd = { padding: "9px 12px", fontSize: 14, borderBottom: "1px solid var(--line)" };
 const sSource = { fontSize: 12, color: "var(--mute2)", marginTop: 8, marginBottom: 0, fontStyle: "italic" };
-const cardWrap = { background: "var(--card)", border: "1px solid var(--line)", borderRadius: 14, padding: "28px 28px 24px", marginBottom: 20 };
+const cardWrap = { background: "var(--card)", border: "1px solid var(--line)", borderRadius: 3, padding: "28px 28px 24px", marginBottom: 20 };
 
 const linkRed = { color: "var(--gold)", textDecoration: "none", fontWeight: 600 };
 const linkPlain = { color: "var(--gold)", textDecoration: "none" };
@@ -137,7 +137,7 @@ function HeroBanner({ children }) {
   return (
     <>
       <style>{`.pp-hero-banner{padding:56px 24px 40px}@media(max-width:768px){.pp-hero-banner{padding:40px 20px 32px!important}}`}</style>
-      <div className="pp-hero-banner" style={{ background: "var(--paper)", position: "relative", overflow: "hidden", borderBottom: "1px solid var(--line)", marginBottom: 32, backgroundImage: "repeating-linear-gradient(0deg, rgba(154,114,56,0.04) 0, rgba(154,114,56,0.04) 1px, transparent 1px, transparent 60px), repeating-linear-gradient(90deg, rgba(154,114,56,0.04) 0, rgba(154,114,56,0.04) 1px, transparent 1px, transparent 60px)" }}>
+      <div className="pp-hero-banner" style={{ background: "var(--paper)", position: "relative", overflow: "hidden", borderBottom: "1px solid var(--line)", marginBottom: 32, backgroundImage: "repeating-linear-gradient(0deg, rgba(133,96,26,0.04) 0, rgba(133,96,26,0.04) 1px, transparent 1px, transparent 60px), repeating-linear-gradient(90deg, rgba(133,96,26,0.04) 0, rgba(133,96,26,0.04) 1px, transparent 1px, transparent 60px)" }}>
         <div style={{ position: "absolute", top: 16, right: 24, width: 200, height: 2, background: "var(--accent-bg)", borderRadius: 1, zIndex: 0 }} />
         <div style={{ position: "relative", zIndex: 1, maxWidth: 880, margin: "0 auto" }}>{children}</div>
       </div>
@@ -160,12 +160,12 @@ function Breadcrumb({ stateName }) {
 }
 
 function TagBadge({ tag }) {
-  return <span style={{ display: "inline-block", fontSize: 10, fontWeight: 700, color: "var(--gold)", textTransform: "uppercase", letterSpacing: 1.5, background: "rgba(154,114,56,0.06)", padding: "4px 12px", borderRadius: 10, marginBottom: 16 }}>{tag}</span>;
+  return <span style={{ display: "inline-block", fontSize: 10, fontWeight: 700, color: "var(--gold)", textTransform: "uppercase", letterSpacing: 1.5, background: "rgba(133,96,26,0.06)", padding: "4px 12px", borderRadius: 3, marginBottom: 16 }}>{tag}</span>;
 }
 
 function DefinitiveAnswer({ children }) {
   return (
-    <div data-summary="true" style={{ background: "rgba(154,114,56,0.03)", border: "1px solid rgba(154,114,56,0.12)", borderLeft: "4px solid var(--gold)", borderRadius: "0 12px 12px 0", padding: "24px 28px", marginBottom: 24, fontSize: 16, color: "var(--ink2)", lineHeight: 1.8 }}>
+    <div data-summary="true" style={{ background: "rgba(133,96,26,0.03)", border: "1px solid rgba(133,96,26,0.12)", borderLeft: "4px solid var(--gold)", borderRadius: "0 3px 3px 0", padding: "24px 28px", marginBottom: 24, fontSize: 16, color: "var(--ink2)", lineHeight: 1.8 }}>
       {children}
     </div>
   );
@@ -175,7 +175,7 @@ function KeyStatStrip({ stats }) {
   return (
     <>
       <style>{`.pp-state-stats{display:grid;grid-template-columns:repeat(${stats.length},1fr)}@media(max-width:768px){.pp-state-stats{grid-template-columns:repeat(2,1fr)!important;gap:20px!important;padding:24px 20px!important}}@media(max-width:400px){.pp-state-stats{grid-template-columns:1fr!important}}`}</style>
-      <div className="pp-state-stats" style={{ background: "var(--panel)", borderRadius: 12, padding: "28px 24px", marginBottom: 24, gap: 0 }}>
+      <div className="pp-state-stats" style={{ background: "var(--panel)", borderRadius: 3, padding: "28px 24px", marginBottom: 24, gap: 0 }}>
         {stats.map((s, i) => (
           <div key={i} style={{ textAlign: "center", borderRight: i < stats.length - 1 ? "1px solid rgba(255,255,255,0.1)" : "none", padding: "0 12px" }}>
             <div style={{ fontSize: 28, fontWeight: 800, color: s.accent || "#fff", letterSpacing: -1, lineHeight: 1 }}>{s.value}</div>
@@ -189,7 +189,7 @@ function KeyStatStrip({ stats }) {
 
 function QuickFactsBox({ items }) {
   return (
-    <div data-quick-facts="true" style={{ background: "var(--paper)", border: "1px solid var(--line)", borderRadius: 10, padding: "16px 20px", marginBottom: 20 }}>
+    <div data-quick-facts="true" style={{ background: "var(--paper)", border: "1px solid var(--line)", borderRadius: 3, padding: "16px 20px", marginBottom: 20 }}>
       <div style={{ fontSize: 10, fontWeight: 700, color: "var(--gold)", textTransform: "uppercase", letterSpacing: 1.5, marginBottom: 10 }}>Quick Facts</div>
       <ul style={{ listStyle: "none", margin: 0, padding: 0, display: "grid", gridTemplateColumns: "1fr 1fr", gap: "6px 18px", fontSize: 13, color: "var(--ink2)" }}>
         {items.map((it, i) => (
@@ -205,7 +205,7 @@ function StatCallout({ number, unit, context, source }) {
     <>
       <style>{`.pp-cb{display:flex;gap:20px;align-items:flex-start}.pp-cbm{display:none}@media(max-width:640px){.pp-cb{display:none!important}.pp-cbm{display:block!important}}`}</style>
       <div className="pp-cb" style={{ margin: "24px 0" }}>
-        <div style={{ background: "var(--accent-bg)", borderRadius: 12, padding: "20px 24px", minWidth: 120, textAlign: "center", flexShrink: 0 }}>
+        <div style={{ background: "var(--accent-bg)", borderRadius: 3, padding: "20px 24px", minWidth: 120, textAlign: "center", flexShrink: 0 }}>
           <div style={{ fontSize: 26, fontWeight: 800, color: "#fff", lineHeight: 1 }}>{number}</div>
           {unit && <div style={{ fontSize: 11, color: "rgba(255,255,255,0.7)", marginTop: 4, textTransform: "uppercase" }}>{unit}</div>}
         </div>
@@ -214,7 +214,7 @@ function StatCallout({ number, unit, context, source }) {
           {source && <div style={{ fontSize: 11, color: "var(--mute3)", marginTop: 6, fontStyle: "italic" }}>{source}</div>}
         </div>
       </div>
-      <div className="pp-cbm" style={{ margin: "24px 0", borderLeft: "4px solid var(--gold)", borderRadius: "0 10px 10px 0", background: "var(--paper)", padding: "18px 20px" }}>
+      <div className="pp-cbm" style={{ margin: "24px 0", borderLeft: "4px solid var(--gold)", borderRadius: "0 3px 3px 0", background: "var(--paper)", padding: "18px 20px" }}>
         <div style={{ marginBottom: 6 }}>
           <span style={{ fontSize: 22, fontWeight: 800, color: "var(--gold)", lineHeight: 1 }}>{number}</span>
           {unit && <span style={{ fontSize: 13, fontWeight: 600, color: "var(--gold)", marginLeft: 4 }}>{unit}</span>}
@@ -228,7 +228,7 @@ function StatCallout({ number, unit, context, source }) {
 
 function SourceBlock({ sources }) {
   return (
-    <div style={{ padding: "16px 20px", background: "var(--paper)", borderRadius: 10, marginTop: 32, marginBottom: 8 }}>
+    <div style={{ padding: "16px 20px", background: "var(--paper)", borderRadius: 3, marginTop: 32, marginBottom: 8 }}>
       <div style={{ fontSize: 10, fontWeight: 700, color: "var(--gold)", textTransform: "uppercase", letterSpacing: 1.5, marginBottom: 8 }}>Sources</div>
       {sources.map((s, i) => <div key={i} style={{ fontSize: 12, color: "var(--mute)", lineHeight: 1.6 }}>{s}</div>)}
     </div>
@@ -241,7 +241,7 @@ function FAQSection({ items }) {
       <h2 style={{ fontSize: 22, fontWeight: 700, color: "var(--ink)", marginBottom: 16 }}>Frequently Asked Questions</h2>
       <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
         {items.map((item, i) => (
-          <details key={i} style={{ padding: "16px 20px", borderRadius: 12, border: "1px solid var(--line)", background: "var(--paper)" }}>
+          <details key={i} style={{ padding: "16px 20px", borderRadius: 3, border: "1px solid var(--line)", background: "var(--paper)" }}>
             <summary style={{ cursor: "pointer", listStyle: "none", display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12 }}>
               <span style={{ fontSize: 14, fontWeight: 600, color: "var(--ink)", lineHeight: 1.4 }}>{item.q}</span>
               <span style={{ fontSize: 16, color: "var(--gold)", flexShrink: 0 }}>+</span>
@@ -261,7 +261,7 @@ function RelatedStates({ currentSlug }) {
       <h2 style={{ fontSize: 20, fontWeight: 700, color: "var(--ink)", marginBottom: 16 }}>Other top potato states in India</h2>
       <div className="pp-related-grid" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px,1fr))", gap: 12 }}>
         {others.map((s) => (
-          <Link key={s.slug} href={`/country/india/${s.slug}`} style={{ background: "var(--paper)", border: "1px solid var(--line)", borderRadius: 12, padding: "16px 18px", textDecoration: "none", color: "inherit", display: "block" }}>
+          <Link key={s.slug} href={`/country/india/${s.slug}`} style={{ background: "var(--paper)", border: "1px solid var(--line)", borderRadius: 3, padding: "16px 18px", textDecoration: "none", color: "inherit", display: "block" }}>
             <div style={{ fontSize: 10, fontWeight: 700, color: "var(--gold)", textTransform: "uppercase", letterSpacing: 1.2, marginBottom: 4 }}>#{s.rank} · {s.share} of India</div>
             <div style={{ fontSize: 15, fontWeight: 700, color: "var(--ink)", marginBottom: 4 }}>{s.name}</div>
             <div style={{ fontSize: 12, color: "var(--mute)" }}>{s.prod} t · top district {s.topDistrict}</div>
@@ -278,8 +278,8 @@ function ContinueReading({ articles }) {
       <h2 style={{ fontSize: 20, fontWeight: 700, color: "var(--ink)", marginBottom: 16 }}>Continue Reading</h2>
       <div className="pp-related-grid" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
         {articles.map((a, i) => (
-          <Link key={i} href={a.href} style={{ background: "var(--paper)", border: "1px solid var(--line)", borderRadius: 12, padding: "16px 18px", textDecoration: "none", color: "inherit", display: "block" }}>
-            <span style={{ display: "inline-block", fontSize: 10, fontWeight: 700, color: "var(--gold)", textTransform: "uppercase", letterSpacing: 1.2, background: "rgba(154,114,56,0.06)", padding: "2px 8px", borderRadius: 6, marginBottom: 8 }}>{a.tag}</span>
+          <Link key={i} href={a.href} style={{ background: "var(--paper)", border: "1px solid var(--line)", borderRadius: 3, padding: "16px 18px", textDecoration: "none", color: "inherit", display: "block" }}>
+            <span style={{ display: "inline-block", fontSize: 10, fontWeight: 700, color: "var(--gold)", textTransform: "uppercase", letterSpacing: 1.2, background: "rgba(133,96,26,0.06)", padding: "2px 8px", borderRadius: 3, marginBottom: 8 }}>{a.tag}</span>
             <div style={{ fontSize: 14, fontWeight: 600, color: "var(--ink)", lineHeight: 1.4, marginBottom: 4 }}>{a.title}</div>
             <div style={{ fontSize: 12, color: "var(--mute2)", lineHeight: 1.4 }}>{a.desc}</div>
           </Link>
@@ -371,7 +371,7 @@ function FurtherReading() {
     },
   ];
   return (
-    <section style={{ marginTop: 40, padding: "24px 26px", background: "var(--paper)", border: "1px solid var(--line)", borderRadius: 14 }}>
+    <section style={{ marginTop: 40, padding: "24px 26px", background: "var(--paper)", border: "1px solid var(--line)", borderRadius: 3 }}>
       <h2 style={{ fontSize: 20, fontWeight: 700, color: "var(--ink)", marginTop: 0, marginBottom: 8 }}>Further reading</h2>
       <p style={{ fontSize: 13, color: "var(--mute)", lineHeight: 1.6, marginBottom: 18 }}>Explore Potatopedia&apos;s deeper references on Indian and global potato production, varieties, processing, storage, and trade.</p>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px,1fr))", gap: 18 }}>
@@ -392,10 +392,10 @@ function FurtherReading() {
 
 function BottomCTA() {
   return (
-    <div style={{ marginTop: 48, padding: "28px 28px", borderRadius: 16, background: "linear-gradient(135deg, rgba(154,114,56,0.06), rgba(154,114,56,0.02))", border: "1px solid rgba(154,114,56,0.12)", textAlign: "center" }}>
+    <div style={{ marginTop: 48, padding: "28px 28px", borderRadius: 3, background: "linear-gradient(135deg, rgba(133,96,26,0.06), rgba(133,96,26,0.02))", border: "1px solid rgba(133,96,26,0.12)", textAlign: "center" }}>
       <div style={{ fontSize: 18, fontWeight: 700, color: "var(--ink)", marginBottom: 8 }}>Have a question about Indian potato production?</div>
       <div style={{ fontSize: 14, color: "var(--mute)", marginBottom: 16 }}>Ask Potatopedia AI for instant, data-backed answers drawn from FAOSTAT, ICAR-CPRI, DAFW, and other authoritative sources.</div>
-      <Link href="/ask" style={{ display: "inline-block", padding: "12px 28px", borderRadius: 12, background: "var(--accent-bg)", color: "#fff", fontSize: 14, fontWeight: 700, textDecoration: "none" }}>Ask Potatopedia AI →</Link>
+      <Link href="/ask" style={{ display: "inline-block", padding: "12px 28px", borderRadius: 3, background: "var(--accent-bg)", color: "#fff", fontSize: 14, fontWeight: 700, textDecoration: "none" }}>Ask Potatopedia AI →</Link>
     </div>
   );
 }
@@ -563,7 +563,7 @@ function UttarPradeshState() {
                 <thead><tr>{["District", "Production", "Notes", "Top varieties"].map((h) => <th key={h} style={sTh}>{h}</th>)}</tr></thead>
                 <tbody>
                   {districts.map((r, i) => (
-                    <tr key={r[0]} style={{ background: i < 3 ? "rgba(154,114,56,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
+                    <tr key={r[0]} style={{ background: i < 3 ? "rgba(133,96,26,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
                       <td style={{ ...sTd, fontWeight: i < 3 ? 700 : 600 }}>{r[0]}</td>
                       <td style={sTd} data-stat-type="production">{r[1]}</td>
                       <td style={{ ...sTd, color: "var(--mute)" }}>{r[2]}</td>
@@ -837,7 +837,7 @@ function WestBengalState() {
                 <thead><tr>{["District", "State share", "Notes", "Top varieties"].map((h) => <th key={h} style={sTh}>{h}</th>)}</tr></thead>
                 <tbody>
                   {districts.map((r, i) => (
-                    <tr key={r[0]} style={{ background: i < 3 ? "rgba(154,114,56,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
+                    <tr key={r[0]} style={{ background: i < 3 ? "rgba(133,96,26,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
                       <td style={{ ...sTd, fontWeight: i < 3 ? 700 : 600 }}>{r[0]}</td>
                       <td style={sTd} data-stat-type="district-share">{r[1]}</td>
                       <td style={{ ...sTd, color: "var(--mute)" }}>{r[2]}</td>
@@ -1103,7 +1103,7 @@ function BiharState() {
                 <thead><tr>{["District", "Rank", "Notes", "Top varieties"].map((h) => <th key={h} style={sTh}>{h}</th>)}</tr></thead>
                 <tbody>
                   {districts.map((r, i) => (
-                    <tr key={r[0]} style={{ background: i < 3 ? "rgba(154,114,56,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
+                    <tr key={r[0]} style={{ background: i < 3 ? "rgba(133,96,26,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
                       <td style={{ ...sTd, fontWeight: i < 3 ? 700 : 600 }}>{r[0]}</td>
                       <td style={sTd}>{r[1]}</td>
                       <td style={{ ...sTd, color: "var(--mute)" }}>{r[2]}</td>
@@ -1381,7 +1381,7 @@ function GujaratState() {
                 <thead><tr>{["District", "Production / Yield", "Notes", "Top varieties"].map((h) => <th key={h} style={sTh}>{h}</th>)}</tr></thead>
                 <tbody>
                   {districts.map((r, i) => (
-                    <tr key={r[0]} style={{ background: i < 3 ? "rgba(154,114,56,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
+                    <tr key={r[0]} style={{ background: i < 3 ? "rgba(133,96,26,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
                       <td style={{ ...sTd, fontWeight: i < 3 ? 700 : 600 }}>{r[0]}</td>
                       <td style={sTd} data-stat-type="production-yield">{r[1]}</td>
                       <td style={{ ...sTd, color: "var(--mute)" }}>{r[2]}</td>
@@ -1662,7 +1662,7 @@ function MadhyaPradeshState() {
                     ["2022-23", "172.21", "3,954.91", "22.97"],
                     ["2023-24", "155.56", "3,949.00", "25.39"],
                   ].map((r, i) => (
-                    <tr key={r[0]} style={{ background: i === 4 ? "rgba(154,114,56,0.05)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
+                    <tr key={r[0]} style={{ background: i === 4 ? "rgba(133,96,26,0.05)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
                       <td style={{ ...sTd, fontWeight: i === 4 ? 700 : 600 }}>{r[0]}</td>
                       <td style={sTd}>{r[1]}</td>
                       <td style={sTd}>{r[2]}</td>
@@ -1686,7 +1686,7 @@ function MadhyaPradeshState() {
                 <thead><tr>{["District", "Area (ha)", "Production (tonnes)", "Productivity (t/ha)", "Notes"].map((h) => <th key={h} style={sTh}>{h}</th>)}</tr></thead>
                 <tbody>
                   {districts.map((r, i) => (
-                    <tr key={r[0]} style={{ background: i < 3 ? "rgba(154,114,56,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
+                    <tr key={r[0]} style={{ background: i < 3 ? "rgba(133,96,26,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
                       <td style={{ ...sTd, fontWeight: i < 3 ? 700 : 600 }}>{r[0]}</td>
                       <td style={sTd}>{r[1]}</td>
                       <td style={sTd}>{r[2]}</td>
@@ -1902,7 +1902,7 @@ function JharkhandState() {
                     ["2022-23", "50.73", "757.31", "14.93"],
                     ["2023-24", "51.28", "766.82", "14.95"],
                   ].map((r, i) => (
-                    <tr key={r[0]} style={{ background: i === 4 ? "rgba(154,114,56,0.05)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
+                    <tr key={r[0]} style={{ background: i === 4 ? "rgba(133,96,26,0.05)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
                       <td style={{ ...sTd, fontWeight: i === 4 ? 700 : 600 }}>{r[0]}</td>
                       <td style={sTd}>{r[1]}</td>
                       <td style={sTd}>{r[2]}</td>
@@ -1926,7 +1926,7 @@ function JharkhandState() {
                 <thead><tr>{["District", "Area (ha)", "Production (tonnes)", "Productivity (t/ha)", "Notes"].map((h) => <th key={h} style={sTh}>{h}</th>)}</tr></thead>
                 <tbody>
                   {districts.map((r, i) => (
-                    <tr key={r[0]} style={{ background: i < 3 ? "rgba(154,114,56,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
+                    <tr key={r[0]} style={{ background: i < 3 ? "rgba(133,96,26,0.03)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
                       <td style={{ ...sTd, fontWeight: i < 3 ? 700 : 600 }}>{r[0]}</td>
                       <td style={sTd}>{r[1]}</td>
                       <td style={sTd}>{r[2]}</td>
@@ -2119,7 +2119,7 @@ function MaharashtraState() {
                     ["2022-23", "15.45", "278.91", "18.06"],
                     ["2023-24", "14.45", "386.69", "26.77"],
                   ].map((r, i) => (
-                    <tr key={r[0]} style={{ background: i === 4 ? "rgba(154,114,56,0.05)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
+                    <tr key={r[0]} style={{ background: i === 4 ? "rgba(133,96,26,0.05)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
                       <td style={{ ...sTd, fontWeight: i === 4 ? 700 : 600 }}>{r[0]}</td>
                       <td style={sTd}>{r[1]}</td>
                       <td style={sTd}>{r[2]}</td>
@@ -2153,7 +2153,7 @@ function MaharashtraState() {
                 <thead><tr>{["Variety", "End use", "Yield potential (t/ha)", "Maturity (days)", "Recommendation notes"].map((h) => <th key={h} style={sTh}>{h}</th>)}</tr></thead>
                 <tbody>
                   {varieties.map((r, i) => (
-                    <tr key={r[0]} style={{ background: i === 0 ? "rgba(154,114,56,0.05)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
+                    <tr key={r[0]} style={{ background: i === 0 ? "rgba(133,96,26,0.05)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
                       <td style={{ ...sTd, fontWeight: i === 0 ? 700 : 600 }}>{r[0]}</td>
                       <td style={sTd}>{r[1]}</td>
                       <td style={sTd}>{r[2]}</td>
@@ -2289,7 +2289,7 @@ function AndhraPradeshState() {
                     ["2022-23", "0.44", "13.14", "30.00"],
                     ["2023-24", "0.59", "17.76", "30.00"],
                   ].map((r, i) => (
-                    <tr key={r[0]} style={{ background: i === 4 ? "rgba(154,114,56,0.05)" : i === 2 ? "rgba(154,114,56,0.08)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
+                    <tr key={r[0]} style={{ background: i === 4 ? "rgba(133,96,26,0.05)" : i === 2 ? "rgba(133,96,26,0.08)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
                       <td style={{ ...sTd, fontWeight: (i === 4 || i === 2) ? 700 : 600 }}>{r[0]}</td>
                       <td style={sTd}>{r[1]}</td>
                       <td style={sTd}>{r[2]}</td>
@@ -2444,7 +2444,7 @@ function AssamState() {
                     ["2022-23", "103.64", "773.37", "7.46"],
                     ["2023-24", "106.47", "911.33", "8.56"],
                   ].map((r, i) => (
-                    <tr key={r[0]} style={{ background: i === 4 ? "rgba(154,114,56,0.05)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
+                    <tr key={r[0]} style={{ background: i === 4 ? "rgba(133,96,26,0.05)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
                       <td style={{ ...sTd, fontWeight: i === 4 ? 700 : 600 }}>{r[0]}</td>
                       <td style={sTd}>{r[1]}</td>
                       <td style={sTd}>{r[2]}</td>
@@ -2608,7 +2608,7 @@ function TripuraState() {
                     ["2022-23", "7.58", "141.30", "18.63"],
                     ["2023-24", "7.62", "146.05", "19.16"],
                   ].map((r, i) => (
-                    <tr key={r[0]} style={{ background: i === 4 ? "rgba(154,114,56,0.05)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
+                    <tr key={r[0]} style={{ background: i === 4 ? "rgba(133,96,26,0.05)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
                       <td style={{ ...sTd, fontWeight: i === 4 ? 700 : 600 }}>{r[0]}</td>
                       <td style={sTd}>{r[1]}</td>
                       <td style={sTd}>{r[2]}</td>
@@ -2759,7 +2759,7 @@ function MeghalayaState() {
                     ["2022-23", "19.54", "196.23", "10.04"],
                     ["2023-24", "19.54", "196.25", "10.04"],
                   ].map((r, i) => (
-                    <tr key={i+r[0]} style={{ background: i === 4 ? "rgba(154,114,56,0.05)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
+                    <tr key={i+r[0]} style={{ background: i === 4 ? "rgba(133,96,26,0.05)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
                       <td style={{ ...sTd, fontWeight: i === 4 ? 700 : 600 }}>{r[0]}</td>
                       <td style={sTd}>{r[1]}</td>
                       <td style={sTd}>{r[2]}</td>
@@ -2913,7 +2913,7 @@ function NagalandState() {
                     ["2022-23", "4.44", "55.91", "12.60"],
                     ["2023-24", "4.44", "55.12", "12.41"],
                   ].map((r, i) => (
-                    <tr key={i+r[0]} style={{ background: i === 4 ? "rgba(154,114,56,0.05)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
+                    <tr key={i+r[0]} style={{ background: i === 4 ? "rgba(133,96,26,0.05)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
                       <td style={{ ...sTd, fontWeight: i === 4 ? 700 : 600 }}>{r[0]}</td>
                       <td style={sTd}>{r[1]}</td>
                       <td style={sTd}>{r[2]}</td>
@@ -3061,7 +3061,7 @@ function ManipurState() {
                     ["2022-23", "1.59", "11.25", "7.06"],
                     ["2023-24", "1.16", "14.63", "12.61"],
                   ].map((r, i) => (
-                    <tr key={i+r[0]} style={{ background: i === 4 ? "rgba(154,114,56,0.05)" : (i === 1 || i === 2) ? "rgba(154,114,56,0.08)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
+                    <tr key={i+r[0]} style={{ background: i === 4 ? "rgba(133,96,26,0.05)" : (i === 1 || i === 2) ? "rgba(133,96,26,0.08)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
                       <td style={{ ...sTd, fontWeight: (i === 4 || i === 1 || i === 2) ? 700 : 600 }}>{r[0]}</td>
                       <td style={sTd}>{r[1]}</td>
                       <td style={sTd}>{r[2]}</td>
@@ -3217,7 +3217,7 @@ function ArunachalPradeshState() {
                     ["2022-23", "0.02", "0.44", "21.75"],
                     ["2023-24", "0.45", "6.07", "13.36"],
                   ].map((r, i) => (
-                    <tr key={i+r[0]} style={{ background: i === 4 ? "rgba(154,114,56,0.05)" : i < 4 ? "rgba(154,114,56,0.08)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
+                    <tr key={i+r[0]} style={{ background: i === 4 ? "rgba(133,96,26,0.05)" : i < 4 ? "rgba(133,96,26,0.08)" : i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
                       <td style={{ ...sTd, fontWeight: 700 }}>{r[0]}</td>
                       <td style={sTd}>{r[1]}</td>
                       <td style={sTd}>{r[2]}</td>

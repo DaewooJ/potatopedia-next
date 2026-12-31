@@ -7,7 +7,7 @@ import { NEWSLETTERS, JOB_ROLES } from "@/lib/newsletters";
 // {email, name, company, role, country, titles, page_url, utm_*}; that route sends ONE double opt-in mail.
 // Processing is ticked by default; a page can pass `defaults` (e.g. the seed hub ticks Seed Potato & Field), and
 // /newsletters?title=<slug> pre-ticks that title. `compact` shows email + titles, with the profile fields folded.
-const RED = "#C62828";
+const INK = "var(--accent-bg)";
 
 const field = {
   width: "100%",
@@ -16,7 +16,7 @@ const field = {
   fontSize: 15,
   fontFamily: "inherit",
   border: "1px solid var(--line2)",
-  borderRadius: 10,
+  borderRadius: 3,
   background: "var(--card)",
   color: "var(--ink)",
   minWidth: 0,
@@ -93,7 +93,7 @@ export default function NewsletterSignup({
 
   const box = {
     border: "1px solid var(--line)",
-    borderRadius: 16,
+    borderRadius: 3,
     background: "var(--card)",
     padding: compact ? "18px 16px" : "24px 20px",
     boxShadow: "var(--shadow)",
@@ -140,7 +140,7 @@ export default function NewsletterSignup({
     const others = NEWSLETTERS.filter((n) => n.slug !== main.slug);
     return (
       <form id={id} onSubmit={onSubmit} noValidate style={{ ...box, borderLeft: `4px solid ${main.accent}`, display: "grid", gap: 10, scrollMarginTop: 96, position: "relative", padding: "18px 18px 16px" }}>
-        <p style={{ margin: 0, fontSize: 12, fontWeight: 700, letterSpacing: ".1em", textTransform: "uppercase", color: main.accent }}>{main.name} · {main.cadenceLabel}</p>
+        <p style={{ margin: 0, fontSize: 12, fontWeight: 700, letterSpacing: ".1em", textTransform: "uppercase", color: `color-mix(in srgb, ${main.accent} 62%, var(--ink))` }}>{main.name} · {main.cadenceLabel}</p>
         {title && <p style={{ margin: 0, fontSize: 20, lineHeight: 1.25, fontFamily: "var(--hp-serif), Georgia, serif", color: "var(--ink)" }}>{title}</p>}
         {intro && <p style={{ margin: 0, fontSize: 14, lineHeight: 1.55, color: "var(--mute)" }}>{intro}</p>}
         <div aria-hidden="true" style={{ position: "absolute", left: -9999, width: 1, height: 1, overflow: "hidden" }}>
@@ -149,7 +149,7 @@ export default function NewsletterSignup({
         <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
           <label htmlFor={`${uid}-email`} style={{ position: "absolute", width: 1, height: 1, overflow: "hidden", clip: "rect(0 0 0 0)" }}>Email</label>
           <input id={`${uid}-email`} name="email" type="email" required autoComplete="email" placeholder="you@company.com" style={{ ...field, flex: "1 1 220px", width: "auto" }} />
-          <button type="submit" disabled={state === "sending"} style={{ flex: "0 0 auto", padding: "12px 20px", fontSize: 15, fontWeight: 600, fontFamily: "inherit", background: RED, color: "#fff", border: "none", borderRadius: 10, cursor: state === "sending" ? "wait" : "pointer", opacity: state === "sending" ? 0.7 : 1 }}>
+          <button type="submit" disabled={state === "sending"} style={{ flex: "0 0 auto", padding: "12px 20px", fontSize: 15, fontWeight: 600, fontFamily: "inherit", background: INK, color: "#fff", border: "none", borderRadius: 3, cursor: state === "sending" ? "wait" : "pointer", opacity: state === "sending" ? 0.7 : 1 }}>
             {state === "sending" ? "Sending…" : "Subscribe free"}
           </button>
         </div>
@@ -164,7 +164,7 @@ export default function NewsletterSignup({
             ))}
           </div>
         </details>
-        {error && <p role="alert" style={{ margin: 0, fontSize: 14, color: RED }}>{error}</p>}
+        {error && <p role="alert" style={{ margin: 0, fontSize: 14, color: "var(--red)" }}>{error}</p>}
         <p style={{ margin: 0, fontSize: 12, color: "var(--mute2)", lineHeight: 1.45 }}>
           Free. One email to confirm; one-click unsubscribe. <a href="/privacy" style={{ color: "var(--gold)" }}>Privacy policy</a>.
         </p>
@@ -186,7 +186,7 @@ export default function NewsletterSignup({
         {NEWSLETTERS.map((n) => {
           const on = titles.includes(n.slug);
           return (
-            <label key={n.slug} htmlFor={`${uid}-${n.slug}`} style={{ display: "flex", gap: 12, alignItems: "flex-start", padding: "10px 12px", border: `1px solid ${on ? n.accent : "var(--line)"}`, borderLeft: `4px solid ${n.accent}`, borderRadius: 10, cursor: "pointer", background: on ? "var(--gold-soft)" : "transparent" }}>
+            <label key={n.slug} htmlFor={`${uid}-${n.slug}`} style={{ display: "flex", gap: 12, alignItems: "flex-start", padding: "10px 12px", border: `1px solid ${on ? n.accent : "var(--line)"}`, borderLeft: `4px solid ${n.accent}`, borderRadius: 3, cursor: "pointer", background: on ? "var(--gold-soft)" : "transparent" }}>
               <input id={`${uid}-${n.slug}`} type="checkbox" checked={on} onChange={() => toggle(n.slug)} style={{ marginTop: 3, width: 18, height: 18, accentColor: n.accent, flex: "none" }} />
               <span style={{ minWidth: 0 }}>
                 <span style={{ display: "block", fontSize: 15, fontWeight: 600, color: "var(--ink)" }}>{n.name}</span>
@@ -209,10 +209,10 @@ export default function NewsletterSignup({
         </details>
       ) : profile}
 
-      {error && <p role="alert" style={{ margin: 0, fontSize: 14, color: RED }}>{error}</p>}
+      {error && <p role="alert" style={{ margin: 0, fontSize: 14, color: "var(--red)" }}>{error}</p>}
 
       <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 12 }}>
-        <button type="submit" disabled={state === "sending"} style={{ padding: "13px 22px", fontSize: 15, fontWeight: 600, fontFamily: "inherit", background: RED, color: "#fff", border: "none", borderRadius: 10, cursor: state === "sending" ? "wait" : "pointer", opacity: state === "sending" ? 0.7 : 1 }}>
+        <button type="submit" disabled={state === "sending"} style={{ padding: "13px 22px", fontSize: 15, fontWeight: 600, fontFamily: "inherit", background: INK, color: "#fff", border: "none", borderRadius: 3, cursor: state === "sending" ? "wait" : "pointer", opacity: state === "sending" ? 0.7 : 1 }}>
           {state === "sending" ? "Sending…" : "Subscribe"}
         </button>
         <span style={{ fontSize: 12.5, color: "var(--mute2)", lineHeight: 1.45 }}>
