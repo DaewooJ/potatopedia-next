@@ -16,3 +16,20 @@ test("slides: an export price says so with its month, India never opens, unknown
   assert.deepEqual(got.map((s) => [s.label, s.title, s.line]), [["Export price", "Potato flakes, Belgium", "September 2026"], ["Market price", "India", "30 December, down 0.6% on the week"]]);
   assert.equal(slideOf({ kind: "event", photo: "a", event: { name: "Show", start: "2027-01-05", end: "2027-01-07", when: null, city: "Denver" } }).line, "5 to 7 January, Denver");
 });
+
+// Photographs of the front page (1 Jan 2027): small copies on the site itself, near every reader.
+const { photo, photoSet, PHOTOS } = await import("../lib/live-prices.js");
+const { existsSync, statSync } = await import("node:fs");
+test("a library photograph comes from the site in three widths, each file there and small", () => {
+  assert.equal(PHOTOS.length, 19);
+  assert.equal(photo("whole-bowl"), "/photos/whole-bowl-1000.webp");
+  assert.equal(photoSet("whole-bowl"), "/photos/whole-bowl-264.webp 264w, /photos/whole-bowl-640.webp 640w, /photos/whole-bowl-1000.webp 1000w");
+  for (const n of PHOTOS) for (const [w, most] of [[264, 20], [640, 90], [1000, 190]]) {
+    const f = new URL(`../public/photos/${n}-${w}.webp`, import.meta.url);
+    assert.ok(existsSync(f), `${n} ${w}`); assert.ok(statSync(f).size < most * 1024, `${n} ${w}: ${statSync(f).size}`);
+  }
+});
+test("a photograph we do not hold yet still comes from the service", () => {
+  assert.equal(photo("new-one"), "https://rack.potatopedia.com/v1/news/photo/new-one");
+  assert.equal(photoSet("new-one"), undefined);
+});

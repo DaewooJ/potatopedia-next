@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { cover, freePages, pagesLine, period, sheetHref } from "@/lib/sheets";
+import { freePages, pagesLine, period, sheetHref } from "@/lib/sheets";
 import { changeOf, dayOf, monthOf, nameOf, shortDay, usd } from "@/lib/live-prices";
 
 // The pieces the front page and /prices share (31 Dec 2026): dots, price tiles, tables, sheet covers. Colours from lib/theme.js, so dark pages work.
@@ -36,7 +36,7 @@ export const PriceTile = ({ m }) => (
 
 export const RackCover = ({ e }) => (
   <Link href={sheetHref(e)} className="lp-cover">
-    <span className="lp-cover-p"><img src={cover(e)} alt="" width={900} height={1263} loading="lazy" /></span>
+    <span className="lp-cover-p"><img src={`/covers/${e.id}`} alt="" width={500} height={702} loading="lazy" /></span>
     <span className="lp-cover-t">{e.title}</span>
     <span className="lp-cover-d">{period(e)}</span>
     <span className="lp-cover-f">{e.pages > e.free_pages ? `${e.pages} pages, ${e.free_pages} free` : pagesLine(e)}</span>
@@ -71,7 +71,7 @@ export function ExportTable({ rows }) {
 export function SheetBand({ e }) {
   return (
     <section className="lp-sheet"><div className="lp-in">
-      <Link href={sheetHref(e)} className="lp-sheet-p" aria-label={e.title}><img src={cover(e)} alt="" width={900} height={1263} loading="lazy" /></Link>
+      <Link href={sheetHref(e)} className="lp-sheet-p" aria-label={e.title}><img src={`/covers/${e.id}`} alt="" width={500} height={702} loading="lazy" /></Link>
       <div>
         <p className="lp-k">No. {e.number} · {period(e)}</p>
         <h2>{e.title}</h2>

@@ -7,7 +7,7 @@ import ANSWERS from "../lib/answers-baked.json";
 import AskRoots from "../components/AskRoots";
 import WebStage from "../components/WebStage";
 import { LP_CSS, PriceTile, RackCover, SecHead } from "../components/PriceParts";
-import { byPrice, dayOf, getStage, getStories, photo, slidesOf } from "../lib/live-prices";
+import { byPrice, dayOf, getStage, getStories, photo, photoSet, slidesOf } from "../lib/live-prices";
 import { getSheets } from "../lib/sheets";
 import ChainSection from "../components/ChainSection";
 import LeadForm from "../components/LeadForm";
@@ -119,14 +119,14 @@ export default async function HomePage() {
           <SecHead id="hp-n" title="News" href="/news" more="All stories" />
           <div className="hp-news">
             <Link href={to(top)} className="hp-top">
-              <img src={photo(top.photo)} alt="" width={900} height={520} loading="lazy" />
+              <img src={photo(top.photo)} srcSet={photoSet(top.photo)} sizes="(max-width: 760px) 100vw, 600px" alt="" width={900} height={520} loading="lazy" />
               <span className="lp-k">{dayOf(top.day)}</span>
               <span className="hp-top-h">{top.headline}</span>
               <span className="hp-top-s">{first(top.summary)}</span>
             </Link>
             <div className="hp-more">
               {more.map((s) => (
-                <Link key={s.id} href={to(s)}><img src={photo(s.photo)} alt="" width={132} height={88} loading="lazy" /><span><span className="lp-k">{dayOf(s.day)}</span><b>{s.headline}</b></span></Link>
+                <Link key={s.id} href={to(s)}><img src={photo(s.photo)} srcSet={photoSet(s.photo)} sizes="132px" alt="" width={132} height={88} loading="lazy" /><span><span className="lp-k">{dayOf(s.day)}</span><b>{s.headline}</b></span></Link>
               ))}
             </div>
           </div>

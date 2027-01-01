@@ -33,7 +33,7 @@ export default function WebStage({ slides }) {
         const on = i === at, near = on || i === (at + 1) % n;
         return (
           <Link key={s.title + i} href={s.href} prefetch={false} className={`ws-s${on ? " is-on" : ""}`} aria-hidden={!on} tabIndex={on ? 0 : -1} draggable={false}>
-            {near && <img src={s.photo} alt="" width={900} height={700} loading={i ? "lazy" : "eager"} fetchPriority={i ? undefined : "high"} draggable={false} />}
+            {near && <img src={s.photo} srcSet={s.set} sizes="(max-width: 760px) 660px, 870px" alt="" width={900} height={700} loading={i ? "lazy" : "eager"} fetchPriority={i ? undefined : "high"} draggable={false} />}
             <span className="ws-shade" />
             <span className="ws-t">
               <span className="ws-l">{s.label}</span>
