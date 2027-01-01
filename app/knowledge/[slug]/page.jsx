@@ -175,7 +175,7 @@ function DefinitiveAnswer({ children }) {
 
 function KeyStatStrip({ stats }) {
   return (
-    <ul className="figs" style={{ margin: "0 0 36px", gridTemplateColumns: `repeat(${Math.min(stats.length, 4)}, minmax(0, 1fr))` }}>
+    <ul className="figs" style={{ margin: "0 0 36px", gridTemplateColumns: "repeat(auto-fit, minmax(135px, 1fr))" }}>
       {stats.map((s, i) => (
         <li key={i}>
           <span className="fig-n" style={{ fontSize: 36 }}>{s.value}</span>
@@ -941,8 +941,8 @@ function GlobalPotatoTrade() {
     [4, "United States", "$1.45B", "11.5%"], [5, "France", "$1.06B", "8.5%"],
   ];
   const freshExporters = [
-    [1, "France", "$1.21B", "Fresh"], [2, "Netherlands", "$0.95B", "Fresh + seed"], [3, "Germany", "$0.72B", "Fresh"],
-    [4, "Egypt", "$0.58B", "Counter-season"], [5, "Belgium", "$0.45B", "Fresh"],
+    [1, "Netherlands", "$1.31B", "19.4%"], [2, "France", "$1.20B", "17.8%"], [3, "Germany", "$0.75B", "11.1%"],
+    [4, "Egypt", "$0.52B", "7.8%"], [5, "Canada", "$0.38B", "5.6%"],
   ];
   const tocItems = [
     { id: "total-value", label: "How much is the global potato trade worth?" },
@@ -956,7 +956,7 @@ function GlobalPotatoTrade() {
   ];
   const faqItems = [
     { q: "What is the total value of global potato trade?", a: "The global potato trade is worth about $25 billion a year across fresh, frozen, seed, and processed categories (UN Comtrade, 2025). Frozen fries account for half of it, $12.5 billion." },
-    { q: "Which country exports the most potatoes?", a: "Belgium is the #1 exporter of frozen french fries at $3.32 billion in 2025 (26% of global frozen fry exports). France is the #1 exporter of fresh potatoes at $1.21 billion. The Netherlands dominates seed potato exports at about 60% of global certified seed trade." },
+    { q: "Which country exports the most potatoes?", a: "Belgium is the #1 exporter of frozen french fries at $3.32 billion in 2025 (26% of global frozen fry exports). The Netherlands is the #1 exporter of fresh potatoes, seed included, at $1.31 billion, ahead of France at $1.20 billion. The Netherlands also dominates seed potato exports at about 60% of global certified seed trade." },
     { q: "Who imports the most potatoes?", a: "Belgium is paradoxically both a top exporter and a top importer, importing raw potatoes from France and the Netherlands for processing. Other major importers include Spain, Germany, UK, USA (for counter-season supply), Japan, and Saudi Arabia." },
     { q: "Is Belgium really the fry capital of the world?", a: "Yes. Belgium exported $3.32 billion of frozen fries in 2025, about $1 billion more than the Netherlands in second place and ahead of Canada ($1.90B) and the USA ($1.45B). Belgium and the Netherlands together form the 'Fry Belt' accounting for ~45% of global frozen fry exports." },
     { q: "How much does the Netherlands export in seed potatoes?", a: "The Netherlands exports roughly 800,000 tonnes of certified seed potatoes annually to 80+ countries, representing about 60% of global certified seed trade (NAK, Netherlands General Inspection Service)." },
@@ -988,7 +988,7 @@ function GlobalPotatoTrade() {
 
       <DefinitiveAnswer>
         <p style={{ margin: 0, lineHeight: 1.8 }}>
-          <strong>The global potato trade is worth about $25 billion a year, led by frozen fries ($12.5B), fresh potatoes ($5.3B), and seed potatoes ($1.4B), according to UN Comtrade for 2025.</strong> Belgium leads frozen fry exports at $3.32 billion (26% of the world total). France leads fresh potato exports at $1.21 billion. The Netherlands dominates the seed market, supplying about 60% of global certified seed trade. Frozen fry exports have doubled in value since 2015, driven by fast-food expansion in Asia and the Middle East.
+          <strong>The global potato trade is worth about $25 billion a year, led by frozen fries ($12.5B), fresh potatoes ($5.3B), and seed potatoes ($1.4B), according to UN Comtrade for 2025.</strong> Belgium leads frozen fry exports at $3.32 billion (26% of the world total). The Netherlands leads fresh potato exports, seed included, at $1.31 billion, ahead of France at $1.20 billion. It also dominates the seed market, supplying about 60% of global certified seed trade. Frozen fry exports have doubled in value since 2015, driven by fast-food expansion in Asia and the Middle East.
         </p>
       </DefinitiveAnswer>
 
@@ -1026,10 +1026,10 @@ function GlobalPotatoTrade() {
       <StatCallout number="$3.32B" context="Belgium's frozen fry exports in 2025, about $1 billion more than the Netherlands in second place. Together the two, the 'Fry Belt', hold 45% of global frozen fry exports." source="UN Comtrade 2025" />
 
       <h2 id="fresh-exporters" style={sH2}>Who are the largest fresh potato exporters?</h2>
-      <p style={sP}><Link href="/country/france" style={{ color: "var(--gold)", fontWeight: 600, textDecoration: "none" }}>France</Link> is the world&apos;s largest exporter of fresh/raw potatoes at $1.21 billion in 2023 (FAOSTAT), supplying Belgium&apos;s massive processing industry and markets across Southern Europe. The Netherlands ranks second, exporting both fresh table potatoes and certified seed. <Link href="/country/egypt" style={{ color: "var(--gold)", textDecoration: "none" }}>Egypt</Link> is a notable counter-seasonal exporter, shipping fresh potatoes to Europe during winter months when domestic supply is low.</p>
+      <p style={sP}>The <Link href="/country/netherlands" style={{ color: "var(--gold)", fontWeight: 600, textDecoration: "none" }}>Netherlands</Link> exports the most fresh potatoes by value, $1.31 billion in 2025 with certified seed included (UN Comtrade). <Link href="/country/france" style={{ color: "var(--gold)", fontWeight: 600, textDecoration: "none" }}>France</Link> follows at $1.20 billion and ships the most by weight, 3.45 million tonnes. Without seed, France is first at $1.03 billion, much of it bound for Belgium&apos;s processing plants and the markets of Southern Europe. <Link href="/country/egypt" style={{ color: "var(--gold)", fontWeight: 600, textDecoration: "none" }}>Egypt</Link> has climbed to fourth place, shipping fresh potatoes to Europe in the winter months when supply there is low.</p>
       <div style={{ overflowX: "auto", marginBottom: 8 }}>
         <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 14 }}>
-          <thead><tr>{["Rank","Country","Export Value","Category"].map((h) => <th key={h} style={sTh}>{h}</th>)}</tr></thead>
+          <thead><tr>{["Rank","Country","Export Value","Global Share"].map((h) => <th key={h} style={sTh}>{h}</th>)}</tr></thead>
           <tbody>
             {freshExporters.map((r, i) => (
               <tr key={r[1]} style={{ background: i % 2 === 0 ? "var(--card)" : "var(--paper)" }}>
@@ -1039,18 +1039,18 @@ function GlobalPotatoTrade() {
           </tbody>
         </table>
       </div>
-      <p style={sSource}>Source: FAOSTAT 2023. Fresh and chilled potatoes (not frozen or processed).</p>
+      <p style={sSource}>Source: UN Comtrade 2025. Fresh and chilled potatoes, seed included (HS 0701). Values in USD.</p>
 
       {/* Multi-year FRESH potato export trends from FAOSTAT TM data — 2018-2024 */}
       <h3 style={{ ...sH2, fontSize: 18, marginTop: 28, paddingLeft: 12, borderLeftWidth: 3 }}>Fresh-potato export trajectory 2018–2024 (FAOSTAT TM)</h3>
-      <p style={sP} data-summary="true">Top fresh-potato exporters by 2024 export value. Belgium leads in <em>fresh-potato</em> trade by both volume and value among trade-data countries — though its exports are predominantly intra-EU re-trade rather than original-source production. France, Netherlands, and Germany are the structural fresh-potato exporters anchored in their domestic production base. <strong>Note:</strong> these figures are FRESH potato trade (FAOSTAT CPC 01510). Frozen french fry trade (HS 2004.10) — where Belgium leads at $3.32B — is a separate dataset shown in the table above.</p>
+      <p style={sP} data-summary="true">Top fresh-potato exporters by 2024 export value. The Netherlands has earned the most in every year since 2018, $1,444 million in 2024 against $1,383 million for France. France and Germany have both more than doubled their exports since 2018. <strong>Note:</strong> these figures are FRESH potato trade (FAOSTAT CPC 01510). Frozen french fry trade (HS 2004.10) — where Belgium leads at $3.32B — is a separate dataset shown in the table above.</p>
       <div style={{ overflowX: "auto", marginBottom: 8 }}>
         <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 13 }}>
           <thead><tr>{["Country","2018","2019","2020","2021","2022","2023","2024"].map((h) => <th key={h} style={{ ...sTh, fontSize: 12, padding: "8px 6px", textAlign: h === "Country" ? "left" : "right" }}>{h}</th>)}</tr></thead>
           <tbody>
             {[
-              { slug: "france", name: "France" },
               { slug: "netherlands", name: "Netherlands" },
+              { slug: "france", name: "France" },
               { slug: "germany", name: "Germany" },
               { slug: "belgium", name: "Belgium" },
               { slug: "egypt", name: "Egypt" },
@@ -1072,7 +1072,7 @@ function GlobalPotatoTrade() {
           </tbody>
         </table>
       </div>
-      <p style={sSource}>Source: FAOSTAT 2024 (FAO Trade Matrix, CPC code 01510 — fresh potatoes). Values in million USD. Belgium&apos;s fresh-potato exports include significant intra-EU re-trade; France remains the structural #1 fresh-potato exporter.</p>
+      <p style={sSource}>Source: FAOSTAT 2024 (FAO Trade Matrix, CPC code 01510 — fresh potatoes). Values in million USD. Seed potatoes included.</p>
 
       <h2 id="seed-trade" style={sH2}>Which country dominates the seed potato market?</h2>
       <p style={sP}>The <Link href="/country/netherlands" style={{ color: "var(--gold)", fontWeight: 600, textDecoration: "none" }}>Netherlands</Link> supplies about 60% of the world&apos;s internationally traded certified seed potatoes &mdash; roughly 800,000 tonnes exported annually to 80+ countries (NAK, Netherlands General Inspection Service). Dutch breeders like HZPC, Agrico, Meijer, and Europlant develop varieties specifically adapted to diverse climates. Key exported varieties include Agria, Spunta, and Innovator.</p>
@@ -6645,7 +6645,7 @@ export default async function KnowledgePage({ params }) {
       case "global-potato-trade": {
         const gtFaq = [
           { q: "What is the total value of global potato trade?", a: "About $25 billion a year across fresh, frozen, seed, and processed categories (UN Comtrade, 2025)." },
-          { q: "Which country exports the most potatoes?", a: "Belgium is #1 for frozen fries ($3.32B in 2025). France is #1 for fresh potatoes ($1.21B). Netherlands dominates seed trade (about 60% of global certified seed)." },
+          { q: "Which country exports the most potatoes?", a: "Belgium is #1 for frozen fries ($3.32B in 2025). The Netherlands is #1 for fresh potatoes, seed included ($1.31B), just ahead of France ($1.20B), and dominates seed trade (about 60% of global certified seed)." },
           { q: "Is Belgium the fry capital of the world?", a: "Yes. Belgium exported $3.32B of frozen fries in 2025, about $1B more than the Netherlands in second place." },
           { q: "How much does the Netherlands export in seed potatoes?", a: "Roughly 800,000 tonnes annually to 80+ countries, representing about 60% of global certified seed trade (NAK)." },
           { q: "Where can I find potato trade data?", a: "Primary sources: FAOSTAT (fao.org) for volumes, UN Comtrade for bilateral values, Eurostat for intra-EU flows. Potatopedia aggregates all three." },
