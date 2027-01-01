@@ -1,6 +1,6 @@
 // app/app/delete-account/page.jsx: Google Play asks for an address where an account can be deleted without the app.
 import LegalPage, { A, Callout, H2, LI, P, UL } from "@/components/LegalPage";
-import { APP_COMPANY, APP_UPDATED, AppCompany } from "@/components/AppLegal";
+import { APP_COMPANY, APP_PRIVACY_UPDATED, AppCompany } from "@/components/AppLegal";
 
 export const metadata = {
   title: "Delete Your App Account",
@@ -15,7 +15,7 @@ export default function DeleteAccountPage() {
     <LegalPage
       eyebrow="The Potatopedia app"
       title="Delete your account"
-      updated={APP_UPDATED}
+      updated={APP_PRIVACY_UPDATED}
       intro={`For accounts in the Potatopedia app for iPhone and Android, published by ${APP_COMPANY.legalName}.`}
     >
       <H2>In the app</H2>
@@ -40,6 +40,7 @@ export default function DeleteAccountPage() {
         <LI>Your price alerts and their notices, your sign-ins and your notification address.</LI>
         <LI>Requests for an introduction that we have not yet taken up.</LI>
         <LI>Lots and advertisements our desk has not taken on, with their photos, files and links.</LI>
+        <LI>An article for Expert voices that is not yet published, with its photos and files. It is never published.</LI>
       </UL>
 
       <H2>What stays</H2>
@@ -51,6 +52,8 @@ export default function DeleteAccountPage() {
           <A href={`mailto:${APP_COMPANY.email}`}>{APP_COMPANY.email}</A> to have them removed. We keep only what the law asks
           of us, such as invoices.
         </LI>
+        <LI>News tips, pictures and proposals we have already used.</LI>
+        <LI>An article already published, until you ask us to take it down.</LI>
         <LI>Copies in our backups, until older backups are replaced.</LI>
       </UL>
       <P>

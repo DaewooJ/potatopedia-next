@@ -12,6 +12,7 @@ export const APP_COMPANY = {
 };
 
 export const APP_UPDATED = "December 31, 2026";
+export const APP_PRIVACY_UPDATED = "January 1, 2027";
 
 export function AppCompany({ grievance = false }) {
   return (

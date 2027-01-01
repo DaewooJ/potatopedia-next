@@ -1,7 +1,7 @@
 // app/app/privacy/page.jsx: the privacy policy of the iPhone and Android app.
 // Every line here follows what the app's service keeps (potatoapp: api/schema.sql, api/accounts.py, api/ask.py).
 import LegalPage, { A, Callout, H2, LI, P, UL } from "@/components/LegalPage";
-import { APP_COMPANY, APP_UPDATED, AppCompany } from "@/components/AppLegal";
+import { APP_COMPANY, APP_PRIVACY_UPDATED, AppCompany } from "@/components/AppLegal";
 
 export const metadata = {
   title: "Privacy Policy of the App",
@@ -15,7 +15,7 @@ export default function AppPrivacyPage() {
     <LegalPage
       eyebrow="The Potatopedia app"
       title="App Privacy Policy"
-      updated={APP_UPDATED}
+      updated={APP_PRIVACY_UPDATED}
       intro={`This policy covers the Potatopedia app for iPhone and Android, published by ${APP_COMPANY.legalName} ("we", "us"). The website potatopedia.com has its own privacy policy.`}
     >
       <Callout>
@@ -41,6 +41,15 @@ export default function AppPrivacyPage() {
           <strong>What you send with List a lot or Advertise</strong>: your answers, the photos, files and links you add, and
           the name, firm, phone number, email address and country on your account. We save each photo as a new copy, without
           the place and camera details a phone writes into it. PDF, Word and Excel files are kept as you send them.
+        </LI>
+        <LI>
+          <strong>An article for Expert voices</strong>: your photo, name, work, company or institute, country, the lines about
+          you, the article with its pictures, files and links, and your declaration. We show you the final text first. After
+          your yes, readers of the app and of potatopedia.com see the article with your photo, name, work, company and country.
+        </LI>
+        <LI>
+          <strong>A news tip, pictures or a partnership idea</strong>: what you write and add. If you ask us not to name you,
+          we do not name you. Pictures we use carry the name you gave.
         </LI>
         <LI>
           <strong>Your price alerts</strong>, and the notices they sent you.
@@ -116,6 +125,10 @@ export default function AppPrivacyPage() {
           invoices.
         </LI>
         <LI>
+          An article you agreed to: for as long as it is published. Write to{" "}
+          <A href={`mailto:${APP_COMPANY.email}`}>{APP_COMPANY.email}</A> and we take it down, with your photo.
+        </LI>
+        <LI>
           Purchase references: kept without your name after you delete the account, so that a subscription you still pay
           for can be claimed again, and for our accounts.
         </LI>
@@ -129,6 +142,10 @@ export default function AppPrivacyPage() {
         <A href="/app/delete-account">how to delete your account</A> by email. Copies in our backups disappear as older
         backups are replaced. A firm we have already introduced you to keeps the contact it was given, and we keep our
         own record of that introduction.
+      </P>
+      <P>
+        An article already published stays after you delete the account, until you ask us to take it down. One not yet
+        published is never published.
       </P>
       <Callout>
         Deleting the account does not stop a subscription. Cancel it in your Apple or Google Play account first.
