@@ -41,6 +41,7 @@ export default function RootLayout({ children }) {
     <html lang="en" className={sans.variable} suppressHydrationWarning>
       <head>
         <link rel="preload" href="/fonts/source-serif-4-600-latin.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+        <link rel="preload" href="/fonts/ibm-plex-sans-latin.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT }} />
         {/* Google Analytics */}
         <Script

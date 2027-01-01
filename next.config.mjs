@@ -4,7 +4,8 @@ const nextConfig = {
   images: { deviceSizes: [640, 828, 1080, 1440, 1920], imageSizes: [96, 192, 320, 480], minimumCacheTTL: 2678400 }, // 31-day image cache (Vercel bill cut, 19 Nov 2026)
   // Issue previews (WhatsApp approval links, dry runs included) are never indexed or cached by proxies.
   async headers() {
-    return [{ source: "/issues/preview/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }, { key: "Cache-Control", value: "private, no-store" }] }];
+    return [{ source: "/issues/preview/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }, { key: "Cache-Control", value: "private, no-store" }] },
+      { source: "/fonts/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] }];
   },
   // Potato Processing Weekly magazine flipbooks (2 Dec 2026): built and published by digimagz
   // issues/potato-processing-weekly/tools/flip.py + flip_publish.py to the static Vercel project ppw-flipbook, served here so

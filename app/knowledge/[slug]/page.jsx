@@ -1003,7 +1003,7 @@ function GlobalPotatoTrade() {
 
       <h2 id="total-value" style={sH2}>How much is the global potato trade worth?</h2>
       <p style={sP}>The total value of global potato trade reached about $25 billion in 2025 across all product categories (UN Comtrade). Frozen fries make up $12.5 billion, fresh table and processing potatoes $5.3 billion and seed potatoes $1.4 billion; chips, flakes, starch and other products make up the remainder. The trade has doubled in value since 2015, driven by rising demand for convenience foods in developing markets.</p>
-      <p style={sP}>Potato trade represents a remarkably concentrated industry. Just five countries &mdash; <Link href="/country/belgium" style={{ color: "var(--gold)", textDecoration: "none" }}>Belgium</Link>, <Link href="/country/netherlands" style={{ color: "var(--gold)", textDecoration: "none" }}>Netherlands</Link>, <Link href="/country/france" style={{ color: "var(--gold)", textDecoration: "none" }}>France</Link>, <Link href="/country/united-states" style={{ color: "var(--gold)", textDecoration: "none" }}>United States</Link>, and <Link href="/country/canada" style={{ color: "var(--gold)", textDecoration: "none" }}>Canada</Link> &mdash; account for over 60% of all potato exports by value. See our <Link href="/answers/global-potato-trade-value" style={{ color: "var(--gold)", textDecoration: "none" }}>detailed trade analysis</Link> for more.</p>
+      <p style={sP}>Potato trade represents a remarkably concentrated industry. Just five countries &mdash; the <Link href="/country/netherlands" style={{ color: "var(--gold)", textDecoration: "none" }}>Netherlands</Link>, <Link href="/country/belgium" style={{ color: "var(--gold)", textDecoration: "none" }}>Belgium</Link>, <Link href="/country/canada" style={{ color: "var(--gold)", textDecoration: "none" }}>Canada</Link>, <Link href="/country/france" style={{ color: "var(--gold)", textDecoration: "none" }}>France</Link>, and the <Link href="/country/united-states" style={{ color: "var(--gold)", textDecoration: "none" }}>United States</Link> &mdash; account for about 65% of all potato exports by value in 2025 (UN Comtrade). See our <Link href="/answers/global-potato-trade-value" style={{ color: "var(--gold)", textDecoration: "none" }}>detailed trade analysis</Link> for more.</p>
 
       <StatCallout number="$25B" context="The total value of global potato trade in 2025, twice the value of 2015, as demand for processed potato products rises in Asia, Africa, and the Middle East." source="UN Comtrade 2025" />
 
@@ -1052,11 +1052,11 @@ function GlobalPotatoTrade() {
               { slug: "netherlands", name: "Netherlands" },
               { slug: "france", name: "France" },
               { slug: "germany", name: "Germany" },
-              { slug: "belgium", name: "Belgium" },
               { slug: "egypt", name: "Egypt" },
+              { slug: "belgium", name: "Belgium" },
               { slug: "china", name: "China" },
-              { slug: "pakistan", name: "Pakistan" },
               { slug: "spain", name: "Spain" },
+              { slug: "pakistan", name: "Pakistan" },
             ].map(({ slug, name }, i) => {
               const t = TRADE_TIMESERIES[slug];
               if (!t) return null;
