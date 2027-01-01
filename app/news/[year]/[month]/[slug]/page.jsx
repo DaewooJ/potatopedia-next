@@ -9,6 +9,7 @@ import { COUNTRIES } from "@/lib/data";
 import { VARIETIES } from "@/lib/varieties-data";
 import SafeMarkdown from "@/components/SafeMarkdown";
 import TopicSignup from "@/components/TopicSignup";
+import AppLink from "@/components/AppLink";
 import { WRAP, H2, P, CARD, LINK, Crumbs, crumbsLd, JsonLd, TitleTag, TrustLine } from "@/components/NewsUI";
 
 // /news/<yyyy>/<mm>/<slug> — one page per published news item (its own canonical). Built on demand with ISR and
@@ -198,6 +199,8 @@ export default async function NewsItemPage({ params }) {
               ))}
           </div>
         </section>
+
+        <AppLink style={{ marginTop: 28 }} />
 
         <section aria-label="Subscribe" style={{ marginTop: 32 }}>
           <TopicSignup wrap={false} newsletter={n.slug} source={`news/${it.slug}`} />

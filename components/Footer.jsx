@@ -1,5 +1,6 @@
 import Link from "next/link";
 import ThemeSwitch from "./ThemeSwitch";
+import AppLink from "./AppLink";
 
 // Footer in the app's look (31 Dec 2026): ink in both themes, flower logo, sources line, every link the site had, in five short lists.
 export default function Footer() {
@@ -11,6 +12,7 @@ export default function Footer() {
             <Link href="/" className="pf-logo" aria-label="Potatopedia home"><img src="/brand/potatopedia-white.png" alt="Potatopedia" width={720} height={127} loading="lazy" /></Link>
             <p className="pf-about">The neutral reference on potatoes. Every figure sourced.</p>
             <p className="pf-about">Sources: FAOSTAT · USDA · CIP · UN Comtrade · CPRI · Europatat · peer-reviewed journals</p>
+            <AppLink color="#E0B25A" />
           </div>
           <nav className="pf-col" aria-label="Read">
             <p className="pf-k">Read</p>

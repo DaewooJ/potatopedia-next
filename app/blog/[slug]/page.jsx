@@ -9,6 +9,7 @@ import { applyOgOverride } from "../../../lib/og-overrides";
 import { applySeoOverride } from "../../../lib/seo-overrides";
 import { AccentTitle, SourceRoots, AskFollowUp, KeepReading } from "../../../components/Editorial";
 import TopicSignup from "../../../components/TopicSignup";
+import AppLink from "../../../components/AppLink";
 
 function slugifyHeading(s) {
   return (s || "").toLowerCase()
@@ -283,6 +284,8 @@ export default async function BlogPostPage({ params }) {
             })()}
 
             <AskFollowUp placeholder={`Ask about ${post.category.toLowerCase()}…`} />
+
+            <AppLink />
 
             <section className="ed-author" aria-label="About the author">
               <span className="ed-mono" aria-hidden="true">P</span>
