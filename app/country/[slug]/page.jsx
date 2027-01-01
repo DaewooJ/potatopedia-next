@@ -125,9 +125,9 @@ export async function generateMetadata({ params }) {
   }
 
   if (slug === "belgium") {
-    const desc = "Belgium produces 3.98M tonnes at 39.6 t/ha (FAOSTAT 2024). World's #1 frozen french fry exporter at $4.6B — Clarebout, Agristo, Lutosa, Mydibel in West Flanders.";
+    const desc = "Belgium produces 3.98M tonnes at 39.6 t/ha (FAOSTAT 2024). World's #1 frozen french fry exporter: $3.32B in 2025 — Clarebout, Agristo, Lutosa, Mydibel in West Flanders.";
     return applyOgOverride({
-      title: "Belgium: World's #1 Frozen Fry Exporter ($4.6B)",
+      title: "Belgium: World's #1 Frozen Fry Exporter ($3.3B)",
       description: trim(desc),
       alternates: { canonical: "https://www.potatopedia.com/country/belgium" },
       openGraph: { title: "Belgium Potato Industry — Potatopedia", description: trim(desc), type: "article", images: ["/og-image.png"] },
@@ -1056,7 +1056,7 @@ function IndiaProfilePage({ c }) {
                   { slug: "how-potatoes-are-processed", title: "How Potatoes Are Processed: Farm to Fry", desc: "Frozen fries, chips, starch — the global $40-80B processing industry." },
                   { slug: "seed-potato-systems", title: "Seed Potato Systems: Certification, Trade & Multiplication", desc: "How certified seed is produced and why 85% of Indian seed isn't certified." },
                   { slug: "potato-storage-cold-chain", title: "Potato Cold Storage: Temperatures, Design, Post-Harvest Losses", desc: "How India's 39M-tonne cold network compares globally." },
-                  { slug: "global-potato-trade", title: "Global Potato Trade Statistics", desc: "$22.8B trade — frozen fry exports led by Belgium, India growing fastest." },
+                  { slug: "global-potato-trade", title: "Global Potato Trade Statistics", desc: "$25B trade — frozen fry exports led by Belgium, India growing fastest." },
                 ].map((a) => (
                   <Link key={a.slug} href={"/knowledge/" + a.slug} style={{ background: "var(--card)", border: "1px solid var(--line)", borderRadius: 3, padding: "12px 16px", textDecoration: "none", color: "inherit", transition: "border-color 0.15s" }}>
                     <div style={{ fontSize: 14, fontWeight: 600, color: "var(--ink)", marginBottom: 3 }}>{a.title}</div>
@@ -1670,7 +1670,7 @@ function ChinaProfilePage({ c }) {
                   { slug: "top-potato-producing-countries", title: "Top Potato Producing Countries 2025", desc: "China #1 at 94.87 M tonnes, India #2 at 58.1 M tonnes (2024-25, 3rd Advance Estimate)." },
                   { slug: "how-potatoes-are-processed", title: "How Potatoes Are Processed: Farm to Fry", desc: "Frozen fries, chips, starch — the global $40-80B processing industry." },
                   { slug: "mcdonalds-potato-varieties", title: "What Potatoes Does McDonald's Use?", desc: "The Russet Burbank story behind the global frozen fry industry." },
-                  { slug: "global-potato-trade", title: "Global Potato Trade Statistics", desc: "$22.8B trade — Belgium leads frozen fries; China rising fast." },
+                  { slug: "global-potato-trade", title: "Global Potato Trade Statistics", desc: "$25B trade — Belgium leads frozen fries; China rising fast." },
                 ].map((a) => (
                   <Link key={a.slug} href={"/knowledge/" + a.slug} style={{ background: "var(--card)", border: "1px solid var(--line)", borderRadius: 3, padding: "12px 16px", textDecoration: "none", color: "inherit", transition: "border-color 0.15s" }}>
                     <div style={{ fontSize: 14, fontWeight: 600, color: "var(--ink)", marginBottom: 3 }}>{a.title}</div>
@@ -1723,7 +1723,7 @@ function BelgiumProfilePage({ c }) {
     { value: "3.98 M t", label: "Annual Production", sub: "FAOSTAT 2024" },
     { value: "100,470 ha", label: "Harvested Area", sub: "(105 K ha in 2024 — Belgapom)" },
     { value: "39.6 t/ha", label: "Average Yield", sub: "well above world avg (22.8)" },
-    { value: "#1", label: "Frozen-Fry Exporter", sub: "$4.6 B / yr" },
+    { value: "#1", label: "Frozen-Fry Exporter", sub: "$3.32 B in 2025" },
     { value: "5.5–6 M t", label: "Annual Processing Throughput", sub: "exceeds domestic crop" },
     { value: "2.8 M t", label: "Frozen-Fry Output / yr", sub: "150+ export markets" },
     { value: "5", label: "Major Plants in Westhoek", sub: "within 30 km of each other" },
@@ -1731,12 +1731,12 @@ function BelgiumProfilePage({ c }) {
   ];
 
   const quickFacts = [
-    "Belgium exports more frozen French fries by value ($4.6B) than the US, Canada, and China combined",
+    "Belgium exported $3.32 B of frozen French fries in 2025, about $1 B more than the Netherlands in second place",
     "Belgian processors handle 5.5-6 M tonnes of raw potatoes per year — more than the country grows",
     "Belgium imports raw potatoes from France, Netherlands, and Germany to feed its processing plants",
     "Five major fry processors operate within a 30-kilometre radius in West Flanders' Westhoek region",
     "Belgapom (Belgian Potato Trade and Processing Association) coordinates ~the entire industry",
-    "Belgium ranks 5th in EU production but generates 25-30% of the world's frozen-fry exports",
+    "Belgium ranks 5th in EU production but ships 26% of the world's frozen-fry exports by value",
     "Yields of about 40 t/ha are about 1.7× the world average — fertile loam soils + intensive management",
     "Belgium became a €350M magnet for Agristo's Northern France expansion (operational 2027)",
   ];
@@ -1773,8 +1773,8 @@ function BelgiumProfilePage({ c }) {
   ];
 
   const tradeRows = [
-    ["Frozen French fries", "Exports", "€3.4 B (2023, Eurostat) / $4.6 B headline", "World #1; ~25-30% of global frozen-fry exports", "Top markets: France, UK, NL, DE, US, Brazil, Saudi Arabia, Japan, Korea"],
-    ["Frozen French fries", "Volume", "~2 M t (2024)", "Growing", "Reaches 150+ countries"],
+    ["Frozen French fries", "Exports", "$3.32 B (2025, UN Comtrade)", "World #1; 26% of global frozen-fry exports", "Top markets: France, UK, NL, DE, US, Brazil, Saudi Arabia, Japan, Korea"],
+    ["Frozen French fries", "Volume", "2.54 M t (2025)", "2.75 M t in 2024", "Reaches 150+ countries"],
     ["Raw potatoes", "Imports", "1.5–2 M t / year", "Sustained — domestic crop insufficient", "From France, Netherlands, Germany"],
     ["Fresh potatoes", "Exports", "Smaller volume", "Stable", "Mainly EU intra-trade"],
     ["Belgian-fry brand value", "Asia / MENA", "Strong recognition", "Growing", "Foodservice channel led"],
@@ -1798,7 +1798,7 @@ function BelgiumProfilePage({ c }) {
       {
         "@type": "Article",
         headline: "Belgium Potato Industry Profile — World's #1 Frozen Fry Exporter",
-        description: "Country profile of Belgium's potato industry. 3.98 M tonnes (FAOSTAT 2024) on 100,470 ha at 39.6 t/ha. World's #1 frozen French fry exporter at $4.6 B. Westhoek processing hub. Clarebout, Agristo, Lutosa, Mydibel.",
+        description: "Country profile of Belgium's potato industry. 3.98 M tonnes (FAOSTAT 2024) on 100,470 ha at 39.6 t/ha. World's #1 frozen French fry exporter: $3.32 B in 2025. Westhoek processing hub. Clarebout, Agristo, Lutosa, Mydibel.",
         datePublished: "2026-04-27",
         dateModified: "2026-04-27",
         author: [POTATOPEDIA_EDITORIAL, { "@id": "https://www.potatopedia.com/#publisher" }],
@@ -1890,7 +1890,7 @@ function BelgiumProfilePage({ c }) {
                 </div>
                 <h2 style={{ fontSize: 44, fontWeight: 800, color: "var(--ink)", margin: 0, letterSpacing: -1.5, lineHeight: 1.1 }}>{c.name}</h2>
                 <p className="pp-india-tagline" style={{ fontSize: 16, color: "var(--ink2)", margin: "10px 0 0", lineHeight: 1.5, maxWidth: 600 }}>
-                  World&apos;s <strong>#1 frozen French fry exporter</strong> at <strong style={{ color: "var(--gold)" }}>$4.6 billion</strong>. 3.98 M tonnes domestic + 1.5&ndash;2 M tonnes imported raw, processed by 5+ major plants in the Westhoek region of West Flanders.
+                  World&apos;s <strong>#1 frozen French fry exporter</strong> at <strong style={{ color: "var(--gold)" }}>$3.32 billion in 2025</strong>. 3.98 M tonnes domestic + 1.5&ndash;2 M tonnes imported raw, processed by 5+ major plants in the Westhoek region of West Flanders.
                 </p>
               </div>
             </div>
@@ -1902,7 +1902,7 @@ function BelgiumProfilePage({ c }) {
       <section className="pp-vital-stats" style={{ background: "var(--panel)", padding: "40px 0", color: "#fff" }}>
         <div style={sectionWrap} className="pp-section-wrap">
           <div data-summary="true" className="pp-vital-stats-summary" style={{ background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.1)", borderLeft: "3px solid var(--gold)", borderRadius: "0 3px 3px 0", padding: "16px 20px", marginBottom: 28, fontSize: 14, lineHeight: 1.7, color: "#E5E5E5" }}>
-            <strong style={{ color: "#fff" }}>Belgium produced 3.98 million tonnes of potatoes in 2024</strong> (FAOSTAT; 4.02 M t in 2023) on 100,470 hectares at 39.6 t/ha &mdash; about 1.7&times; the world average. <strong>Acreage has nearly doubled since 2000</strong> (from ~55K to 105K ha by 2024), driven entirely by processing demand. Belgium is the <strong>world&apos;s #1 frozen French fry exporter at $4.6 billion</strong>, processing 5.5&ndash;6 M tonnes of raw potatoes per year &mdash; more than the country grows. <strong>Five major processors operate within a 30 km radius</strong> in the Westhoek region of West Flanders. Top players: Clarebout (1.5 M t/yr), Agristo (600K+ t/yr), Mydibel (400K t/yr), Lutosa/McCain, Farm Frites.
+            <strong style={{ color: "#fff" }}>Belgium produced 3.98 million tonnes of potatoes in 2024</strong> (FAOSTAT; 4.02 M t in 2023) on 100,470 hectares at 39.6 t/ha &mdash; about 1.7&times; the world average. <strong>Acreage has nearly doubled since 2000</strong> (from ~55K to 105K ha by 2024), driven entirely by processing demand. Belgium is the <strong>world&apos;s #1 frozen French fry exporter at $3.32 billion in 2025</strong>, processing 5.5&ndash;6 M tonnes of raw potatoes per year &mdash; more than the country grows. <strong>Five major processors operate within a 30 km radius</strong> in the Westhoek region of West Flanders. Top players: Clarebout (1.5 M t/yr), Agristo (600K+ t/yr), Mydibel (400K t/yr), Lutosa/McCain, Farm Frites.
           </div>
           <div className="pp-vital-stats-grid" style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 16 }}>
             {stats.map((s, i) => (
@@ -2029,7 +2029,7 @@ function BelgiumProfilePage({ c }) {
       <section style={{ padding: "48px 0", borderBottom: "1px solid var(--line)", background: "var(--paper)" }}>
         <div style={sectionWrap} className="pp-section-wrap">
           <h2 style={sectionTitle}>Trade Profile</h2>
-          <p style={proseP}>Belgium&apos;s trade story is uniquely lopsided: it imports 1.5&ndash;2 million tonnes of raw potatoes annually from neighbouring <Link href="/country/france" style={{ color: "var(--gold)", textDecoration: "none" }}>France</Link>, the <Link href="/country/netherlands" style={{ color: "var(--gold)", textDecoration: "none" }}>Netherlands</Link>, and <Link href="/country/germany" style={{ color: "var(--gold)", textDecoration: "none" }}>Germany</Link> &mdash; and exports approximately <strong>€3.4 billion (Eurostat 2023) worth of frozen French fries</strong> to over 150 countries. The country accounts for <strong>25&ndash;30% of global frozen-fry exports by volume</strong>. Top markets: France, UK, Netherlands, Germany within the EU; rapidly growing penetration in the US, Brazil, Saudi Arabia, Japan, South Korea, Australia, and Sub-Saharan Africa.</p>
+          <p style={proseP}>Belgium&apos;s trade story is uniquely lopsided: it imports 1.5&ndash;2 million tonnes of raw potatoes annually from neighbouring <Link href="/country/france" style={{ color: "var(--gold)", textDecoration: "none" }}>France</Link>, the <Link href="/country/netherlands" style={{ color: "var(--gold)", textDecoration: "none" }}>Netherlands</Link>, and <Link href="/country/germany" style={{ color: "var(--gold)", textDecoration: "none" }}>Germany</Link> &mdash; and exported <strong>$3.32 billion worth of frozen French fries in 2025 (UN Comtrade)</strong> to over 150 countries. The country accounts for <strong>26% of global frozen-fry exports by value</strong>. Top markets: France, UK, Netherlands, Germany within the EU; rapidly growing penetration in the US, Brazil, Saudi Arabia, Japan, South Korea, Australia, and Sub-Saharan Africa.</p>
           <div style={{ overflowX: "auto", marginTop: 12 }}>
             <table style={{ width: "100%", borderCollapse: "collapse", background: "var(--card)" }}>
               <thead><tr>{["Category", "Direction", "Volume / Value", "Trend / Position", "Notes"].map((h) => <th key={h} style={tableTH}>{h}</th>)}</tr></thead>
@@ -2197,7 +2197,7 @@ function BelgiumProfilePage({ c }) {
                 {[
                   { slug: "how-potatoes-are-processed", title: "How Potatoes Are Processed: Farm to Fry", desc: "Frozen fries, chips, starch — the global $40-80B processing industry." },
                   { slug: "mcdonalds-potato-varieties", title: "What Potatoes Does McDonald's Use?", desc: "The Russet Burbank story — and where Belgian fries fit in." },
-                  { slug: "global-potato-trade", title: "Global Potato Trade Statistics", desc: "$22.8B trade — Belgium leads frozen fries at 25-30% of global exports." },
+                  { slug: "global-potato-trade", title: "Global Potato Trade Statistics", desc: "$25B trade — Belgium leads frozen fries at 26% of global exports." },
                   { slug: "top-potato-producing-countries", title: "Top Potato Producing Countries 2025", desc: "FAOSTAT rankings — Belgium #18 by production but #1 in fry trade." },
                 ].map((a) => (
                   <Link key={a.slug} href={"/knowledge/" + a.slug} style={{ background: "var(--card)", border: "1px solid var(--line)", borderRadius: 3, padding: "12px 16px", textDecoration: "none", color: "inherit", transition: "border-color 0.15s" }}>
@@ -2790,7 +2790,7 @@ function NetherlandsProfilePage({ c }) {
               <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
                 {[
                   { slug: "seed-potato-systems", title: "Seed Potato Systems: Certification, Trade & Multiplication", desc: "How NAK and the Dutch system became the global gold standard." },
-                  { slug: "global-potato-trade", title: "Global Potato Trade Statistics", desc: "$22.8B trade — Netherlands at 60%+ of global certified-seed exports." },
+                  { slug: "global-potato-trade", title: "Global Potato Trade Statistics", desc: "$25B trade — Netherlands at 60%+ of global certified-seed exports." },
                   { slug: "how-potatoes-are-processed", title: "How Potatoes Are Processed: Farm to Fry", desc: "Frozen fries, chips, starch — Aviko, Farm Frites, AVEBE in context." },
                   { slug: "top-potato-producing-countries", title: "Top Potato Producing Countries 2025", desc: "Netherlands #3 in EU; punches above its weight in trade." },
                 ].map((a) => (
@@ -3384,7 +3384,7 @@ function UnitedStatesProfilePage({ c }) {
                   { slug: "how-potatoes-are-processed", title: "How Potatoes Are Processed: Farm to Fry", desc: "Frozen fries, chips, dehydrated — Lamb Weston, Simplot, McCain." },
                   { slug: "potato-yield-calculator", title: "Potato Yield Per Acre — Global Averages", desc: "USA at 462 cwt/acre (2025) — world's highest commercial potato yield." },
                   { slug: "top-potato-producing-countries", title: "Top Potato Producing Countries 2025", desc: "FAOSTAT 2024 rankings: USA #4 by production, among the highest yields." },
-                  { slug: "global-potato-trade", title: "Global Potato Trade Statistics", desc: "$22.8B trade — USA at $2.3B record exports (frozen-fry-led)." },
+                  { slug: "global-potato-trade", title: "Global Potato Trade Statistics", desc: "$25B trade — USA at $2.3B record exports (frozen-fry-led)." },
                 ].map((a) => (
                   <Link key={a.slug} href={"/knowledge/" + a.slug} style={{ background: "var(--card)", border: "1px solid var(--line)", borderRadius: 3, padding: "12px 16px", textDecoration: "none", color: "inherit", transition: "border-color 0.15s" }}>
                     <div style={{ fontSize: 14, fontWeight: 600, color: "var(--ink)", marginBottom: 3 }}>{a.title}</div>

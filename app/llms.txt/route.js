@@ -119,7 +119,7 @@ ${getAllReports().map((r) => `- [${r.name} Potato Market Report 2026](https://ww
 - [China](https://www.potatopedia.com/country/china) — World's #1 producer at 94.4 M tonnes
 - [United States](https://www.potatopedia.com/country/united-states) — 19.06 M t (FAOSTAT 2024) · Idaho 33.5% of output (USDA NASS 2025) · major frozen-fry processing base
 - [Netherlands](https://www.potatopedia.com/country/netherlands) — World's #1 seed potato exporter
-- [Belgium](https://www.potatopedia.com/country/belgium) — World's #1 frozen french fry exporter ($4.6B annually, 26.8% global trade)
+- [Belgium](https://www.potatopedia.com/country/belgium) — World's #1 frozen french fry exporter ($3.32B in 2025, 26% of global exports, UN Comtrade)
 
 ## Also featured (dedicated profile, no PDF)
 - [Kenya](https://www.potatopedia.com/country/kenya) — East Africa's largest potato producer. Host of the 13th World Potato Congress (Naivasha, Oct 26–30, 2026).

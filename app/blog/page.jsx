@@ -7,7 +7,7 @@ import LeadForm from "../../components/LeadForm";
 export const metadata = {
   title: "Potatopedia Blog — Global Industry Stories, Analysis & Trends",
   description:
-    "Story-driven analysis of the global potato industry — from Belgium's $4.6B fry empire to Pakistan's 186% production surge to Egypt's 4-season desert farming. Backed by FAOSTAT, UN Comtrade, USDA and other official sources.",
+    "Story-driven analysis of the global potato industry — from Belgium's $3.3B fry empire to Pakistan's 186% production surge to Egypt's 4-season desert farming. Backed by FAOSTAT, UN Comtrade, USDA and other official sources.",
   alternates: { canonical: "https://www.potatopedia.com/blog" },
   openGraph: {
     type: "website",
