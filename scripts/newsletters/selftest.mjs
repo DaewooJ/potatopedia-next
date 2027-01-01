@@ -2,6 +2,7 @@
 // with mail stubbed out (nothing is sent, SES is never called), renders a sample issue email, then DELETES every row it
 // created. Usage: node --env-file=.env.local scripts/newsletters/selftest.mjs
 // Output: scripts/newsletters/out/sample.html + sample.txt (gitignored).
+import { POSTAL_LINE } from "../../lib/newsletters.js";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { generateKeyPairSync, createSign } from "node:crypto";
 import { neon } from "@neondatabase/serverless";
@@ -173,7 +174,7 @@ try {
   ok(out.html.includes("prefers-color-scheme:dark") && out.html.includes('name="color-scheme"') && out.html.includes("<!--[if mso]>"), "dark mode + MSO conditionals present");
   ok(!/display:\s*(flex|grid)/i.test(out.html), "no flex/grid");
   ok(!/#(0[0-9a-f]8|2e7d32|388e3c|43a047|4caf50|00897b|009688|26a69a)/i.test(out.html), "no green/teal colors");
-  ok(out.text.includes("Unsubscribe:") && out.text.includes("Potatopedia · Pune"), "plain text has unsubscribe + postal line");
+  ok(out.text.includes("Unsubscribe:") && out.text.includes("Potatopedia") && !/India|Pune|Maharashtra/.test(POSTAL_LINE), "plain text has unsubscribe + postal line");
   ok(out.html.includes('src="https://www.potatopedia.com/media/issue-0-og-test0000.jpg" width="600" alt="Potato Processing Weekly · by Potatopedia, Issue 01'), "cover image: absolute URL, width 600, alt text");
   ok(out.html.indexOf("issue-0-og-test0000") > out.html.indexOf("· by Potatopedia</p>") && out.html.indexOf("issue-0-og-test0000") < out.html.indexOf("Lead story"), "cover sits under the masthead, above the lead story");
   ok(out.html.includes('src="https://www.potatopedia.com/media/news-1-test0000.jpg" width="536" alt="Test photo alt text"') && out.html.includes("Photo: Test Credit, CC BY 4.0"), "lead photo with alt + credit line");
