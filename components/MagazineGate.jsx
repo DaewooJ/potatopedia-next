@@ -26,7 +26,7 @@ export default function MagazineGate({ magRef, title, pages, mb, newsletter, new
     if (!String(d.name || "").trim()) { setError("Please give your name."); return; }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(d.email || "").trim())) { setError("Please give a valid email."); return; }
     if (!f.elements.privacy_ok.checked) { setError("Please agree to the privacy policy to continue."); return; }
-    const sub = f.elements.subscribe.checked;
+    const sub = !!f.elements.subscribe?.checked;
     setError("");
     setState("sending");
     const common = { name: d.name.trim(), email: d.email.trim(), company: d.company || undefined, role: d.role || undefined, country: d.country || undefined, page_url: window.location.href.slice(0, 500), website_url: d.website_url || "" };
@@ -103,10 +103,12 @@ export default function MagazineGate({ magRef, title, pages, mb, newsletter, new
           </select>
         </div>
       </div>
-      <label style={{ display: "flex", gap: 10, alignItems: "flex-start", fontSize: 14, color: "var(--ink2)", lineHeight: 1.45, cursor: "pointer" }}>
-        <input type="checkbox" name="subscribe" style={{ marginTop: 2, width: 17, height: 17, accentColor: INK, flex: "none" }} />
-        <span>Also send me {newsletterName} by email (free; one email to confirm, one-click unsubscribe).</span>
-      </label>
+      {newsletter && (
+        <label style={{ display: "flex", gap: 10, alignItems: "flex-start", fontSize: 14, color: "var(--ink2)", lineHeight: 1.45, cursor: "pointer" }}>
+          <input type="checkbox" name="subscribe" style={{ marginTop: 2, width: 17, height: 17, accentColor: INK, flex: "none" }} />
+          <span>Also send me {newsletterName} by email (free; one email to confirm, one-click unsubscribe).</span>
+        </label>
+      )}
       <label style={{ display: "flex", gap: 10, alignItems: "flex-start", fontSize: 14, color: "var(--ink2)", lineHeight: 1.45, cursor: "pointer" }}>
         <input type="checkbox" name="privacy_ok" required style={{ marginTop: 2, width: 17, height: 17, accentColor: INK, flex: "none" }} />
         <span>I agree to the <a href="/privacy" style={{ color: "var(--gold)" }}>privacy policy</a>.</span>

@@ -151,3 +151,7 @@ CREATE TABLE IF NOT EXISTS media (
 --         "name":"Potato Processing Weekly - Issue 01 (14 Nov 2026).pdf"}, "made_by":"DigiMagz", "made_at":"…"}
 -- Written by scripts/newsletters/magazine-upload.mjs (frontend repo).
 ALTER TABLE issues ADD COLUMN IF NOT EXISTS magazine JSONB;
+
+-- 9. Potatopedia Magazine, the fortnightly title (2 Jan 2027): magazine editions only.
+ALTER TABLE issues DROP CONSTRAINT IF EXISTS issues_newsletter_check;
+ALTER TABLE issues ADD CONSTRAINT issues_newsletter_check CHECK (newsletter IN ('potato-processing-weekly','seed-potato-field','potato-prices-trade','potatopedia-magazine'));

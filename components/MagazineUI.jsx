@@ -13,7 +13,7 @@ export const mbtn = (bg, fg, border) => ({ display: "inline-flex", alignItems: "
 
 export const magPeriodicalId = (slug) => `${SITE}/magazines/${slug}#periodical`;
 export const magIssueId = (issue) => `${SITE}${magHref(issue)}#magazine`;
-export const magName = (n) => `${n.name} Magazine`;
+export const magName = (n) => (n.magazineOnly ? n.name : `${n.name} Magazine`);
 
 export function magIssueLd(issue) {
   const n = bySlug(issue.newsletter);

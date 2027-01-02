@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { NEWSLETTERS, SITE, bySlug, issueLabel, fmtDate, dayStr, issueHref } from "@/lib/newsletters";
+import { NEWSLETTERS, MAGAZINE_TITLES, SITE, bySlug, issueLabel, fmtDate, dayStr, issueHref } from "@/lib/newsletters";
 import { magazineIssues, magHref, magTitleHref, magazineOf, magRef, magazineTitle, readerTitleHref } from "@/lib/magazine";
 import { periodicalId } from "@/lib/newsletter-pages";
 import { POTATOPEDIA_PUBLISHER } from "@/lib/authors";
@@ -16,11 +16,16 @@ import MagazineShare, { ReaderLink } from "@/components/MagazineShare";
 export const revalidate = 86400;
 export const dynamicParams = false;
 export function generateStaticParams() {
-  return NEWSLETTERS.map((n) => ({ newsletter: n.slug }));
+  return MAGAZINE_TITLES.map((n) => ({ newsletter: n.slug }));
 }
 
 // Per-title search words (4 Dec 2026 keyword brief): "potato weekly", "potato trade", "seed potato" / "potato grower magazine".
 const SEO = {
+  "potatopedia-magazine": {
+    title: "Potatopedia Magazine: Free Fortnightly Potato Magazine",
+    kicker: "The potato magazine · by Potatopedia",
+    intro: "Seed, field, processing and trade in one free magazine, every other Tuesday.",
+  },
   "potato-processing-weekly": {
     title: "Potato Weekly: Food & Potato Processing Magazine (Free)",
     h1: "Potato Processing Weekly: the potato and food processing magazine",
@@ -43,6 +48,10 @@ const lc = (t) => t.charAt(0).toLowerCase() + t.slice(1);
 const when = (n) => (/^first/i.test(n.cadenceLabel) ? `on the ${lc(n.cadenceLabel)}` : lc(n.cadenceLabel));
 
 function titleFaq(n) {
+  if (n.magazineOnly) return [
+    { q: `How often does ${n.name} come out?`, a: `Every other Tuesday, with seed, field, processing and trade in one issue. Read it online page by page or get the PDF.` },
+    { q: `How do I get the ${n.name} PDF?`, a: `Open an edition and enter your name and email in the PDF box. We email you a download link that works for 7 days and can be forwarded to your team. The PDF is free.` },
+  ];
   const extra = n.slug === "potato-processing-weekly" ? [{
     q: `Is ${n.name} a food processing magazine?`,
     a: `Yes, for potato-based foods. ${n.name} covers the processing of French fries, chips, flakes, starch and dehydrated potato: plants, lines, technology, raw material and the frozen trade. It is free, and each edition comes as a flipbook online and a PDF.`,
@@ -131,7 +140,7 @@ export default async function MagazineTitlePage({ params }) {
               <h1 style={{ fontSize: "clamp(36px, 5.6vw, 62px)", lineHeight: 1.03, letterSpacing: "-.02em", fontFamily: SERIF, fontWeight: 400, color: "var(--ink)", margin: "0 0 16px" }}>{n.name}{seo.h1?.includes(": ") && <span style={{ position: "absolute", width: 1, height: 1, overflow: "hidden", clip: "rect(0 0 0 0)", whiteSpace: "nowrap" }}>: </span>}{seo.h1?.includes(": ") && <span style={{ display: "block", marginTop: 8, fontSize: "clamp(20px, 2.4vw, 28px)", lineHeight: 1.2, letterSpacing: 0, color: "var(--ink2)" }}>{seo.h1.split(": ").slice(1).join(": ")}</span>}</h1>
               <p style={{ margin: 0, fontSize: "clamp(17px, 1.7vw, 19px)", lineHeight: 1.6, color: "var(--ink2)", maxWidth: 620 }}>{seo.intro ? `${seo.intro} ` : ""}For {n.reader.charAt(0).toLowerCase() + n.reader.slice(1)}</p>
               <dl style={{ margin: "22px 0 0", display: "grid", gap: "10px 24px", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 220px), 1fr))", maxWidth: 640 }}>
-                <div><dt style={{ ...MKICK, fontSize: 11, color: "var(--mute2)" }}>How often</dt><dd style={{ margin: "4px 0 0", fontSize: 15, color: "var(--ink)" }}>{n.cadenceLabel}, with each newsletter issue</dd></div>
+                <div><dt style={{ ...MKICK, fontSize: 11, color: "var(--mute2)" }}>How often</dt><dd style={{ margin: "4px 0 0", fontSize: 15, color: "var(--ink)" }}>{n.cadenceLabel}{n.magazineOnly ? "" : ", with each newsletter issue"}</dd></div>
                 <div><dt style={{ ...MKICK, fontSize: 11, color: "var(--mute2)" }}>Editions so far</dt><dd style={{ margin: "4px 0 0", fontSize: 15, color: "var(--ink)" }}>{issues.length ? issues.length : "First edition coming soon"}</dd></div>
               </dl>
               <div style={{ display: "flex", flexWrap: "wrap", gap: 10, marginTop: 26 }}>
@@ -176,12 +185,12 @@ export default async function MagazineTitlePage({ params }) {
                 <div style={{ display: "flex", flexWrap: "wrap", gap: 10, marginTop: 20 }}>
                   <Link href={magHref(latest)} style={mbtn("var(--ink)", "var(--bg)")}>Flip through the magazine <span aria-hidden="true">→</span></Link>
                   {reader && <ReaderLink href={reader} title={magName(n)} issue={issueLabel(latest.issue_no)} style={mbtn("var(--accent-bg)", "#fff")}>{FULLSCREEN_ICON}Read full screen</ReaderLink>}
-                  <Link href={issueHref(latest)} style={mbtn("transparent", "var(--ink)", "1.5px solid var(--line2)")}>Read it as news</Link>
+                  {!n.magazineOnly && <Link href={issueHref(latest)} style={mbtn("transparent", "var(--ink)", "1.5px solid var(--line2)")}>Read it as news</Link>}
                 </div>
               </div>
               {lm.pdf?.file && (
                 <div id="pdf" style={{ flex: "1 1 380px", minWidth: 0, scrollMarginTop: 90 }}>
-                  <MagazineGate magRef={magRef(latest)} title={magazineTitle(latest)} pages={lm.pdf.pages || lm.pages.length} mb={lm.pdf.bytes ? (lm.pdf.bytes / 1048576).toFixed(1) : null} newsletter={n.slug} newsletterName={n.name} live={live} shareUrl={SITE + magHref(latest)} shareTitle={magName(n)} issueText={issueLabel(latest.issue_no)} />
+                  <MagazineGate magRef={magRef(latest)} title={magazineTitle(latest)} pages={lm.pdf.pages || lm.pages.length} mb={lm.pdf.bytes ? (lm.pdf.bytes / 1048576).toFixed(1) : null} newsletter={n.magazineOnly ? null : n.slug} newsletterName={n.name} live={live} shareUrl={SITE + magHref(latest)} shareTitle={magName(n)} issueText={issueLabel(latest.issue_no)} />
                 </div>
               )}
             </div>
@@ -221,7 +230,9 @@ export default async function MagazineTitlePage({ params }) {
 
         <div style={{ display: "flex", flexWrap: "wrap", gap: 28, marginTop: 64, alignItems: "stretch" }}>
           <section id="subscribe" aria-label={`Subscribe to ${n.name}`} style={{ flex: "1.6 1 420px", minWidth: 0, scrollMarginTop: 90 }}>
-            <NewsletterSignup single defaults={[n.slug]} title={`Get ${n.name} and its magazine by email`} intro="Free. One email to confirm; one-click unsubscribe in every issue." source={`magazines/${n.slug}`} />
+            {n.magazineOnly
+              ? <NewsletterSignup compact defaults={NEWSLETTERS.map((x) => x.slug)} title={`Get ${n.name} by email`} intro="Free. Tick what you follow; from 12 January the three become one fortnightly email." source={`magazines/${n.slug}`} />
+              : <NewsletterSignup single defaults={[n.slug]} title={`Get ${n.name} and its magazine by email`} intro="Free. One email to confirm; one-click unsubscribe in every issue." source={`magazines/${n.slug}`} />}
           </section>
           <aside aria-label="Advertise" style={{ flex: "1 1 280px", minWidth: 0, background: "var(--paper)", border: "1px solid var(--line)", borderRadius: 3, padding: "20px 20px" }}>
             <p style={{ ...MKICK, fontSize: 11, color: "var(--mute2)", margin: "0 0 8px" }}>Advertise in this title</p>
@@ -237,7 +248,7 @@ export default async function MagazineTitlePage({ params }) {
           <p style={{ margin: 0, fontSize: 13.5, color: "var(--mute)" }}>
             <Link href="/magazines" style={{ color: "var(--gold)" }}>See all potato magazines</Link>
             {others.map((o) => <span key={o.slug}> · <Link href={magTitleHref(o.slug)} style={{ color: "var(--gold)" }}>{o.name}</Link></span>)}
-            {" · "}<Link href={`/newsletters/${n.slug}`} style={{ color: "var(--gold)" }}>About the {n.name} newsletter</Link>
+            {!n.magazineOnly && <>{" · "}<Link href={`/newsletters/${n.slug}`} style={{ color: "var(--gold)" }}>About the {n.name} newsletter</Link></>}
           </p>
         </footer>
       </div>

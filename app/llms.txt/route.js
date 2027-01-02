@@ -12,6 +12,7 @@ const MAG_DESC = {
 const MAGAZINES_MD = [
   "## Magazines (free flipbook + PDF editions)",
   "- [Potato magazines](https://www.potatopedia.com/magazines) — Free potato industry magazines by Potatopedia: every newsletter issue as a designed magazine edition, read online as a flipbook or downloaded as a PDF (emailed link, 7 days), for India and the world",
+  "- [Potatopedia Magazine](https://www.potatopedia.com/magazines/potatopedia-magazine) — seed, field, processing and trade in one free magazine. Every other Tuesday.",
   ...NEWSLETTERS.map((n) => `- [${n.name} Magazine](https://www.potatopedia.com/magazines/${n.slug}) — ${MAG_DESC[n.slug]}. Free. ${n.cadenceLabel}.`),
 ].join("\n");
 

@@ -13,7 +13,7 @@ export async function generateStaticParams() {
 
 async function load(params) {
   const { newsletter, date } = await params;
-  if (!bySlug(newsletter) || !/^\d{4}-\d{2}-\d{2}$/.test(date)) return null;
+  if (!bySlug(newsletter) || bySlug(newsletter).magazineOnly || !/^\d{4}-\d{2}-\d{2}$/.test(date)) return null;
   return issueByDate(newsletter, date);
 }
 

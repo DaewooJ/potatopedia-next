@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { SITE, bySlug, issueLabel, fmtDate, dayStr, issueHref, newsHref } from "@/lib/newsletters";
+import { NEWSLETTERS, SITE, bySlug, issueLabel, fmtDate, dayStr, issueHref, newsHref } from "@/lib/newsletters";
 import { magazineIssue, magazineIssues, magHref, magTitleHref, magazineOf, magRef, magazineTitle, readerHref } from "@/lib/magazine";
 import { itemsByIds } from "@/lib/news-db";
 import { POTATOPEDIA_PUBLISHER } from "@/lib/authors";
@@ -64,7 +64,7 @@ export default async function MagazineIssuePage({ params }) {
         description: issue.intro || issue.preheader || undefined,
         inLanguage: "en",
         isAccessibleForFree: true,
-        exampleOfWork: { "@id": SITE + issueHref(issue) + "#issue" },
+        ...(n.magazineOnly ? {} : { exampleOfWork: { "@id": SITE + issueHref(issue) + "#issue" } }),
         hasPart: items.filter((i) => i.status === "published" && i.pub_year).map((i) => ({ "@type": "NewsArticle", "@id": SITE + newsHref(i) + "#article", url: SITE + newsHref(i), headline: i.headline })),
       },
       { "@type": "Periodical", "@id": magPeriodicalId(n.slug), name: magName(n), url: SITE + magTitleHref(n.slug), publisher: { "@id": SITE + "/#publisher" } },
@@ -106,7 +106,7 @@ export default async function MagazineIssuePage({ params }) {
             {issue.intro && <p style={{ margin: 0, fontSize: 17, lineHeight: 1.65, color: "var(--ink2)" }}>{issue.intro}</p>}
             <div style={{ display: "flex", flexWrap: "wrap", gap: 10, marginTop: 22 }}>
               {reader && <ReaderLink href={reader} title={magName(n)} issue={issueLabel(issue.issue_no)} style={mbtn("var(--accent-bg)", "#fff")}>{FULLSCREEN_ICON}Read full screen</ReaderLink>}
-              <Link href={issueHref(issue)} style={mbtn("var(--ink)", "var(--bg)")}>Read this issue as news, with sources <span aria-hidden="true">→</span></Link>
+              {!n.magazineOnly && <Link href={issueHref(issue)} style={mbtn("var(--ink)", "var(--bg)")}>Read this issue as news, with sources <span aria-hidden="true">→</span></Link>}
             </div>
 
             {items.length > 0 && (
@@ -139,14 +139,16 @@ export default async function MagazineIssuePage({ params }) {
           <div style={{ flex: "1 1 360px", minWidth: 0, display: "grid", gap: 20 }}>
             {m.pdf?.file && (
               <div id="pdf" style={{ scrollMarginTop: 90 }}>
-                <MagazineGate magRef={magRef(issue)} title={title} pages={m.pdf.pages || m.pages.length} mb={m.pdf.bytes ? (m.pdf.bytes / 1048576).toFixed(1) : null} newsletter={n.slug} newsletterName={n.name} live={live} shareUrl={url} shareTitle={magName(n)} issueText={issueLabel(issue.issue_no)} />
+                <MagazineGate magRef={magRef(issue)} title={title} pages={m.pdf.pages || m.pages.length} mb={m.pdf.bytes ? (m.pdf.bytes / 1048576).toFixed(1) : null} newsletter={n.magazineOnly ? null : n.slug} newsletterName={n.name} live={live} shareUrl={url} shareTitle={magName(n)} issueText={issueLabel(issue.issue_no)} />
               </div>
             )}
             <p style={{ margin: 0, fontSize: 14.5, lineHeight: 1.55, color: "var(--ink2)" }}>
               Want your brand in the next {n.name}? Write to <a href={ADS_MAILTO(`Advertising in ${n.name}`)} style={LINK}>hi@potatopedia.com</a>
             </p>
             <div id="subscribe" style={{ scrollMarginTop: 90 }}>
-              <NewsletterSignup single defaults={[n.slug]} title={`Get ${n.name} by email`} intro="Each new issue and its magazine edition. Free." source={`magazines/${n.slug}/issue-${String(issue.issue_no).padStart(2, "0")}`} />
+              {n.magazineOnly
+                ? <NewsletterSignup compact defaults={NEWSLETTERS.map((x) => x.slug)} title={`Get ${n.name} by email`} intro="Free. Tick what you follow; from 12 January the three become one fortnightly email." source={`magazines/${n.slug}/issue-${String(issue.issue_no).padStart(2, "0")}`} />
+                : <NewsletterSignup single defaults={[n.slug]} title={`Get ${n.name} by email`} intro="Each new issue and its magazine edition. Free." source={`magazines/${n.slug}/issue-${String(issue.issue_no).padStart(2, "0")}`} />}
             </div>
           </div>
         </div>
@@ -163,7 +165,7 @@ export default async function MagazineIssuePage({ params }) {
         <footer style={{ marginTop: 48, borderTop: "1px solid var(--line)", paddingTop: 18, display: "grid", gap: 8 }}>
           <TrustLine />
           <p style={{ margin: 0, fontSize: 13.5, color: "var(--mute)" }}>
-            <Link href={magTitleHref(n.slug)} style={{ color: "var(--gold)" }}>{magName(n)}</Link> · <Link href="/magazines" style={{ color: "var(--gold)" }}>All magazines</Link> · <Link href={issueHref(issue)} style={{ color: "var(--gold)" }}>News version of this issue</Link> · <Link href="/advertise" style={{ color: "var(--gold)" }}>Advertise</Link>
+            <Link href={magTitleHref(n.slug)} style={{ color: "var(--gold)" }}>{magName(n)}</Link> · <Link href="/magazines" style={{ color: "var(--gold)" }}>All magazines</Link> · {!n.magazineOnly && <><Link href={issueHref(issue)} style={{ color: "var(--gold)" }}>News version of this issue</Link> · </>}<Link href="/advertise" style={{ color: "var(--gold)" }}>Advertise</Link>
           </p>
         </footer>
       </div>

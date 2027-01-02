@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { NEWSLETTERS, SITE, bySlug, issueLabel, fmtDate, dayStr } from "@/lib/newsletters";
+import { NEWSLETTERS, MAGAZINE_TITLES, FORTNIGHTLY, SITE, bySlug, issueLabel, fmtDate, dayStr } from "@/lib/newsletters";
 import { magazineIssues, magHref, magTitleHref, magazineOf } from "@/lib/magazine";
 import { POTATOPEDIA_PUBLISHER } from "@/lib/authors";
 import NewsletterSignup from "@/components/NewsletterSignup";
@@ -26,6 +26,7 @@ export const metadata = {
 
 // The words each title page owns, used as anchor text on the hub.
 const ANCHOR = {
+  "potatopedia-magazine": "seed, field, processing and trade",
   "potato-processing-weekly": "potato processing and fries",
   "seed-potato-field": "seed and growing",
   "potato-prices-trade": "prices and potato trade",
@@ -56,7 +57,7 @@ function hubFaq() {
   return [
     {
       q: "Is there a free potato magazine?",
-      a: `Yes. Potatopedia publishes three free potato industry magazines: ${ppw.name}, ${spf.name} and ${ppt.name}. Every edition can be read online as a flipbook, page by page, or downloaded as a PDF to read offline and pass around your team. There is no subscription fee and no paywall.`,
+      a: `Yes. Potatopedia Magazine comes out every other Tuesday and covers seed, field, processing and trade. Back issues of ${ppw.name}, ${spf.name} and ${ppt.name} stay free too. Every edition can be read online as a flipbook, page by page, or downloaded as a PDF to read offline and pass around your team. There is no subscription fee and no paywall.`,
     },
     {
       q: "Which trade publications cover the frozen potato processing industry?",
@@ -73,7 +74,7 @@ function hubFaq() {
     },
     {
       q: "How often does each potato magazine come out?",
-      a: `${ppw.name} comes out ${lc(ppw.cadenceLabel)}, ${spf.name} ${lc(spf.cadenceLabel)} and ${ppt.name} on the ${lc(ppt.cadenceLabel)}. Each newsletter issue also comes as a magazine edition with a flipbook and a PDF. Subscribe free and every new edition reaches your inbox.`,
+      a: `Potatopedia Magazine comes out every other Tuesday. It brings together what ${ppw.name}, ${spf.name} and ${ppt.name} covered; their back issues stay online.`,
     },
     {
       q: "How can my company advertise or be featured in a potato magazine?",
@@ -95,7 +96,7 @@ function hubFaq() {
 
 export default async function MagazinesHub() {
   const all = await magazineIssues();
-  const latest = all[0] || null;
+  const latest = all.find((i) => i.newsletter === FORTNIGHTLY.slug) || all[0] || null;
   const lm = latest ? magazineOf(latest) : null;
   const ln = latest ? bySlug(latest.newsletter) : null;
   const crumbs = [{ name: "Home", href: "/" }, { name: "Magazines", href: "/magazines" }];
@@ -110,9 +111,9 @@ export default async function MagazinesHub() {
         name: TITLE,
         description: DESC,
         publisher: { "@id": SITE + "/#publisher" },
-        hasPart: NEWSLETTERS.map((n) => ({ "@id": magPeriodicalId(n.slug) })),
+        hasPart: MAGAZINE_TITLES.map((n) => ({ "@id": magPeriodicalId(n.slug) })),
       },
-      ...NEWSLETTERS.map((n) => ({ "@type": "Periodical", "@id": magPeriodicalId(n.slug), name: magName(n), url: SITE + magTitleHref(n.slug), inLanguage: "en", isAccessibleForFree: true, publisher: { "@id": SITE + "/#publisher" } })),
+      ...MAGAZINE_TITLES.map((n) => ({ "@type": "Periodical", "@id": magPeriodicalId(n.slug), name: magName(n), url: SITE + magTitleHref(n.slug), inLanguage: "en", isAccessibleForFree: true, publisher: { "@id": SITE + "/#publisher" } })),
       faqLd(faq, `${SITE}/magazines#faq`),
       ...all.slice(0, 30).map(magIssueLd),
       crumbsLd(crumbs),
@@ -131,7 +132,7 @@ export default async function MagazinesHub() {
               <p style={{ ...MKICK, color: "var(--gold)", margin: "0 0 14px" }}>Potatopedia magazines</p>
               <h1 style={{ fontSize: "clamp(34px, 5.4vw, 60px)", lineHeight: 1.04, letterSpacing: "-.02em", fontFamily: SERIF, fontWeight: 400, color: "var(--ink)", margin: "0 0 18px" }}>Free potato industry magazines</h1>
               <p style={{ margin: 0, fontSize: "clamp(17px, 1.7vw, 19px)", lineHeight: 1.6, color: "var(--ink2)", maxWidth: 620 }}>
-                Each newsletter issue also comes as a designed potato magazine edition. Turn the pages on screen, or get the PDF by email to read offline and pass to your team. Free, with every figure traced to its primary source.
+                One fortnightly potato magazine for seed, field, processing and trade. Turn the pages on screen, or get the PDF by email to read offline and pass to your team. Free, with every figure traced to its primary source.
               </p>
               {latest && (
                 <div style={{ display: "flex", flexWrap: "wrap", gap: 10, marginTop: 24 }}>
@@ -155,7 +156,7 @@ export default async function MagazinesHub() {
         <section id="titles" aria-labelledby="titles-h" style={{ scrollMarginTop: 90 }}>
           <SectionLabel id="titles-h">The titles</SectionLabel>
           <ul style={{ listStyle: "none", margin: 0, padding: 0, display: "grid", gap: 20, gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 320px), 1fr))" }}>
-            {NEWSLETTERS.map((n) => {
+            {MAGAZINE_TITLES.map((n) => {
               const mine = all.filter((i) => i.newsletter === n.slug);
               const top = mine[0];
               const tm = top ? magazineOf(top) : null;
@@ -166,7 +167,7 @@ export default async function MagazinesHub() {
                   </Link>
                   <div style={{ minWidth: 0, display: "flex", flexDirection: "column", gap: 6 }}>
                     <h3 style={{ margin: 0, fontFamily: SERIF, fontWeight: 400, fontSize: 22, lineHeight: 1.2 }}><Link href={magTitleHref(n.slug)} style={{ color: "var(--ink)", textDecoration: "none" }}>{n.name} <span style={{ color: "var(--mute)", fontSize: 17 }}>— {ANCHOR[n.slug]}</span></Link></h3>
-                    <p style={{ margin: 0, fontSize: 13, color: `color-mix(in srgb, ${n.accent} 62%, var(--ink))`, fontWeight: 600 }}>{n.cadenceLabel}</p>
+                    <p style={{ margin: 0, fontSize: 13, color: `color-mix(in srgb, ${n.accent} 62%, var(--ink))`, fontWeight: 600 }}>{n.magazineOnly ? n.cadenceLabel : "Earlier title · back issues"}</p>
                     <p style={{ margin: 0, fontSize: 14, lineHeight: 1.5, color: "var(--mute)" }}>{n.covers.slice(0, 3).join(" · ")}</p>
                     <p style={{ margin: "auto 0 0", paddingTop: 6, fontSize: 13.5, display: "flex", flexWrap: "wrap", gap: 8, alignItems: "center" }}>
                       <Link href={magTitleHref(n.slug)} style={LINK}>{mine.length ? `${mine.length} ${mine.length === 1 ? "edition" : "editions"} →` : "First edition coming soon →"}</Link>
