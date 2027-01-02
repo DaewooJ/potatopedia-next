@@ -156,7 +156,7 @@ export default async function MagazinesHub() {
         <section id="titles" aria-labelledby="titles-h" style={{ scrollMarginTop: 90 }}>
           <SectionLabel id="titles-h">The titles</SectionLabel>
           <ul style={{ listStyle: "none", margin: 0, padding: 0, display: "grid", gap: 20, gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 320px), 1fr))" }}>
-            {MAGAZINE_TITLES.map((n) => {
+            {MAGAZINE_TITLES.filter((n) => n.magazineOnly || all.some((i) => i.newsletter === n.slug)).map((n) => {
               const mine = all.filter((i) => i.newsletter === n.slug);
               const top = mine[0];
               const tm = top ? magazineOf(top) : null;
@@ -184,13 +184,13 @@ export default async function MagazinesHub() {
         <section aria-labelledby="covers-h" style={{ marginTop: 56 }}>
           <SectionLabel id="covers-h">What each edition covers</SectionLabel>
           <ul style={{ listStyle: "none", margin: 0, padding: 0, display: "grid", gap: 12, gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 300px), 1fr))" }}>
-            {COVERS.map(([head, line, slug]) => {
-              const t = bySlug(slug);
+            {COVERS.map(([head, line]) => {
+              const t = FORTNIGHTLY;
               return (
                 <li key={head} style={{ background: "var(--card)", border: "1px solid var(--line)", borderLeft: `4px solid ${t.accent}`, borderRadius: 3, padding: "14px 16px", display: "flex", flexDirection: "column", gap: 4 }}>
                   <span style={{ fontSize: 16, fontWeight: 600, color: "var(--ink)" }}>{head}</span>
                   <span style={{ fontSize: 14.5, lineHeight: 1.5, color: "var(--ink2)" }}>{line}</span>
-                  <Link href={magTitleHref(slug)} style={{ ...LINK, fontSize: 13.5, marginTop: "auto", paddingTop: 4 }}>In {t.name} →</Link>
+                  <Link href={magTitleHref(t.slug)} style={{ ...LINK, fontSize: 13.5, marginTop: "auto", paddingTop: 4 }}>In {t.name} →</Link>
                 </li>
               );
             })}
